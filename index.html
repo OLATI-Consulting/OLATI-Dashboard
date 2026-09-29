@@ -125,6 +125,17 @@
   table.docs-table thead th{font-size:10.5px;}
   table.docs-table tbody td{font-size:12.5px;padding:9px 12px;}
 
+  /* Control interno de asistencia a reuniones (no visible en el informe) */
+  .att-check{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-soft);cursor:pointer;user-select:none;}
+  .att-check input{cursor:pointer;width:15px;height:15px;}
+  .att-tooltip{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:40;background:#1f2430;color:#fff;border-radius:8px;padding:10px 12px;min-width:220px;box-shadow:0 8px 22px rgba(0,0,0,.25);}
+  .att-check:hover .att-tooltip{display:block;}
+  .att-tt-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#9aa3b5;margin-bottom:6px;}
+  .att-tt-row{display:flex;justify-content:space-between;gap:14px;font-size:12px;padding:2px 0;white-space:nowrap;}
+  .att-tt-row.att-yes span:last-child{color:#6fe3a3;}
+  .att-tt-row.att-no span:last-child{color:#ff9b9b;}
+  .att-tt-row.att-pending span:last-child{color:#9aa3b5;}
+
   /* Project cards (empty-state / quick switch grid, shown above tabs when no project selected) */
   .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:20px;}
   .pcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:box-shadow .15s;}
@@ -2087,7 +2098,14 @@ function renderAreaView(p, area){
     <div class="docs-section">
       <div class="section-head">
         <h3 class="section-title" style="cursor:pointer;" onclick="toggleSection('${scopeId}-tbl')"><span style="display:inline-block;width:14px;">${isSectionOpen(scopeId+'-tbl')?'▾':'▸'}</span> Seguimiento semanal de actividades</h3>
-        <button class="add-btn" onclick="openActivityModal('${p.id}','${area.key}', null)">+ Nueva actividad</button>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <label class="att-check">
+            <input type="checkbox" ${((area.asistencia||{})[getCurrentWeekRange().start])? 'checked':''} onchange="toggleAsistencia('${p.id}','${area.key}')">
+            <span>Asistencia a reunión esta semana</span>
+            ${asistenciaTooltip(area)}
+          </label>
+          <button class="add-btn" onclick="openActivityModal('${p.id}','${area.key}', null)">+ Nueva actividad</button>
+        </div>
       </div>
       <div class="kpi-row">
         <div class="kpi proc" title="De todas las actividades de esta área cuya fecha ya pasó (sin importar la semana), cuántas ya se cumplieron"><div class="kpi-label">% de cumplimiento acumulado</div><div class="kpi-val">${(()=>{const afp=cumplidoPctGeneral(area.activities); return afp? afp.pct+'%' : '—';})()}</div></div>
@@ -2421,6 +2439,39 @@ function toggleDoc(projectId, areaKey, docId, field){
     if(doc[field]===undefined) return;
     doc[field] = doc[field]===true? false : (doc[field]===false? null : true);
   });
+}
+
+/* ---- Control interno de asistencia a reuniones (no aparece en el informe PPTX) ----
+ * Se guarda como un mapa { 'YYYY-MM-DD' (lunes de esa semana): true|false } dentro de cada área.
+ * La semana "activa" se calcula sola a partir de la fecha de hoy — no hay que crear
+ * ni resetear nada a mano: en cuanto cambia la semana, aparece una casilla nueva vacía.
+ */
+function weekKeysLast(n){
+  const cur = getCurrentWeekRange().start;
+  const keys = [];
+  for(let i=0;i<n;i++) keys.push(addDaysISO(cur, -7*i));
+  return keys;
+}
+function toggleAsistencia(projectId, areaKey){
+  const wk = getCurrentWeekRange().start;
+  runMutation((freshData)=>{
+    const p = findProject(projectId, freshData); if(!p) return;
+    const area = findArea(p, areaKey); if(!area) return;
+    if(!area.asistencia) area.asistencia = {};
+    area.asistencia[wk] = !area.asistencia[wk];
+  });
+}
+function asistenciaTooltip(area){
+  const keys = weekKeysLast(8);
+  const asis = area.asistencia || {};
+  const rows = keys.map((wk,i)=>{
+    const v = asis[wk];
+    const label = i===0? `${fmtDate(wk)} (esta semana)` : fmtDate(wk);
+    const mark = v===undefined? '· sin marcar' : (v? '✓ Sí asistió' : '✕ No asistió');
+    const cls = v===undefined? 'att-pending' : (v? 'att-yes' : 'att-no');
+    return `<div class="att-tt-row ${cls}"><span>${label}</span><span>${mark}</span></div>`;
+  }).join('');
+  return `<div class="att-tooltip"><div class="att-tt-title">Últimas 8 semanas</div>${rows}</div>`;
 }
 
 /* ---- Compromiso ---- */
@@ -2788,7 +2839,7 @@ async function generateWeeklyPPTX(projectId, areaKeys, fi, ff){
     const acts = area.activities.map((a,i)=>({...a, status:computeStatus(a), localIndex:i+1}));
     const inPeriod = acts.filter(a=> a.fechaLimite>=fi && a.fechaLimite<=ff);
     const cumplidasArea = inPeriod.filter(a=>a.fechaCumplida);
-    const vencidasAreaPeriodo = inPeriod.filter(a=>!a.fechaCumplida);
+    const vencidasAreaPeriodo = inPeriod.filter(a=>a.status.key==='vencido');
     const nextWeekArea = acts.filter(a=>a.fechaLimite>=nStart && a.fechaLimite<=nEnd);
     const vencidosArea = acts.filter(a=>a.status.key==='vencido').length;
     const totalArea = acts.length;
