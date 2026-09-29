@@ -126,10 +126,12 @@
   table.docs-table tbody td{font-size:12.5px;padding:9px 12px;}
 
   /* Control interno de asistencia a reuniones (no visible en el informe) */
-  .att-check{position:relative;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-soft);cursor:pointer;user-select:none;}
+  .att-wrap{position:relative;display:inline-flex;align-items:center;gap:10px;}
+  .att-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-soft);cursor:pointer;user-select:none;}
   .att-check input{cursor:pointer;width:15px;height:15px;}
-  .att-tooltip{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:40;background:#1f2430;color:#fff;border-radius:8px;padding:10px 12px;min-width:220px;box-shadow:0 8px 22px rgba(0,0,0,.25);}
-  .att-check:hover .att-tooltip{display:block;}
+  .att-hist-btn{border:none;background:transparent;cursor:pointer;font-size:11.5px;color:var(--text-soft);padding:3px 6px;border-radius:5px;}
+  .att-hist-btn:hover{background:#eef1f5;color:var(--text);}
+  .att-tooltip{position:absolute;top:calc(100% + 6px);right:0;z-index:40;background:#1f2430;color:#fff;border-radius:8px;padding:10px 12px;min-width:230px;box-shadow:0 8px 22px rgba(0,0,0,.25);}
   .att-tt-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#9aa3b5;margin-bottom:6px;}
   .att-tt-row{display:flex;justify-content:space-between;gap:14px;font-size:12px;padding:4px 4px;white-space:nowrap;border-radius:4px;cursor:pointer;}
   .att-tt-row:hover{background:rgba(255,255,255,.1);}
@@ -2100,11 +2102,14 @@ function renderAreaView(p, area){
       <div class="section-head">
         <h3 class="section-title" style="cursor:pointer;" onclick="toggleSection('${scopeId}-tbl')"><span style="display:inline-block;width:14px;">${isSectionOpen(scopeId+'-tbl')?'▾':'▸'}</span> Seguimiento semanal de actividades</h3>
         <div style="display:flex;align-items:center;gap:14px;">
-          <label class="att-check">
-            <input type="checkbox" ${((area.asistencia||{})[getCurrentWeekRange().start])? 'checked':''} onchange="toggleAsistencia('${p.id}','${area.key}')">
-            <span>Asistencia a reunión esta semana</span>
-            ${asistenciaTooltip(p.id, area)}
-          </label>
+          <div class="att-wrap">
+            <label class="att-check">
+              <input type="checkbox" ${((area.asistencia||{})[getCurrentWeekRange().start])? 'checked':''} onchange="toggleAsistencia('${p.id}','${area.key}')">
+              <span>Asistencia a reunión esta semana</span>
+            </label>
+            <button type="button" class="att-hist-btn" onclick="toggleAttPanel('${p.id}','${area.key}')" title="Ver/corregir semanas anteriores">🕘 últimas semanas</button>
+            ${isAttOpen(p.id, area.key) ? asistenciaTooltip(p.id, area) : ''}
+          </div>
           <button class="add-btn" onclick="openActivityModal('${p.id}','${area.key}', null)">+ Nueva actividad</button>
         </div>
       </div>
@@ -2453,6 +2458,17 @@ function weekKeysLast(n){
   for(let i=0;i<n;i++) keys.push(addDaysISO(cur, -7*i));
   return keys;
 }
+/* Estado de "abierto/cerrado" del panel de últimas semanas. Se guarda en memoria
+ * (igual que isSectionOpen/toggleSection), no en Firestore — así el panel se
+ * mantiene abierto mientras corriges varias semanas seguidas, sin depender de si
+ * el mouse sigue encima (el hover se pierde apenas se redibuja el panel al guardar). */
+window.__attOpen = window.__attOpen || {};
+function isAttOpen(projectId, areaKey){ return !!window.__attOpen[projectId+'-'+areaKey]; }
+function toggleAttPanel(projectId, areaKey){
+  const k = projectId+'-'+areaKey;
+  window.__attOpen[k] = !window.__attOpen[k];
+  renderAll();
+}
 function toggleAsistencia(projectId, areaKey){
   const wk = getCurrentWeekRange().start;
   runMutation((freshData)=>{
@@ -2484,9 +2500,9 @@ function asistenciaTooltip(projectId, area){
     const label = i===0? `${fmtDate(wk)} (esta semana)` : fmtDate(wk);
     const mark = v===undefined? '· sin marcar' : (v? '✓ Sí asistió' : '✕ No asistió');
     const cls = v===undefined? 'att-pending' : (v? 'att-yes' : 'att-no');
-    return `<div class="att-tt-row ${cls}" onclick="event.preventDefault();event.stopPropagation();cycleAsistencia('${projectId}','${area.key}','${wk}');"><span>${label}</span><span>${mark}</span></div>`;
+    return `<div class="att-tt-row ${cls}" onclick="cycleAsistencia('${projectId}','${area.key}','${wk}');"><span>${label}</span><span>${mark}</span></div>`;
   }).join('');
-  return `<div class="att-tooltip"><div class="att-tt-title">Últimas 8 semanas <span style="text-transform:none;letter-spacing:0;">(clic para corregir)</span></div>${rows}</div>`;
+  return `<div class="att-tooltip att-panel"><div class="att-tt-title">Últimas 8 semanas <span style="text-transform:none;letter-spacing:0;">(clic en una fila para corregirla)</span></div>${rows}</div>`;
 }
 
 /* ---- Compromiso ---- */
