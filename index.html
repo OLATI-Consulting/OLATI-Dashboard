@@ -131,7 +131,8 @@
   .att-tooltip{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:40;background:#1f2430;color:#fff;border-radius:8px;padding:10px 12px;min-width:220px;box-shadow:0 8px 22px rgba(0,0,0,.25);}
   .att-check:hover .att-tooltip{display:block;}
   .att-tt-title{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#9aa3b5;margin-bottom:6px;}
-  .att-tt-row{display:flex;justify-content:space-between;gap:14px;font-size:12px;padding:2px 0;white-space:nowrap;}
+  .att-tt-row{display:flex;justify-content:space-between;gap:14px;font-size:12px;padding:4px 4px;white-space:nowrap;border-radius:4px;cursor:pointer;}
+  .att-tt-row:hover{background:rgba(255,255,255,.1);}
   .att-tt-row.att-yes span:last-child{color:#6fe3a3;}
   .att-tt-row.att-no span:last-child{color:#ff9b9b;}
   .att-tt-row.att-pending span:last-child{color:#9aa3b5;}
@@ -2102,7 +2103,7 @@ function renderAreaView(p, area){
           <label class="att-check">
             <input type="checkbox" ${((area.asistencia||{})[getCurrentWeekRange().start])? 'checked':''} onchange="toggleAsistencia('${p.id}','${area.key}')">
             <span>Asistencia a reunión esta semana</span>
-            ${asistenciaTooltip(area)}
+            ${asistenciaTooltip(p.id, area)}
           </label>
           <button class="add-btn" onclick="openActivityModal('${p.id}','${area.key}', null)">+ Nueva actividad</button>
         </div>
@@ -2461,7 +2462,21 @@ function toggleAsistencia(projectId, areaKey){
     area.asistencia[wk] = !area.asistencia[wk];
   });
 }
-function asistenciaTooltip(area){
+/* Corrige la asistencia de cualquier semana (pasada o actual) desde el tooltip.
+ * Ciclo: sin marcar → Sí asistió → No asistió → sin marcar (de vuelta), para poder
+ * también "deshacer" un check puesto por error. */
+function cycleAsistencia(projectId, areaKey, weekKey){
+  runMutation((freshData)=>{
+    const p = findProject(projectId, freshData); if(!p) return;
+    const area = findArea(p, areaKey); if(!area) return;
+    if(!area.asistencia) area.asistencia = {};
+    const cur = area.asistencia[weekKey];
+    if(cur===undefined) area.asistencia[weekKey] = true;
+    else if(cur===true) area.asistencia[weekKey] = false;
+    else delete area.asistencia[weekKey];
+  });
+}
+function asistenciaTooltip(projectId, area){
   const keys = weekKeysLast(8);
   const asis = area.asistencia || {};
   const rows = keys.map((wk,i)=>{
@@ -2469,9 +2484,9 @@ function asistenciaTooltip(area){
     const label = i===0? `${fmtDate(wk)} (esta semana)` : fmtDate(wk);
     const mark = v===undefined? '· sin marcar' : (v? '✓ Sí asistió' : '✕ No asistió');
     const cls = v===undefined? 'att-pending' : (v? 'att-yes' : 'att-no');
-    return `<div class="att-tt-row ${cls}"><span>${label}</span><span>${mark}</span></div>`;
+    return `<div class="att-tt-row ${cls}" onclick="event.preventDefault();event.stopPropagation();cycleAsistencia('${projectId}','${area.key}','${wk}');"><span>${label}</span><span>${mark}</span></div>`;
   }).join('');
-  return `<div class="att-tooltip"><div class="att-tt-title">Últimas 8 semanas</div>${rows}</div>`;
+  return `<div class="att-tooltip"><div class="att-tt-title">Últimas 8 semanas <span style="text-transform:none;letter-spacing:0;">(clic para corregir)</span></div>${rows}</div>`;
 }
 
 /* ---- Compromiso ---- */
