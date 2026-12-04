@@ -477,6 +477,249 @@
     html, body{width:auto !important;background:#fff !important;}
   }
 
+  /* =================================================================
+     V2 · Más color, menú lateral ordenado y Panel de proyectos
+     ================================================================= */
+  :root{
+    --c-blue:#3b82f6; --c-teal:#14b8a6; --c-violet:#8b5cf6; --c-amber:#f59e0b; --c-pink:#ec4899; --c-green:#22c55e;
+  }
+  body{
+    background:
+      radial-gradient(1200px 600px at 110% -10%, rgba(20,135,196,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(139,92,246,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+
+  /* ---------- Menú lateral ---------- */
+  .sidebar{background:linear-gradient(185deg,#0b1a2c 0%,#11263e 45%,#15335a 100%);}
+  .sidebar::after{content:"";position:absolute;bottom:-60px;right:-80px;width:240px;height:240px;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(139,92,246,.18),transparent);}
+  .side-scroll{position:relative;z-index:1;}
+  .side-item.home{margin:4px 0 2px;}
+  .side-item.home .si-ico{color:#7dd3fc;}
+  .side-item.home.active{background:linear-gradient(90deg,rgba(56,189,248,.28),rgba(139,92,246,.14));}
+  .si-count{font-size:10.5px;font-weight:700;color:#bae6fd;background:rgba(56,189,248,.16);border-radius:20px;padding:1px 8px;}
+  .side-item .si-dot{border-radius:50%;}
+  .side-item.active{background:linear-gradient(90deg,color-mix(in srgb,var(--ac,var(--brand)) 38%,transparent),color-mix(in srgb,var(--ac,var(--brand)) 8%,transparent));}
+  .side-item.active::before{background:var(--ac,var(--brand));box-shadow:0 0 10px var(--ac,var(--brand));}
+
+  /* Selector de proyecto */
+  .proj-switch{position:relative;margin-bottom:6px;}
+  .switch-btn{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;cursor:pointer;text-align:left;
+    border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;transition:background .15s,border-color .15s;}
+  .switch-btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18);}
+  .switch-btn .sw-chev{color:#8ea6c0;display:grid;place-items:center;}
+  .switch-btn .sw-chev svg{width:16px;height:16px;}
+  .pavatar.ghost{background:rgba(255,255,255,.08);box-shadow:none;color:#9fc3e3;}
+  .pavatar.ghost svg{width:16px;height:16px;}
+  .pavatar.sm{width:26px;height:26px;border-radius:7px;font-size:10.5px;}
+  .switch-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#fff;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.35);
+    overflow:hidden;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:opacity .16s,transform .16s var(--ease);}
+  .switch-menu.open{opacity:1;transform:none;pointer-events:auto;}
+  .sm-scroll{max-height:300px;overflow-y:auto;padding:6px;}
+  .switch-menu .side-project{color:var(--text);padding:7px 8px;}
+  .switch-menu .side-project:hover{background:#f1f5f9;}
+  .switch-menu .side-project.active{background:var(--brand-soft);box-shadow:none;}
+  .switch-menu .ptxt b{color:var(--text);font-size:12.8px;}
+  .switch-menu .ptxt small{color:var(--text-soft);}
+  .sm-empty{padding:14px;font-size:12.5px;color:var(--text-soft);text-align:center;}
+  .sm-foot{display:flex;border-top:1px solid var(--border);}
+  .sm-link{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:none;background:#f8fafc;color:var(--brand-2);font-size:12.5px;font-weight:600;cursor:pointer;}
+  .sm-link + .sm-link{border-left:1px solid var(--border);}
+  .sm-link:hover{background:var(--brand-soft);}
+  .sm-link svg{width:15px;height:15px;}
+  .side-archived{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:#ddd6fe;background:rgba(139,92,246,.18);border-radius:9px;padding:7px 10px;margin:4px 0 2px;}
+  .side-archived svg{width:15px;height:15px;}
+
+  /* Grupos plegables */
+  .side-label.toggle{width:calc(100% - 4px);display:flex;align-items:center;justify-content:space-between;border:none;background:none;cursor:pointer;padding:0;font-family:inherit;}
+  .side-label.toggle:hover{color:#a9c4e0;}
+  .side-label.toggle svg{width:13px;height:13px;transition:transform .2s var(--ease);}
+  .side-group.open .side-label.toggle svg{transform:rotate(90deg);}
+  .side-group-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s var(--ease);}
+  .side-group-body > div{overflow:hidden;}
+  .side-group.open .side-group-body{grid-template-rows:1fr;}
+
+  /* Accesos en mosaico (menos texto, más color) */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:2px 0 4px;}
+  .tile{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:10px;border-radius:11px;cursor:pointer;text-align:left;
+    border:1px solid color-mix(in srgb,var(--tc) 30%,transparent);background:color-mix(in srgb,var(--tc) 12%,transparent);color:#e2e8f0;
+    transition:transform .15s var(--ease),background .15s,border-color .15s;}
+  .tile:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--tc) 24%,transparent);border-color:color-mix(in srgb,var(--tc) 55%,transparent);}
+  .tile-ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--tc);color:#fff;box-shadow:0 4px 10px color-mix(in srgb,var(--tc) 40%,transparent);}
+  .tile-ico svg{width:16px;height:16px;}
+  .tile-txt{font-size:11.5px;font-weight:600;line-height:1.2;}
+
+  /* Pie del menú: acciones en una sola fila */
+  .foot-actions{display:flex;gap:6px;}
+  .fa-btn{flex:1;height:36px;display:grid;place-items:center;border-radius:9px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:#b6c6d8;cursor:pointer;transition:all .15s;}
+  .fa-btn:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateY(-1px);}
+  .fa-btn:first-child{background:linear-gradient(135deg,#1487c4,#3b82f6);color:#fff;border-color:transparent;}
+  .fa-btn svg{width:17px;height:17px;}
+
+  /* Menú colapsado (solo íconos) */
+  body.sidebar-collapsed .switch-btn{justify-content:center;padding:8px 0;}
+  body.sidebar-collapsed .switch-btn .sw-chev, body.sidebar-collapsed .si-count{display:none;}
+  body.sidebar-collapsed .switch-menu{left:0;right:auto;width:240px;}
+  body.sidebar-collapsed .tiles{grid-template-columns:1fr;}
+  body.sidebar-collapsed .tile{align-items:center;padding:8px 0;}
+  body.sidebar-collapsed .tile-txt{display:none;}
+  body.sidebar-collapsed .side-label.toggle{justify-content:center;height:auto;font-size:0;background:none;margin:14px 0 6px;}
+  body.sidebar-collapsed .side-label.toggle span{display:none;}
+  body.sidebar-collapsed .side-label.toggle svg{width:12px;height:12px;color:#6f8aa8;}
+  body.sidebar-collapsed .foot-actions{flex-direction:column;}
+  body.sidebar-collapsed .side-archived span{display:none;}
+  body.sidebar-collapsed .side-archived{justify-content:center;}
+  @media (max-width:1000px){
+    body.sidebar-collapsed .tile-txt, body.sidebar-collapsed .side-label.toggle span{display:revert;}
+  }
+
+  /* ---------- Barra superior ---------- */
+  .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+    background:linear-gradient(90deg,var(--brand),var(--c-violet),var(--c-pink),var(--c-amber));opacity:.55;}
+  .crumb a{color:var(--text-soft);text-decoration:none;}
+  .crumb a:hover{color:var(--brand-2);text-decoration:underline;}
+
+  /* ---------- KPIs con color ---------- */
+  .kpi{background:linear-gradient(140deg,color-mix(in srgb,var(--kc,var(--steel)) 9%,#fff) 0%,#fff 62%);border-color:color-mix(in srgb,var(--kc,var(--steel)) 18%,var(--border));}
+  .kpi::before{background:var(--kc,var(--steel)) !important;}
+  .kpi .kpi-val{color:var(--kc,var(--navy)) !important;}
+  .kpi::selection{background:none;}
+  .kpi{background-image:
+      radial-gradient(70px 70px at 100% 0%, color-mix(in srgb,var(--kc,var(--steel)) 16%,transparent), transparent 70%),
+      linear-gradient(140deg,color-mix(in srgb,var(--kc,var(--steel)) 8%,#fff) 0%,#fff 62%);}
+  .kpi.ok{--kc:var(--ok);} .kpi.proc{--kc:var(--proc);} .kpi.warn{--kc:var(--warn);} .kpi.bad{--kc:var(--bad);} .kpi.neutral{--kc:#334e6e;}
+  .kpi.c1{--kc:#16a34a;} .kpi.c2{--kc:#d97706;} .kpi.c3{--kc:#475569;} .kpi.c4{--kc:#7c3aed;}
+
+  .chart-card{position:relative;overflow:hidden;}
+  .chart-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--c-violet));opacity:.7;}
+  .charts-row .chart-card:nth-child(2)::before{background:linear-gradient(90deg,var(--c-teal),var(--c-green));}
+  .docs-section h3.section-title::before{content:"";width:8px;height:8px;border-radius:3px;margin-right:6px;background:linear-gradient(135deg,var(--brand),var(--c-violet));}
+  .view-head h3.vh{background:linear-gradient(90deg,var(--navy),#1f5f99);-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  /* Cabecera del proyecto con el color del cliente */
+  .project-meta{background:
+      radial-gradient(600px 220px at 100% 0%, color-mix(in srgb,var(--pc) 10%,transparent), transparent 70%),
+      linear-gradient(180deg,color-mix(in srgb,var(--pc) 4%,#fff),#fff);}
+  .project-meta .pactions button.primary{background:linear-gradient(135deg,var(--brand),#3b82f6);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(20,135,196,.3);}
+  .project-meta .pactions button.primary:hover{color:#fff;background:linear-gradient(135deg,var(--brand-2),#2563eb);}
+  .project-meta .pactions button.archp:hover{border-color:#8b5cf6;color:#6d28d9;background:#f3effe;}
+  .archived-banner{display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;border-radius:12px;
+    background:linear-gradient(90deg,#f3effe,#faf8ff);border:1px solid #ddd6fe;color:#4c1d95;font-size:13px;animation:rise .35s var(--ease);}
+  .archived-banner svg{color:#7c3aed;}
+  .archived-banner span{flex:1;}
+  .archived-banner button{display:flex;align-items:center;gap:6px;border:none;background:#7c3aed;color:#fff;font-weight:600;font-size:12.5px;padding:8px 13px;border-radius:9px;cursor:pointer;}
+  .archived-banner button:hover{background:#6d28d9;}
+  .archived-banner button svg{color:#fff;width:15px;height:15px;}
+
+  /* ---------- Panel de proyectos ---------- */
+  .pf-hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+    padding:28px 28px 26px;margin-bottom:22px;border-radius:20px;color:#fff;
+    background:
+      radial-gradient(420px 220px at 90% 10%, rgba(236,72,153,.35), transparent 70%),
+      radial-gradient(520px 260px at 60% 120%, rgba(139,92,246,.45), transparent 70%),
+      linear-gradient(120deg,#0f2540 0%,#14507e 55%,#1487c4 100%);
+    box-shadow:0 14px 34px rgba(20,80,126,.25);}
+  .pf-hero h2{margin:6px 0 6px;font-size:28px;}
+  .pf-hero p{margin:0;color:#d6e6f5;font-size:14px;max-width:560px;line-height:1.5;}
+  .pf-eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bfe3f7;}
+  .pf-eyebrow img{height:18px;}
+  .add-btn.light{background:#fff;color:#0e6a9e;box-shadow:0 6px 18px rgba(0,0,0,.18);}
+  .add-btn.light:hover{background:#f0f9ff;color:#0e6a9e;}
+  .add-btn svg{width:16px;height:16px;}
+  .pf-chart-box{position:relative;}
+  .pf-chart-box canvas{max-height:none !important;}
+
+  .pf-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px;}
+  .pf-toolbar .filter-bar{margin:0;}
+  .fp-n{display:inline-block;min-width:18px;margin-left:4px;padding:0 6px;border-radius:10px;background:rgba(0,0,0,.07);font-size:10.5px;}
+  .filter-pill.active .fp-n{background:rgba(255,255,255,.25);}
+  .filter-pill.f-activo.active{background:#16a34a;border-color:#16a34a;}
+  .filter-pill.f-pausado.active{background:#d97706;border-color:#d97706;}
+  .filter-pill.f-cerrado.active{background:#475569;border-color:#475569;}
+  .filter-pill.f-archivado.active{background:#7c3aed;border-color:#7c3aed;}
+  .pf-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:11px;padding:0 12px;min-width:280px;color:var(--text-mute);box-shadow:var(--shadow-sm);transition:border-color .15s, box-shadow .15s;}
+  .pf-search:focus-within{border-color:var(--brand);box-shadow:0 0 0 4px rgba(20,135,196,.12);}
+  .pf-search input{border:none;outline:none;background:none;padding:10px 0;font:inherit;font-size:13px;flex:1;color:var(--text);}
+
+  .pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+  .pf-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 18px 14px;cursor:pointer;
+    box-shadow:var(--shadow-sm);transition:transform .2s var(--ease), box-shadow .2s, border-color .2s;}
+  .pf-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--pc),color-mix(in srgb,var(--pc) 40%,#8b5cf6));}
+  .pf-card::after{content:"";position:absolute;right:-50px;top:-50px;width:140px;height:140px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--pc) 13%,transparent),transparent);pointer-events:none;}
+  .pf-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,34,56,.12);border-color:color-mix(in srgb,var(--pc) 35%,var(--border));}
+  .pf-card.is-archived{background:linear-gradient(180deg,#faf9fe,#fff);}
+  .pf-card.is-archived::before{background:repeating-linear-gradient(45deg,#a78bfa 0 8px,#c4b5fd 8px 16px);}
+  .pf-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .pf-logo{width:40px;height:40px;object-fit:contain;border-radius:9px;border:1px solid var(--border-2);padding:3px;background:#fff;}
+  .pf-name{flex:1;min-width:0;}
+  .pf-name h4{margin:0;font-size:16px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pf-name small{display:block;font-size:12px;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pf-estado{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;}
+  .pf-estado::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .pf-estado.activo{background:#dcfce7;color:#15803d;}
+  .pf-estado.activo::before{animation:pulse 1.8s infinite;}
+  .pf-estado.pausado{background:#fef3c7;color:#b45309;}
+  .pf-estado.cerrado{background:#e2e8f0;color:#475569;}
+  .pf-estado.archivado{background:#ede9fe;color:#6d28d9;}
+  .pf-normas{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+  .pf-normas span{font-family:'IBM Plex Mono',monospace;font-size:10px;padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--pc) 10%,#fff);color:color-mix(in srgb,var(--pc) 80%,#000);}
+  .pf-progress{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+  .pf-pl{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--text-soft);}
+  .pf-pl span{display:flex;align-items:center;gap:4px;}
+  .pf-pl svg{width:13px;height:13px;}
+  .pf-pl b{font-size:13px;color:var(--navy);}
+  .pf-bar{height:8px;border-radius:6px;background:#eef2f7;overflow:hidden;margin-bottom:3px;}
+  .pf-bar.thin{height:5px;}
+  .pf-bar .bar-fill{height:100%;border-radius:6px;}
+  .pf-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px 0;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);margin-bottom:10px;}
+  .pf-stats div{text-align:center;}
+  .pf-stats b{display:block;font-family:'Space Grotesk',sans-serif;font-size:17px;color:var(--navy);}
+  .pf-stats span{font-size:9.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-mute);font-weight:600;}
+  .pf-stats .c-proc b{color:var(--proc);} .pf-stats .c-warn b{color:var(--warn);} .pf-stats .c-bad b{color:var(--bad);}
+  .pf-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .pf-dates{font-size:11px;color:var(--text-soft);}
+  .pf-dates b{color:var(--ok);font-weight:600;}
+  .pf-dates b.neg{color:var(--bad);}
+  .pf-actions{display:flex;gap:6px;align-items:center;}
+  .pf-btn{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--text-soft);cursor:pointer;transition:all .15s;}
+  .pf-btn svg{width:16px;height:16px;}
+  .pf-btn[data-report]:hover{border-color:var(--brand);color:#fff;background:var(--brand);}
+  .pf-btn[data-arch]:hover{border-color:#7c3aed;color:#fff;background:#7c3aed;}
+  .pf-open{display:flex;align-items:center;gap:3px;height:32px;padding:0 10px 0 12px;border-radius:9px;border:none;cursor:pointer;font-weight:600;font-size:12.5px;
+    background:color-mix(in srgb,var(--pc) 12%,#fff);color:color-mix(in srgb,var(--pc) 85%,#000);transition:all .15s;}
+  .pf-open svg{width:14px;height:14px;transition:transform .15s;}
+  .pf-card:hover .pf-open{background:var(--pc);color:#fff;}
+  .pf-card:hover .pf-open svg{transform:translateX(2px);}
+  .pf-empty{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--text-soft);font-size:13.5px;background:#fff;border:1px dashed var(--border);border-radius:16px;}
+
+  .anim .portfolio .pf-hero{animation:rise .45s var(--ease) both;}
+  .anim .portfolio .kpi{animation:pop .45s var(--ease) both;}
+  .anim .portfolio .kpi:nth-child(2){animation-delay:.05s} .anim .portfolio .kpi:nth-child(3){animation-delay:.1s}
+  .anim .portfolio .kpi:nth-child(4){animation-delay:.15s} .anim .portfolio .kpi:nth-child(5){animation-delay:.2s}
+  .anim .portfolio .kpi:nth-child(6){animation-delay:.25s} .anim .portfolio .kpi:nth-child(7){animation-delay:.3s}
+  .anim .portfolio .chart-card{animation:rise .5s var(--ease) .2s both;}
+  .anim .portfolio .pf-card{animation:rise .45s var(--ease) both;}
+  .anim .portfolio .pf-card:nth-child(2){animation-delay:.06s} .anim .portfolio .pf-card:nth-child(3){animation-delay:.12s}
+  .anim .portfolio .pf-card:nth-child(4){animation-delay:.18s} .anim .portfolio .pf-card:nth-child(n+5){animation-delay:.24s}
+  .anim .portfolio .bar-fill{animation:grow .9s var(--ease) .3s both;}
+
+  @media (max-width:760px){
+    .pf-hero{padding:22px 20px;}
+    .pf-hero h2{font-size:23px;}
+    .pf-search{min-width:0;width:100%;}
+    .pf-grid{grid-template-columns:1fr;}
+  }
+  @media print{
+    .archived-banner{display:none !important;}
+    .view-head h3.vh{color:var(--navy) !important;background:none !important;}
+  }
+
+  .kpi-row{grid-template-columns:repeat(auto-fit,minmax(124px,1fr));}
+  .pf-toolbar{scroll-margin-top:80px;}
+  .pf-stats span{text-transform:none;letter-spacing:0;font-size:10.5px;white-space:nowrap;}
+
 </style>
 </head>
 <body>
@@ -489,16 +732,22 @@
     <div class="bt"><b>OLATI</b><small>Consulting</small></div>
   </div>
   <div class="side-scroll">
-    <div class="side-label">Proyectos</div>
-    <nav id="ptabs"></nav>
-    <button class="side-item add" id="btnNewProject"><span class="si-ico"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="si-txt">Nuevo proyecto</span></button>
+    <button class="side-item home" id="navHome" onclick="goHome()" title="Panel de proyectos">
+      <span class="si-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
+      <span class="si-txt">Panel de proyectos</span><span class="si-count" id="navHomeCount"></span>
+    </button>
+    <div class="side-label">Proyecto</div>
+    <div id="projSwitch" class="proj-switch"></div>
     <div id="sideProjectNav"></div>
   </div>
   <div class="side-foot">
-    <button class="side-item" id="btnReportAll" title="Informe completo (todos los proyectos)"><span class="si-ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span class="si-txt">Informe completo</span></button>
-    <button class="side-item" id="btnExportAll" title="Exportar todo (.json)"><span class="si-ico"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span class="si-txt">Exportar respaldo (.json)</span></button>
-    <label class="side-item" for="fileImportAll" title="Importar respaldo (.json)"><span class="si-ico"><svg viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg></span><span class="si-txt">Importar respaldo</span></label>
-    <input type="file" id="fileImportAll" accept="application/json">
+    <div class="foot-actions">
+      <button class="fa-btn" id="btnNewProject" title="Nuevo proyecto"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="fa-btn" id="btnReportAll" title="Imprimir informe consolidado (todos los proyectos activos)"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+      <button class="fa-btn" id="btnExportAll" title="Exportar respaldo de todo (.json)"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+      <label class="fa-btn" for="fileImportAll" title="Importar respaldo (.json)"><svg viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg></label>
+      <input type="file" id="fileImportAll" accept="application/json">
+    </div>
     <div class="sync saving" id="syncStatus" title="Estado de la conexión con la base de datos"><span class="sync-dot"></span><span class="sync-txt">Conectando…</span></div>
   </div>
 </aside>
@@ -990,8 +1239,30 @@ const ICONS = {
   down:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   up:'<svg viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>',
   edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
-  chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
+  chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+  grid:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>',
+  archive:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M10 12.5h4"/></svg>',
+  unarchive:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5M12 17.5v-6M9.5 14l2.5-2.5 2.5 2.5"/></svg>',
+  ppt:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 13V9h2.5a1.6 1.6 0 0 1 0 3.2H8"/><path d="M14 13v-2.5M17 13V9"/></svg>',
+  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
+  updown:'<svg viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>',
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
 };
+function todayISO(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+const ESTADO_LABEL = {activo:'Activo', pausado:'Pausado', cerrado:'Cerrado'};
+/* Resumen numérico de un proyecto (se usa en el panel de proyectos) */
+function projectSummary(p){
+  const acts = allActivitiesFlat(p).filter(a=> a.areaKey!=='OLATI_INTERNO').map(a=>({...a, status:computeStatus(a)}));
+  const c = k=> acts.filter(a=>a.status.key===k).length;
+  const g = cumplidoPctGeneral(acts);
+  let tiempo = null, diasRest = null;
+  if(p.fechaInicio && p.fechaLimite){
+    const s = new Date(p.fechaInicio+'T00:00:00'), e = new Date(p.fechaLimite+'T00:00:00'), t = new Date(todayISO()+'T00:00:00');
+    if(e>s){ tiempo = Math.max(0, Math.min(100, Math.round((t-s)/(e-s)*100))); diasRest = Math.round((e-t)/86400000); }
+  }
+  return { total:acts.length, cumplidos:c('cumplido_tiempo')+c('cumplido_retraso'), enProceso:c('en_proceso'), porVencer:c('por_vencer'),
+           vencidos:c('vencido'), pct: g? g.pct : null, tiempo, diasRest, areas:p.areas.filter(a=>a.key!=='OLATI_INTERNO').length };
+}
 function initials(name){
   const skip = /^(s\.?a\.?c?\.?|s\.?r\.?l\.?|e\.?i\.?r\.?l\.?|s\.?a\.?a\.?|de|del|la|y)$/i;
   const words = (name||'').split(/[\s\-]+/).filter(w=> w && !skip.test(w));
@@ -1000,67 +1271,127 @@ function initials(name){
 function areaVencidas(area){
   return area.activities.filter(a=> computeStatus(a).key==='vencido').length;
 }
+let currentView = 'portfolio';           // 'portfolio' (todos los proyectos) | 'project'
+let portfolioFilter = 'todos';
+let __sideMenuOpen = false;
+function goHome(){
+  currentView = 'portfolio';
+  document.body.classList.remove('sidebar-open');
+  renderAll();
+}
 function goTo(projectId, areaKey){
+  currentView = 'project';
   currentProjectId = projectId; currentAreaKey = areaKey || 'general';
   document.body.classList.remove('sidebar-open');
   renderAll();
 }
+/* Grupos plegables del menú (se recuerda el estado en este navegador) */
+let __groups = {};
+try{ __groups = JSON.parse(localStorage.getItem('olati.groups')||'{}'); }catch(e){}
+function groupOpen(id, def){ return __groups[id]===undefined ? def : __groups[id]; }
+function toggleGroup(id, def){
+  __groups[id] = !groupOpen(id, def);
+  try{ localStorage.setItem('olati.groups', JSON.stringify(__groups)); }catch(e){}
+  renderSidebar();
+}
+function sideGroup(id, label, def, body){
+  const open = groupOpen(id, def);
+  return `<div class="side-group ${open?'open':''}">
+    <button class="side-label toggle" onclick="toggleGroup('${id}', ${def})"><span>${label}</span>${ICONS.chev}</button>
+    <div class="side-group-body"><div>${body}</div></div>
+  </div>`;
+}
 function renderSidebar(){
-  /* --- Proyectos --- */
-  const plist = document.getElementById('ptabs');
-  plist.innerHTML = DATA.projects.map(p=>`
-    <button class="side-project ${p.id===currentProjectId?'active':''}" data-pid="${p.id}" title="${p.empresa||''} — ${p.servicio||''}">
-      <span class="pavatar" style="--pc:${p.color||'#1487c4'}">${initials(p.empresa)}</span>
-      <span class="ptxt"><b>${p.empresa || '(sin nombre)'}</b><small>${p.servicio||''}</small></span>
-      <span class="pstate ${p.estado||'activo'}" title="${p.estado||'activo'}"></span>
-    </button>`).join('');
-  plist.querySelectorAll('[data-pid]').forEach(b=> b.addEventListener('click', ()=> goTo(b.dataset.pid, 'general')));
+  const isPortfolio = currentView==='portfolio';
+  const visibles = DATA.projects.filter(p=> !p.archivado);
+  document.getElementById('navHome').classList.toggle('active', isPortfolio);
+  const cnt = document.getElementById('navHomeCount');
+  if(cnt) cnt.textContent = visibles.length || '';
 
-  /* --- Áreas y herramientas del proyecto actual --- */
+  /* --- Selector de proyecto (reemplaza la lista larga) --- */
   const p = findProject(currentProjectId);
+  const sw = document.getElementById('projSwitch');
+  const curr = (!isPortfolio && p) ? p : null;
+  const order = {activo:0, pausado:1, cerrado:2};
+  const lista = visibles.slice().sort((a,b)=> (order[a.estado||'activo']-order[b.estado||'activo']) || (a.empresa||'').localeCompare(b.empresa||''));
+  sw.innerHTML = `
+    <button class="switch-btn ${curr?'has':''}" id="switchBtn" title="Cambiar de proyecto">
+      ${curr ? `<span class="pavatar" style="--pc:${curr.color||'#1487c4'}">${initials(curr.empresa)}</span>
+                <span class="ptxt"><b>${curr.empresa||'(sin nombre)'}</b><small>${curr.servicio||''}</small></span>`
+             : `<span class="pavatar ghost">${ICONS.grid}</span><span class="ptxt"><b>Elegir proyecto</b><small>${visibles.length} proyecto(s)</small></span>`}
+      <span class="sw-chev">${ICONS.updown}</span>
+    </button>
+    <div class="switch-menu ${__sideMenuOpen?'open':''}">
+      <div class="sm-scroll" id="ptabs">
+        ${lista.map(x=>`
+          <button class="side-project ${x.id===currentProjectId && !isPortfolio?'active':''}" data-pid="${x.id}">
+            <span class="pavatar sm" style="--pc:${x.color||'#1487c4'}">${initials(x.empresa)}</span>
+            <span class="ptxt"><b>${x.empresa||'(sin nombre)'}</b><small>${x.servicio||''}</small></span>
+            <span class="pstate ${x.estado||'activo'}" title="${ESTADO_LABEL[x.estado||'activo']}"></span>
+          </button>`).join('') || '<div class="sm-empty">No hay proyectos todavía.</div>'}
+      </div>
+      <div class="sm-foot">
+        <button class="sm-link" id="smAll">${ICONS.grid} Ver todos</button>
+        <button class="sm-link" id="smNew">${ICONS.plus} Nuevo</button>
+      </div>
+    </div>`;
+  sw.querySelector('#switchBtn').addEventListener('click', e=>{ e.stopPropagation(); __sideMenuOpen = !__sideMenuOpen; sw.querySelector('.switch-menu').classList.toggle('open', __sideMenuOpen); });
+  sw.querySelectorAll('[data-pid]').forEach(b=> b.addEventListener('click', ()=>{ __sideMenuOpen=false; goTo(b.dataset.pid, 'general'); }));
+  sw.querySelector('#smAll').addEventListener('click', ()=>{ __sideMenuOpen=false; goHome(); });
+  sw.querySelector('#smNew').addEventListener('click', ()=>{ __sideMenuOpen=false; sw.querySelector('.switch-menu').classList.remove('open'); openProjectModal(null); });
+
+  /* --- Áreas y accesos del proyecto abierto --- */
   const ctx = document.getElementById('sideProjectNav');
-  if(!p){ ctx.innerHTML = ''; return; }
+  if(isPortfolio || !p){ ctx.innerHTML = ''; return; }
   const item = (key, label, color, badge) => `
-    <button class="side-item ${currentAreaKey===key?'active':''}" data-area="${key}">
+    <button class="side-item ${currentAreaKey===key?'active':''}" data-area="${key}" style="--ac:${color||'var(--brand)'}" title="${label}">
       ${key==='general' ? `<span class="si-ico">${ICONS.home}</span>` : `<span class="si-dot" style="background:${color}"></span>`}
       <span class="si-txt">${label}</span>
       ${badge? `<span class="si-badge" title="${badge} vencida(s)">${badge}</span>` : ''}
     </button>`;
-  const tool = (cls, icon, label) => `<button class="side-item tool ${cls}"><span class="si-ico">${ICONS[icon]}</span><span class="si-txt">${label}</span></button>`;
-  ctx.innerHTML = `
-    <div class="side-label">Áreas · ${p.empresa||''}</div>
-    ${item('general','Panel general')}
-    ${p.areas.map(a=> item(a.key, a.label, a.color, areaVencidas(a))).join('')}
-    <button class="side-item add" id="sideAddArea"><span class="si-ico">${ICONS.plus}</span><span class="si-txt">Agregar área</span></button>
-
-    <div class="side-label">Herramientas</div>
-    ${tool('t-cal','cal','Calendario')}
-    ${tool('t-people','people','Personas')}
-    ${tool('t-byperson','list','Por responsable')}
-    ${tool('t-gantt','gantt','Gantt interno')}
-
-    <div class="side-label">Informes</div>
-    ${tool('t-custom','report','Informe por período')}
-    ${tool('t-ganttrep','trend','Informe de avance (Gantt)')}
-    ${tool('t-print','print','Imprimir proyecto')}
-  `;
+  const tile = (cls, icon, label, color) => `<button class="tile ${cls}" style="--tc:${color}" title="${label}"><span class="tile-ico">${ICONS[icon]}</span><span class="tile-txt">${label}</span></button>`;
+  ctx.innerHTML =
+    (p.archivado? `<div class="side-archived">${ICONS.archive}<span>Proyecto archivado</span></div>` : '') +
+    sideGroup('areas', 'Áreas', true, `
+      ${item('general','Panel del proyecto')}
+      ${p.areas.map(a=> item(a.key, a.label, a.color, areaVencidas(a))).join('')}
+      <button class="side-item add" id="sideAddArea"><span class="si-ico">${ICONS.plus}</span><span class="si-txt">Agregar área</span></button>`) +
+    sideGroup('tools', 'Herramientas', true, `<div class="tiles">
+      ${tile('t-cal','cal','Calendario','#3b82f6')}
+      ${tile('t-people','people','Personas','#14b8a6')}
+      ${tile('t-byperson','list','Responsables','#8b5cf6')}
+      ${tile('t-gantt','gantt','Gantt','#f59e0b')}
+    </div>`) +
+    sideGroup('reports', 'Informes', true, `<div class="tiles">
+      ${tile('t-full','ppt','Informe completo','#1487c4')}
+      ${tile('t-custom','report','Por período','#22c55e')}
+      ${tile('t-ganttrep','trend','Avance Gantt','#ec4899')}
+      ${tile('t-print','print','PDF / Imprimir','#94a3b8')}
+    </div>`);
   ctx.querySelectorAll('[data-area]').forEach(b=> b.addEventListener('click', ()=> goTo(p.id, b.dataset.area)));
-  ctx.querySelector('#sideAddArea').addEventListener('click', ()=> openAreaModal(p));
-  const on = (sel, fn) => ctx.querySelector(sel).addEventListener('click', ()=>{ document.body.classList.remove('sidebar-open'); fn(); });
+  const add = ctx.querySelector('#sideAddArea'); if(add) add.addEventListener('click', ()=> openAreaModal(p));
+  const on = (sel, fn) => { const el = ctx.querySelector(sel); if(el) el.addEventListener('click', ()=>{ document.body.classList.remove('sidebar-open'); fn(); }); };
   on('.t-cal',      ()=> openCalendarModal(p.id));
   on('.t-people',   ()=> openPeopleModal(p.id));
   on('.t-byperson', ()=> openByPersonModal(p.id));
   on('.t-gantt',    ()=> openGanttModal(p.id));
+  on('.t-full',     ()=> generateProjectFullPPTX(p.id));
   on('.t-custom',   ()=> openCustomReportModal(p.id));
   on('.t-ganttrep', ()=> generateGanttProgressPPTX(p.id));
   on('.t-print',    ()=> printProject(p));
 }
+document.addEventListener('click', e=>{
+  if(!__sideMenuOpen) return;
+  if(e.target.closest('#projSwitch')) return;
+  __sideMenuOpen = false;
+  const m = document.querySelector('.switch-menu'); if(m) m.classList.remove('open');
+});
 function renderTopbar(){
   const p = findProject(currentProjectId);
   const crumb = document.getElementById('crumb');
-  if(!p){ crumb.innerHTML = '<b>Proyectos</b>'; return; }
+  if(currentView==='portfolio' || !p){ crumb.innerHTML = '<b>Panel de proyectos</b>'; return; }
   const area = currentAreaKey==='general' ? null : findArea(p, currentAreaKey);
-  crumb.innerHTML = `<span>${p.empresa||'(sin nombre)'}</span>${ICONS.chev}<b>${area? area.label : 'Panel general'}</b>`;
+  crumb.innerHTML = `<a href="javascript:void(0)" onclick="goHome()">Proyectos</a>${ICONS.chev}<span>${p.empresa||'(sin nombre)'}</span>${ICONS.chev}<b>${area? area.label : 'Panel del proyecto'}</b>`;
 }
 /* Compatibilidad: el código antiguo llamaba renderProjectTabs() */
 function renderProjectTabs(){ renderSidebar(); }
@@ -1073,7 +1404,8 @@ function isPrinting(){
 }
 function renderAll(){
   const printing = isPrinting();
-  const viewKey = currentProjectId + '|' + currentAreaKey;
+  if(printing) currentView = 'project';
+  const viewKey = currentView==='portfolio' ? 'portfolio' : currentProjectId + '|' + currentAreaKey;
   const viewChanged = viewKey !== __lastView;
   __lastView = viewKey;
   // Las animaciones solo se reproducen al cambiar de vista (no en cada guardado)
@@ -1092,9 +1424,18 @@ function renderAll(){
     return;
   }
   empty.style.display='none';
+  if(currentView==='portfolio' || !findProject(currentProjectId)){
+    currentView = 'portfolio';
+    container.innerHTML = renderPortfolio();
+    container.classList.toggle('anim', window.__animate);
+    wirePortfolio();
+    if(viewChanged) window.scrollTo(0,0); else requestAnimationFrame(()=> window.scrollTo(window.scrollX, __scrollY));
+    if(window.__animate) animateCounters(container);
+    return;
+  }
   // Solo se dibuja el proyecto visible, salvo al imprimir el informe completo
   const toRender = document.body.classList.contains('printing-all')
-    ? DATA.projects
+    ? DATA.projects.filter(p=> !p.archivado)
     : DATA.projects.filter(p=> p.id===currentProjectId);
   container.innerHTML = toRender.map(p=> projectWrapSkeleton(p)).join('');
   container.classList.toggle('anim', window.__animate);
@@ -1110,7 +1451,7 @@ function renderAll(){
 
 /* Animación de conteo en los números de los KPIs */
 function animateCounters(root){
-  root.querySelectorAll('.view.active .kpi-val').forEach(el=>{
+  root.querySelectorAll('.view.active .kpi-val, .portfolio .kpi-val').forEach(el=>{
     const m = el.textContent.trim().match(/^(\d+)(.*)$/);
     if(!m) return;
     const target = +m[1], suffix = m[2];
@@ -1134,6 +1475,7 @@ function projectWrapSkeleton(p){
   const ringColor = pct>=80? 'var(--ok)' : (pct>=50? 'var(--warn)' : 'var(--bad)');
   return `
   <div class="project-wrap ${isActive?'active':''}" data-project="${p.id}">
+    ${p.archivado? `<div class="archived-banner">${ICONS.archive}<span>Este proyecto está <b>archivado</b>${p.archivadoEn? ' desde el '+fmtDate(p.archivadoEn):''}. No aparece en el menú, pero toda su información se conserva.</span><button onclick="toggleArchive('${p.id}')">${ICONS.unarchive} Restaurar</button></div>` : ''}
     <div class="project-meta" style="--pc:${p.color||'#132a43'}">
       <div class="pinfo">
         <div class="pinfo-brand"><img src="${LOGO_ICON}" alt="OLATI Consulting"><span>OLATI Consulting</span></div>
@@ -1156,8 +1498,10 @@ function projectWrapSkeleton(p){
         ${g? `<div class="ring" style="--v:${pct};--rc:${ringColor}" title="Actividades vencidas a la fecha que ya se cumplieron">
           <div class="ring-in"><b>${pct}%</b><small>cumplimiento</small></div></div>` : ''}
         <div class="pactions">
+          <button class="fullp primary">${ICONS.ppt} Informe completo (.pptx)</button>
           <button class="editp">${ICONS.edit} Editar proyecto</button>
           <button class="exportp">${ICONS.down} Exportar (.json)</button>
+          <button class="archp">${p.archivado? ICONS.unarchive+' Restaurar' : ICONS.archive+' Archivar'}</button>
         </div>
       </div>
     </div>
@@ -1168,6 +1512,8 @@ function projectWrapSkeleton(p){
 function wireProjectWrap(p){
   const wrap = document.querySelector(`.project-wrap[data-project="${p.id}"]`);
   wrap.querySelector('.editp').addEventListener('click', ()=> openProjectModal(p));
+  wrap.querySelector('.fullp').addEventListener('click', ()=> generateProjectFullPPTX(p.id));
+  wrap.querySelector('.archp').addEventListener('click', ()=> toggleArchive(p.id));
   wrap.querySelector('.exportp').addEventListener('click', ()=> exportProject(p));
 }
 
@@ -1213,7 +1559,7 @@ function renderPanelGeneral(p){
 
   el.innerHTML = `
     <div class="view-head">
-      <div><h3 class="vh">Panel general</h3><p>Cumplimiento consolidado de actividades y avance documental de todas las áreas de ${p.empresa}.</p></div>
+      <div><h3 class="vh">Panel del proyecto</h3><p>Cumplimiento consolidado de actividades y avance documental de todas las áreas de ${p.empresa}.</p></div>
     </div>
     <div class="kpi-row">
       <div class="kpi proc" title="De todas las actividades cuya fecha ya pasó (sin importar la semana), cuántas ya se cumplieron — no se resetea cada semana ni se mezcla con actividades futuras"><div class="kpi-label">% de cumplimiento acumulado</div><div class="kpi-val">${aLaFechaPct? aLaFechaPct.pct+'%' : '—'}</div></div>
@@ -1492,7 +1838,7 @@ function positionModalCloseButtons(){
 }
 window.addEventListener('resize', positionModalCloseButtons);
 window.__sectionOpen = window.__sectionOpen || {};
-function isSectionOpen(id){ return !!window.__sectionOpen[id]; }
+function isSectionOpen(id){ return isPrinting() || !!window.__sectionOpen[id]; }
 function toggleSection(id){
   window.__sectionOpen[id] = !window.__sectionOpen[id];
   renderAll();
@@ -1614,7 +1960,7 @@ document.getElementById('pjSaveBtn').addEventListener('click', ()=>{
     logo: document.getElementById('pjLogoData').value
   };
   const newProjId = uid();
-  if(!id){ currentProjectId = newProjId; currentAreaKey = 'general'; } else { currentProjectId = id; }
+  if(!id){ currentProjectId = newProjId; currentAreaKey = 'general'; currentView = 'project'; } else { currentProjectId = id; }
   runMutation((freshData)=>{
     if(id){
       const proj = findProject(id, freshData);
@@ -1628,7 +1974,7 @@ document.getElementById('pjSaveBtn').addEventListener('click', ()=>{
 document.getElementById('pjDeleteBtn').addEventListener('click', ()=>{
   const id = document.getElementById('pjId').value;
   if(!confirm('¿Eliminar este proyecto y toda su información? Esta acción no se puede deshacer.')) return;
-  if(currentProjectId===id) { currentProjectId = null; currentAreaKey = 'general'; }
+  if(currentProjectId===id) { currentProjectId = null; currentAreaKey = 'general'; currentView = 'portfolio'; }
   runMutation((freshData)=>{
     freshData.projects = freshData.projects.filter(p=>p.id!==id);
   });
@@ -2879,7 +3225,7 @@ function renderCalendar(){
 }
 
 function printProject(p){
-  currentProjectId = p.id;
+  currentProjectId = p.id; currentView = 'project';
   document.body.classList.add('printing-current');
   // Esperamos a que el navegador aplique el CSS de impresión (todas las vistas visibles)
   // ANTES de reconstruir las gráficas, para que Chart.js las mida con su tamaño real.
@@ -2920,8 +3266,10 @@ dataDocRef.onSnapshot({ includeMetadataChanges: false }, (snap) => {
   firestoreReady = true;
   if(!__syncPending) setSync('ok');
   if (!currentProjectId || !DATA.projects.some(p => p.id === currentProjectId)) {
-    currentProjectId = DATA.projects.length ? DATA.projects[0].id : null;
+    const first = DATA.projects.find(p=>!p.archivado) || DATA.projects[0];
+    currentProjectId = first ? first.id : null;
     currentAreaKey = 'general';
+    if(currentView==='project') currentView = 'portfolio';
   }
   renderAll();
   if(document.getElementById('overlayPeople').classList.contains('open') && peopleModalProjectId){
@@ -2948,6 +3296,430 @@ document.getElementById('btnCollapse').addEventListener('click', ()=>{
 });
 try{ if(localStorage.getItem('olati.sidebarCollapsed')==='1') document.body.classList.add('sidebar-collapsed'); }catch(e){}
 document.querySelectorAll('img[data-logo]').forEach(img=>{ img.src = img.dataset.logo==='wide' ? LOGO_WIDE : LOGO_ICON; });
+
+
+/* =========================================================
+   PANEL DE PROYECTOS (todos los proyectos: activos, pausados, cerrados y archivados)
+   ========================================================= */
+function toggleArchive(projectId){
+  const p = findProject(projectId); if(!p) return;
+  const archivar = !p.archivado;
+  if(archivar && !confirm(`¿Archivar "${p.empresa}"?\n\nDejará de aparecer en el menú y en el informe consolidado, pero TODA su información se conserva. Puedes restaurarlo cuando quieras desde el Panel de proyectos → Archivados.`)) return;
+  const fecha = todayISO();
+  runMutation(fresh=>{
+    const x = findProject(projectId, fresh); if(!x) return;
+    if(archivar){ x.archivado = true; x.archivadoEn = fecha; }
+    else { delete x.archivado; delete x.archivadoEn; }
+  });
+  showToast(archivar? 'Proyecto archivado' : 'Proyecto restaurado');
+}
+
+function renderPortfolio(){
+  const all = DATA.projects;
+  const vivos = all.filter(p=>!p.archivado);
+  const sums = new Map(all.map(p=>[p.id, projectSummary(p)]));
+  const n = est => vivos.filter(p=>(p.estado||'activo')===est).length;
+  const archivados = all.filter(p=>p.archivado).length;
+  const conPct = vivos.filter(p=> (p.estado||'activo')!=='cerrado').map(p=>sums.get(p.id).pct).filter(v=>v!==null);
+  const prom = conPct.length? Math.round(conPct.reduce((a,b)=>a+b,0)/conPct.length) : null;
+  const totVenc = vivos.reduce((s,p)=> s+sums.get(p.id).vencidos, 0);
+  const totPorV = vivos.reduce((s,p)=> s+sums.get(p.id).porVencer, 0);
+
+  const filtros = [['todos','Todos',vivos.length,''],['activo','Activos',n('activo'),'f-activo'],['pausado','Pausados',n('pausado'),'f-pausado'],
+                   ['cerrado','Cerrados',n('cerrado'),'f-cerrado'],['archivado','Archivados',archivados,'f-archivado']];
+  const visibles = portfolioFilter==='archivado' ? all.filter(p=>p.archivado)
+                 : portfolioFilter==='todos' ? vivos
+                 : vivos.filter(p=>(p.estado||'activo')===portfolioFilter);
+  const order = {activo:0, pausado:1, cerrado:2};
+  visibles.sort((a,b)=> (order[a.estado||'activo']-order[b.estado||'activo']) || (a.empresa||'').localeCompare(b.empresa||''));
+
+  const card = p=>{
+    const s = sums.get(p.id);
+    const est = p.estado||'activo';
+    const pct = s.pct;
+    const pc = pct===null? '#cbd5e1' : (pct>=80? 'var(--ok)' : pct>=50? 'var(--warn)' : 'var(--bad)');
+    return `
+    <article class="pf-card ${p.archivado?'is-archived':''}" data-name="${((p.empresa||'')+' '+(p.servicio||'')+' '+(p.responsable||'')).toLowerCase()}" data-open="${p.id}" style="--pc:${p.color||'#1487c4'}">
+      <div class="pf-top">
+        ${p.logo? `<img class="pf-logo" src="${p.logo}" alt="">` : `<span class="pavatar" style="--pc:${p.color||'#1487c4'}">${initials(p.empresa)}</span>`}
+        <div class="pf-name"><h4>${p.empresa||'(sin nombre)'}</h4><small>${p.servicio||'—'}</small></div>
+        <span class="pf-estado ${p.archivado?'archivado':est}">${p.archivado? 'Archivado' : ESTADO_LABEL[est]}</span>
+      </div>
+      ${(p.normas||[]).length? `<div class="pf-normas">${p.normas.map(x=>`<span>${x}</span>`).join('')}</div>` : ''}
+      <div class="pf-progress">
+        <div class="pf-pl"><span>Cumplimiento</span><b style="color:${pc}">${pct===null?'—':pct+'%'}</b></div>
+        <div class="pf-bar"><div class="bar-fill" style="width:${pct||0}%;background:${pc}"></div></div>
+        ${s.tiempo!==null? `
+        <div class="pf-pl"><span>${ICONS.clock} Tiempo transcurrido</span><b>${s.tiempo}%</b></div>
+        <div class="pf-bar thin"><div class="bar-fill" style="width:${s.tiempo}%;background:var(--pc)"></div></div>` : ''}
+      </div>
+      <div class="pf-stats">
+        <div><b>${s.areas}</b><span>Áreas</span></div>
+        <div><b>${s.total}</b><span>Activ.</span></div>
+        <div class="c-proc"><b>${s.enProceso}</b><span>Proceso</span></div>
+        <div class="c-warn"><b>${s.porVencer}</b><span>Por vencer</span></div>
+        <div class="c-bad"><b>${s.vencidos}</b><span>Vencidas</span></div>
+      </div>
+      <div class="pf-foot">
+        <span class="pf-dates">${fmtDate(p.fechaInicio)} → ${fmtDate(p.fechaLimite)}${s.diasRest!==null && est!=='cerrado' && !p.archivado? ` · <b class="${s.diasRest<0?'neg':''}">${s.diasRest<0? 'vencido hace '+Math.abs(s.diasRest)+' d' : 'faltan '+s.diasRest+' d'}</b>`:''}</span>
+        <div class="pf-actions">
+          <button class="pf-btn" data-report="${p.id}" title="Descargar informe completo (.pptx)">${ICONS.ppt}</button>
+          <button class="pf-btn" data-arch="${p.id}" title="${p.archivado?'Restaurar proyecto':'Archivar proyecto'}">${p.archivado? ICONS.unarchive : ICONS.archive}</button>
+          <button class="pf-open" data-go="${p.id}">Abrir ${ICONS.chev}</button>
+        </div>
+      </div>
+    </article>`;
+  };
+
+  return `
+  <div class="portfolio">
+    <div class="pf-hero">
+      <div>
+        <div class="pf-eyebrow"><img src="${LOGO_ICON}" alt=""> OLATI Consulting</div>
+        <h2>Panel de proyectos</h2>
+        <p>Vista general de todos los servicios de consultoría: estado, cumplimiento y alertas de cada cliente.</p>
+      </div>
+      <button class="add-btn light" onclick="openProjectModal(null)">${ICONS.plus} Nuevo proyecto</button>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi c1 clickable" onclick="setPortfolioFilter('activo', true)"><div class="kpi-label">Proyectos activos</div><div class="kpi-val">${n('activo')}</div></div>
+      <div class="kpi c2 clickable" onclick="setPortfolioFilter('pausado', true)"><div class="kpi-label">Pausados</div><div class="kpi-val">${n('pausado')}</div></div>
+      <div class="kpi c3 clickable" onclick="setPortfolioFilter('cerrado', true)"><div class="kpi-label">Cerrados</div><div class="kpi-val">${n('cerrado')}</div></div>
+      <div class="kpi c4 clickable" onclick="setPortfolioFilter('archivado', true)"><div class="kpi-label">Archivados</div><div class="kpi-val">${archivados}</div></div>
+      <div class="kpi ok"><div class="kpi-label">Cumplimiento promedio</div><div class="kpi-val">${prom===null?'—':prom+'%'}</div></div>
+      <div class="kpi bad"><div class="kpi-label">Actividades vencidas</div><div class="kpi-val">${totVenc}</div></div>
+      <div class="kpi warn"><div class="kpi-label">Por vencer (≤5 días)</div><div class="kpi-val">${totPorV}</div></div>
+    </div>
+
+    ${vivos.length? `<div class="charts-row">
+      <div class="chart-card"><h4>Cumplimiento por proyecto</h4><div class="pf-chart-box" id="pfCumpBox"><canvas id="pf-chart-cump"></canvas></div></div>
+      <div class="chart-card"><h4>Proyectos por estado</h4><canvas id="pf-chart-estado"></canvas></div>
+    </div>` : ''}
+
+    <div class="pf-toolbar">
+      <div class="filter-bar">${filtros.map(([k,l,c,cls])=>`<button class="filter-pill ${cls} ${portfolioFilter===k?'active':''}" onclick="setPortfolioFilter('${k}')">${l} <span class="fp-n">${c}</span></button>`).join('')}</div>
+      <label class="pf-search">${ICONS.search}<input id="pfSearch" type="search" placeholder="Buscar cliente, servicio o consultor…"></label>
+    </div>
+    <div class="pf-grid" id="pfGrid">
+      ${visibles.length? visibles.map(card).join('') : `<div class="pf-empty">${portfolioFilter==='archivado'? 'No hay proyectos archivados. Puedes archivar un proyecto antiguo desde su tarjeta o desde su cabecera.' : 'No hay proyectos en esta categoría.'}</div>`}
+    </div>
+    <div class="pf-empty" id="pfNoMatch" style="display:none;">Ningún proyecto coincide con la búsqueda.</div>
+  </div>`;
+}
+function setPortfolioFilter(k, jump){
+  portfolioFilter = k; renderAll();
+  if(jump){ const t = document.querySelector('.pf-toolbar'); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+function wirePortfolio(){
+  const grid = document.getElementById('pfGrid');
+  grid.addEventListener('click', e=>{
+    const rep = e.target.closest('[data-report]'); if(rep){ e.stopPropagation(); generateProjectFullPPTX(rep.dataset.report); return; }
+    const arc = e.target.closest('[data-arch]'); if(arc){ e.stopPropagation(); toggleArchive(arc.dataset.arch); return; }
+    const card = e.target.closest('[data-open]'); if(card) goTo(card.dataset.open, 'general');
+  });
+  const q = document.getElementById('pfSearch');
+  if(q){
+    q.value = window.__pfQuery || '';
+    const apply = ()=>{
+      const v = q.value.trim().toLowerCase(); window.__pfQuery = q.value;
+      let shown = 0;
+      grid.querySelectorAll('.pf-card').forEach(c=>{ const ok = !v || c.dataset.name.includes(v); c.style.display = ok?'':'none'; if(ok) shown++; });
+      document.getElementById('pfNoMatch').style.display = (!shown && grid.querySelector('.pf-card'))? 'block':'none';
+    };
+    q.addEventListener('input', apply); apply();
+  }
+  /* Gráficas */
+  const vivos = DATA.projects.filter(p=>!p.archivado);
+  if(!vivos.length) return;
+  const rows = vivos.map(p=>({p, s:projectSummary(p)})).sort((a,b)=>(b.s.pct??-1)-(a.s.pct??-1));
+  const box = document.getElementById('pfCumpBox');
+  if(box) box.style.height = Math.max(200, 40 + rows.length*34)+'px';
+  mkChart('pf-chart-cump', 'bar', {
+    labels: rows.map(r=> r.p.empresa||'(sin nombre)'),
+    datasets:[{label:'% cumplimiento', data: rows.map(r=> r.s.pct??0), backgroundColor: rows.map(r=> r.p.color||'#1487c4'), borderRadius:6, maxBarThickness:22}]
+  }, {indexAxis:'y', maintainAspectRatio:false, scales:{x:{min:0,max:100,ticks:{callback:v=>v+'%'}}, y:{grid:{display:false}}},
+      plugins:{legend:{display:false}, datalabels:{display:true, anchor:'end', align:'end', color:'#334155', font:{weight:'700',size:11}, formatter:v=>v+'%'}}});
+  const est = ['activo','pausado','cerrado'].map(k=> vivos.filter(p=>(p.estado||'activo')===k).length);
+  const archived = DATA.projects.filter(p=>p.archivado).length;
+  const nz = nonZeroSlices(['Activos','Pausados','Cerrados','Archivados'], [...est, archived], ['#22c55e','#f59e0b','#64748b','#a78bfa']);
+  mkChart('pf-chart-estado', 'doughnut', {labels:nz.labels, datasets:[{data:nz.values, backgroundColor:nz.colors}]},
+    {plugins:{legend:{position:'bottom'}, datalabels:{formatter:(v)=> v}}});
+}
+
+/* =========================================================
+   INFORME COMPLETO DEL PROYECTO (.pptx editable)
+   Portada · resumen ejecutivo · resumen por área · avance documental ·
+   por cada área (indicadores + gráficos + TODOS los compromisos + documentos) ·
+   cumplimiento por responsable · vencidos · Gantt · cierre
+   ========================================================= */
+function imgToPng(src){
+  return new Promise(res=>{
+    if(!src) return res(null);
+    const im = new Image();
+    im.onload = ()=>{
+      const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      c.getContext('2d').drawImage(im,0,0);
+      res({data: c.toDataURL('image/png'), w: im.naturalWidth, h: im.naturalHeight});
+    };
+    im.onerror = ()=> res(null);
+    im.src = src;
+  });
+}
+function fitBox(img, x, y, w, h, align){
+  const r = Math.min(w/img.w, h/img.h), iw = img.w*r, ih = img.h*r;
+  const ox = align==='right'? x+w-iw : align==='left'? x : x+(w-iw)/2;
+  return {data: img.data, x: ox, y: y+(h-ih)/2, w: iw, h: ih};
+}
+const PPT_STATUS = {cumplido_tiempo:['178A4C','E4F6EC'], cumplido_retraso:['7D8F1F','F2F6DF'], en_proceso:['2563EB','E7EDFD'], por_vencer:['C17D0E','FBF0DC'], vencido:['C22B2B','FBE6E6']};
+
+async function generateProjectFullPPTX(projectId){
+  const project = findProject(projectId); if(!project) return;
+  if(typeof PptxGenJS==='undefined'){ showSaveError('No se pudo cargar el generador de PowerPoint. Revisa tu conexión a internet.'); return; }
+  showToast('Generando informe completo…');
+  try{
+    const olati = await imgToPng(LOGO_WIDE);
+    const olatiIcon = await imgToPng(LOGO_ICON);
+    const client = project.logo? await imgToPng(project.logo) : null;
+    const brand = (project.color||'#132a43').replace('#','').toUpperCase();
+    const hoy = todayISO();
+    const pptx = new PptxGenJS();
+    pptx.layout = 'LAYOUT_16x9'; pptx.author = 'OLATI Consulting'; pptx.company = 'OLATI Consulting';
+    pptx.title = `Informe del proyecto — ${project.empresa}`;
+    const W = 10, H = 5.625, FONT = 'Calibri';
+    const areas = project.areas.filter(a=> a.key!=='OLATI_INTERNO');
+    const empresaUp = (project.empresa||'').toUpperCase();
+
+    pptx.defineSlideMaster({
+      title:'OLATI', background:{color:'FFFFFF'},
+      objects:[
+        {rect:{x:0,y:0,w:W,h:0.6,fill:{color:'F3F6FA'}}},
+        {rect:{x:0,y:0.6,w:W,h:0.045,fill:{color:brand}}},
+        ...(olatiIcon? [{image: fitBox(olatiIcon, 0.35, 0.12, 0.36, 0.36)}] : []),
+        {text:{text:`INFORME DEL PROYECTO — ${empresaUp}`, options:{x:0.8,y:0.12,w:6.4,h:0.36,fontSize:11,bold:true,color:'44506B',fontFace:FONT}}},
+        ...(client? [{image: fitBox(client, W-2.0, 0.08, 1.6, 0.44, 'right')}] : []),
+        {text:{text:`OLATI Consulting · ${project.servicio||''} · Informe al ${fmtDate(hoy)}`, options:{x:0.4,y:H-0.36,w:7,h:0.26,fontSize:8,color:'8B98A9',fontFace:FONT}}}
+      ],
+      slideNumber:{x:W-0.75,y:H-0.38,w:0.45,h:0.26,fontSize:8,color:'8B98A9',fontFace:FONT}
+    });
+    const newSlide = ()=> pptx.addSlide({masterName:'OLATI'});
+    const title = (s, t, sub)=>{
+      s.addText(t, {x:0.4,y:0.75,w:W-0.8,h:0.45,fontSize:20,bold:true,color:'132A43',fontFace:FONT});
+      if(sub) s.addText(sub, {x:0.4,y:1.15,w:W-0.8,h:0.3,fontSize:10.5,color:'5B6B7F',fontFace:FONT});
+    };
+    const kpis = (s, items, y)=>{
+      const gap = 0.12, w = (W-0.8-gap*(items.length-1))/items.length;
+      items.forEach(([label, val, col], i)=>{
+        const x = 0.4 + i*(w+gap);
+        s.addShape(pptx.ShapeType.roundRect, {x, y, w, h:0.82, rectRadius:0.08, fill:{color:col, transparency:90}, line:{color:col, transparency:70, width:0.75}});
+        s.addShape(pptx.ShapeType.rect, {x, y:y+0.1, w:0.05, h:0.62, fill:{color:col}, line:{color:col}});
+        s.addText(label.toUpperCase(), {x:x+0.12, y:y+0.06, w:w-0.18, h:0.3, fontSize:7.5, bold:true, color:'5B6B7F', fontFace:FONT});
+        s.addText(String(val), {x:x+0.12, y:y+0.34, w:w-0.18, h:0.42, fontSize:20, bold:true, color:col, fontFace:FONT});
+      });
+    };
+    const tblOpts = (colW, y)=>({x:0.4, y: y||1.55, w:W-0.8, colW, fontFace:FONT, fontSize:8.5, valign:'middle',
+      border:{type:'solid', color:'E2E8F0', pt:0.5}, autoPage:true, autoPageRepeatHeader:true, autoPageHeaderRows:1,
+      autoPageSlideStartY:0.85, newSlideStartY:0.85, slideMargin:[0.85,0.4,0.62,0.4], autoPageLineWeight:0.15, masterName:'OLATI'});
+    const th = arr => arr.map(h=>({text:h, options:{bold:true, fill:{color:brand}, color:'FFFFFF', fontSize:8.5, fontFace:FONT}}));
+    const statusCell = st => ({text: st.text, options:{bold:true, color:PPT_STATUS[st.key][0], fill:{color:PPT_STATUS[st.key][1]}, fontSize:8}});
+    const DONUT = {labels:['Cumplido a tiempo','Cumplido con retraso','En proceso','Por vencer','Vencido'], colors:['178A4C','7D8F1F','2563EB','C17D0E','C22B2B'], keys:['cumplido_tiempo','cumplido_retraso','en_proceso','por_vencer','vencido']};
+    const donut = (s, acts, box, ttl)=>{
+      const vals = DONUT.keys.map(k=> acts.filter(a=>a.status.key===k).length);
+      const nz = nonZeroSlices(DONUT.labels, vals, DONUT.colors);
+      if(!nz.values.length){ s.addText('Sin actividades registradas', {...box, fontSize:11, color:'8B98A9', align:'center', fontFace:FONT}); return; }
+      s.addChart(pptx.ChartType.doughnut, [{name:'Estatus', labels:nz.labels, values:nz.values}],
+        {...box, holeSize:58, chartColors:nz.colors, showLegend:true, legendPos:'b', legendFontSize:8, legendFontFace:FONT,
+         showPercent:true, showValue:false, dataLabelColor:'FFFFFF', dataLabelFontSize:9, showTitle:!!ttl, title:ttl, titleFontSize:11, titleColor:'132A43', titleFontFace:FONT});
+    };
+
+    const allActs = areas.flatMap(a=> a.activities.map((x,i)=>({...x, status:computeStatus(x), localIndex:i+1, areaLabel:a.label, areaColor:a.color})));
+    const sum = projectSummary(project);
+
+    /* ---------- 1. Portada ---------- */
+    let s = pptx.addSlide();
+    s.background = {color:'FFFFFF'};
+    s.addShape(pptx.ShapeType.rect, {x:0, y:0, w:3.6, h:H, fill:{color:brand}});
+    s.addShape(pptx.ShapeType.rect, {x:3.6, y:0, w:0.08, h:H, fill:{color:'1487C4'}});
+    if(olati) s.addImage(fitBox(olati, 4.1, 0.45, 2.4, 0.68, 'left'));
+    if(client) s.addImage(fitBox(client, W-2.4, 0.45, 2.0, 0.68, 'right'));
+    s.addText('INFORME DE SEGUIMIENTO', {x:0.4, y:1.5, w:3.0, h:0.4, fontSize:12, bold:true, color:'FFFFFF', charSpacing:3, fontFace:FONT});
+    s.addText(`Al ${fmtDate(hoy)}`, {x:0.4, y:1.9, w:3.0, h:0.35, fontSize:11, color:'DCE7F3', fontFace:FONT});
+    s.addText(sum.pct===null? '—' : sum.pct+'%', {x:0.4, y:2.7, w:3.0, h:0.9, fontSize:48, bold:true, color:'FFFFFF', fontFace:FONT});
+    s.addText('cumplimiento acumulado', {x:0.4, y:3.55, w:3.0, h:0.3, fontSize:10.5, color:'DCE7F3', fontFace:FONT});
+    s.addText(project.empresa||'', {x:4.1, y:1.6, w:5.5, h:0.75, fontSize:30, bold:true, color:'132A43', fontFace:FONT});
+    s.addText(project.servicio||'', {x:4.1, y:2.32, w:5.5, h:0.45, fontSize:15, color:'1487C4', fontFace:FONT});
+    if((project.normas||[]).length) s.addText(project.normas.join('  ·  '), {x:4.1, y:2.8, w:5.5, h:0.32, fontSize:10.5, color:'5B6B7F', fontFace:FONT});
+    const meta = [['Inicio', fmtDate(project.fechaInicio)], ['Fecha límite', fmtDate(project.fechaLimite)], ['Estado', project.archivado? 'Archivado' : ESTADO_LABEL[project.estado||'activo']], ['Consultor', project.responsable||'OLATI Consulting']];
+    meta.forEach(([k,v],i)=>{
+      const x = 4.1 + (i%2)*2.8, y = 3.5 + Math.floor(i/2)*0.62;
+      s.addText(k.toUpperCase(), {x, y, w:2.7, h:0.24, fontSize:7.5, bold:true, color:'8B98A9', fontFace:FONT});
+      s.addText(v, {x, y:y+0.22, w:2.7, h:0.32, fontSize:12, bold:true, color:'1A2332', fontFace:FONT});
+    });
+    if(project.contacto) s.addText('Contacto: '+project.contacto, {x:4.1, y:H-0.5, w:5.5, h:0.3, fontSize:9, color:'8B98A9', fontFace:FONT});
+
+    /* ---------- 2. Resumen ejecutivo ---------- */
+    s = newSlide();
+    title(s, 'Resumen ejecutivo', sum.tiempo!==null? `Tiempo transcurrido del proyecto: ${sum.tiempo}% (${fmtDate(project.fechaInicio)} → ${fmtDate(project.fechaLimite)})` : `${areas.length} área(s) en seguimiento`);
+    kpis(s, [['Actividades', sum.total, '132A43'], ['% Cumplimiento', sum.pct===null?'—':sum.pct+'%', '1487C4'], ['Cumplidas', sum.cumplidos, '178A4C'],
+             ['En proceso', sum.enProceso, '2563EB'], ['Por vencer', sum.porVencer, 'C17D0E'], ['Vencidas', sum.vencidos, 'C22B2B']], 1.55);
+    donut(s, allActs, {x:0.4, y:2.55, w:4.3, h:2.65}, 'Estatus global de actividades');
+    const areaPct = areas.map(a=>{ const g = cumplidoPctGeneral(a.activities); return g? g.pct : 0; });
+    if(areas.length){
+      s.addChart(pptx.ChartType.bar, [{name:'% cumplimiento', labels:areas.map(a=>a.label), values:areaPct}],
+        {x:4.9, y:2.55, w:4.7, h:2.65, barDir:'bar', chartColors:[brand], valAxisMaxVal:100, valAxisMinVal:0, showValue:true, dataLabelFormatCode:'0"%"',
+         dataLabelFontSize:8, catAxisLabelFontSize:8, valAxisLabelFontSize:7, valGridLine:{color:'EEF1F5', size:0.5}, catAxisOrientation:'maxMin',
+         showTitle:true, title:'% cumplimiento acumulado por área', titleFontSize:11, titleColor:'132A43', titleFontFace:FONT, barGapWidthPct:60});
+    }
+
+    /* ---------- 3. Resumen por área ---------- */
+    if(areas.length){
+      s = newSlide();
+      title(s, 'Resumen por área', 'Indicadores de cumplimiento y avance documental de cada proceso');
+      const rows = areas.map(a=>{
+        const acts = a.activities.map(x=>({...x, status:computeStatus(x)}));
+        const c = k=> acts.filter(x=>x.status.key===k).length;
+        const g = cumplidoPctGeneral(a.activities); const ds = docStats(a.docs||[]);
+        const pct = g? g.pct : null;
+        const col = pct===null? '8B98A9' : pct>=80? '178A4C' : pct>=50? 'C17D0E' : 'C22B2B';
+        return [ {text:a.label, options:{bold:true}}, personName(project,a.responsableId)||a.responsable||'—', acts.length,
+                 c('cumplido_tiempo')+c('cumplido_retraso'), c('en_proceso'), c('por_vencer'),
+                 {text:String(c('vencido')), options:{bold:true, color: c('vencido')? 'C22B2B':'2B2F3A'}},
+                 {text: pct===null?'—':pct+'%', options:{bold:true, color:col}}, ds.total? ds.revisado+'%' : '—' ].map(v=> typeof v==='object'? v : {text:String(v)});
+      });
+      s.addTable([th(['Área','Responsable','Total','Cumplidas','En proceso','Por vencer','Vencidas','% Cumpl.','% Doc. revisado']), ...rows],
+        tblOpts([1.6,2.0,0.6,0.8,0.8,0.8,0.75,0.8,1.05]));
+    }
+
+    /* ---------- 4. Avance documental ---------- */
+    const conDocs = areas.filter(a=> (a.docs||[]).length);
+    if(conDocs.length){
+      s = newSlide();
+      title(s, 'Avance documental por área', 'Procedimientos, formatos, mapas y demás documentación del sistema');
+      const st = conDocs.map(a=> docStats(a.docs));
+      s.addChart(pptx.ChartType.bar, [
+          {name:'Elaborado / firmado', labels:conDocs.map(a=>a.label), values:st.map(x=>x.elaborado)},
+          {name:'Revisado con jefe',   labels:conDocs.map(a=>a.label), values:st.map(x=>x.revisado)},
+          {name:'Con registros de uso',labels:conDocs.map(a=>a.label), values:st.map(x=>x.registros)}],
+        {x:0.4, y:1.55, w:W-0.8, h:3.6, barGrouping:'clustered', chartColors:['178A4C','2563EB','C17D0E'], valAxisMaxVal:100, valAxisMinVal:0,
+         showValue:true, dataLabelFormatCode:'0"%"', dataLabelFontSize:7, catAxisLabelFontSize:9, valAxisLabelFontSize:8,
+         showLegend:true, legendPos:'b', legendFontSize:9, valGridLine:{color:'EEF1F5', size:0.5}});
+    }
+
+    /* ---------- 5. Por cada área ---------- */
+    const mark = v => v===true? {text:'✓ Sí', options:{color:'178A4C', bold:true}} : v===false? {text:'✗ No', options:{color:'8B98A9'}} : {text:'N/A', options:{color:'B7C0CC'}};
+    areas.forEach(area=>{
+      const acts = area.activities.map((a,i)=>({...a, status:computeStatus(a), localIndex:i+1}));
+      const col = (area.color||'#1487c4').replace('#','').toUpperCase();
+      const c = k=> acts.filter(x=>x.status.key===k).length;
+      const g = cumplidoPctGeneral(area.activities);
+      const resp = [personName(project, area.responsableId)||area.responsable, personName(project, area.responsable2Id)].filter(Boolean).join(' y ');
+
+      // Divisor
+      s = pptx.addSlide();
+      s.background = {color: col};
+      s.addShape(pptx.ShapeType.rect, {x:0, y:H-0.9, w:W, h:0.9, fill:{color:'000000', transparency:82}});
+      s.addText(area.label.toUpperCase(), {x:0.6, y:1.6, w:W-1.2, h:0.9, fontSize:36, bold:true, color:'FFFFFF', fontFace:FONT});
+      if(resp) s.addText('Responsable: '+resp, {x:0.6, y:2.45, w:W-1.2, h:0.4, fontSize:14, color:'FFFFFF', fontFace:FONT});
+      s.addText(`${acts.length} actividades   ·   ${c('vencido')} vencidas   ·   ${g? g.pct+'%':'—'} de cumplimiento   ·   ${(area.docs||[]).length} documentos`,
+        {x:0.6, y:H-0.78, w:W-1.2, h:0.6, fontSize:12, color:'FFFFFF', fontFace:FONT});
+
+      // Indicadores + gráficos
+      s = newSlide();
+      title(s, `${area.label} — Indicadores`, resp? 'Responsable: '+resp : '');
+      kpis(s, [['Actividades', acts.length, '132A43'], ['% Cumplimiento', g? g.pct+'%':'—', '1487C4'], ['Cumplidas', c('cumplido_tiempo')+c('cumplido_retraso'), '178A4C'],
+               ['En proceso', c('en_proceso'), '2563EB'], ['Por vencer', c('por_vencer'), 'C17D0E'], ['Vencidas', c('vencido'), 'C22B2B']], 1.55);
+      donut(s, acts, {x:0.4, y:2.55, w:4.3, h:2.65}, 'Distribución de estatus');
+      s.addChart(pptx.ChartType.bar, [{name:'Actividades', labels:['A tiempo','Con retraso','En proceso','Por vencer','Vencidas'],
+          values:[c('cumplido_tiempo'), c('cumplido_retraso'), c('en_proceso'), c('por_vencer'), c('vencido')]}],
+        {x:4.9, y:2.55, w:4.7, h:2.65, chartColors:['178A4C','7D8F1F','2563EB','C17D0E','C22B2B'], showValue:true, dataLabelFontSize:9,
+         catAxisLabelFontSize:8, valAxisLabelFontSize:7, valAxisMinVal:0, valGridLine:{color:'EEF1F5', size:0.5}, showLegend:false,
+         showTitle:true, title:'Cumplimiento de compromisos', titleFontSize:11, titleColor:'132A43', titleFontFace:FONT, barGapWidthPct:50});
+
+      // Compromisos (todos)
+      s = newSlide();
+      title(s, `${area.label} — Compromisos`, `${acts.length} actividad(es) registradas`);
+      if(acts.length){
+        const rows = acts.map(a=>[
+          {text:String(a.localIndex), options:{align:'center', color:'8B98A9'}},
+          {text: stripNum(a.desc) + (a.obs? '\nObs.: '+a.obs : '')},
+          {text:respLabel(a, project)}, {text:fmtDate(a.fechaCompromiso)}, {text:fmtDate(a.fechaLimite)}, {text:fmtDate(a.fechaCumplida)}, statusCell(a.status)]);
+        s.addTable([th(['N°','Actividad','Responsable','Inicio','Vence','Cumplida','Estatus']), ...rows], tblOpts([0.35,3.31,1.45,0.88,0.88,0.88,1.45]));
+      } else {
+        s.addText('Sin compromisos registrados en esta área.', {x:0.4, y:1.7, w:W-0.8, h:0.4, fontSize:12, color:'8B98A9', fontFace:FONT});
+      }
+
+      // Documentos
+      if((area.docs||[]).length){
+        s = newSlide();
+        const ds = docStats(area.docs);
+        title(s, `${area.label} — Documentos`, `${ds.total} documento(s) · ${ds.elaborado}% elaborado · ${ds.revisado}% revisado · ${ds.registros}% con registros`);
+        const rows = area.docs.map(d=>[{text:d.code||'—', options:{fontFace:'Consolas', fontSize:8}}, {text: d.name + (d.nota? '\n('+d.nota+')' : '')},
+          {text:d.tipo||'—'}, mark(d.elaborado), mark(d.revisado), mark(d.registros)]);
+        s.addTable([th(['Código','Documento','Tipo','Elaborado','Revisado c/ jefe','Registros']), ...rows], tblOpts([1.25,3.85,1.3,0.9,1.0,0.9]));
+      }
+    });
+
+    /* ---------- 6. Cumplimiento por responsable ---------- */
+    const porPersona = computeCumplimientoPorPersona(project, areas.map(a=>a.key), hoy);
+    if(porPersona.length){
+      s = newSlide();
+      title(s, 'Cumplimiento por responsable', 'Actividades con fecha de vencimiento hasta hoy: cumplidas vs. vencidas');
+      const top = porPersona.slice().sort((a,b)=>(b.cumplidos+b.vencidos+b.porVencer)-(a.cumplidos+a.vencidos+a.porVencer)).slice(0, 15);
+      s.addChart(pptx.ChartType.bar, [
+          {name:'Cumplidas', labels:top.map(x=>x.name), values:top.map(x=>x.cumplidos)},
+          {name:'Vencidas',  labels:top.map(x=>x.name), values:top.map(x=>x.vencidos)},
+          {name:'Por vencer / en plazo', labels:top.map(x=>x.name), values:top.map(x=>x.porVencer)}],
+        {x:0.4, y:1.55, w:W-0.8, h:3.65, barDir:'bar', barGrouping:'stacked', chartColors:['178A4C','C22B2B','CBD5E1'], catAxisOrientation:'maxMin',
+         catAxisLabelFontSize:8, valAxisLabelFontSize:7, showLegend:true, legendPos:'b', legendFontSize:8, valGridLine:{color:'EEF1F5', size:0.5}});
+      s = newSlide();
+      title(s, 'Cumplimiento por responsable — detalle', 'Avance = cumplidas / (cumplidas + vencidas)');
+      s.addTable([th(['Responsable','Cumplidas','Vencidas','Por vencer / en plazo','% Avance']), ...porPersona.map(x=>[{text:x.name}, {text:String(x.cumplidos)},
+          {text:String(x.vencidos), options:{color:x.vencidos?'C22B2B':'2B2F3A', bold:!!x.vencidos}}, {text:String(x.porVencer)},
+          {text:x.avance===null?'—':x.avance+'%', options:{bold:true, color: x.avance===null? '8B98A9' : x.avance>=80? '178A4C' : x.avance>=50? 'C17D0E' : 'C22B2B'}}])],
+        tblOpts([3.6,1.3,1.3,1.6,1.4]));
+    }
+
+    /* ---------- 7. Compromisos vencidos ---------- */
+    const venc = allActs.filter(a=>a.status.key==='vencido').sort((a,b)=> b.status.dias-a.status.dias);
+    s = newSlide();
+    title(s, 'Compromisos vencidos', venc.length? `${venc.length} actividad(es) pendiente(s) con fecha vencida, ordenadas por días de atraso` : 'Sin compromisos vencidos a la fecha');
+    if(venc.length){
+      s.addTable([th(['Área','Actividad','Responsable','Venció','Atraso']), ...venc.map(a=>[{text:a.areaLabel, options:{bold:true}}, {text:stripNum(a.desc)}, {text:respLabel(a, project)},
+          {text:fmtDate(a.fechaLimite)}, {text:a.status.dias+' día(s)', options:{bold:true, color:'C22B2B', fill:{color:'FBE6E6'}}}])], tblOpts([1.3,4.0,1.7,0.95,1.25]));
+    } else {
+      s.addShape(pptx.ShapeType.roundRect, {x:2.5, y:2.2, w:5, h:1.2, rectRadius:0.1, fill:{color:'E4F6EC'}, line:{color:'178A4C', width:1}});
+      s.addText('✓  Todas las actividades vencidas a la fecha han sido cumplidas.', {x:2.5, y:2.2, w:5, h:1.2, align:'center', fontSize:13, bold:true, color:'178A4C', fontFace:FONT});
+    }
+
+    /* ---------- 8. Avance del Gantt (si se cargó) ---------- */
+    const gAreas = areas.map(a=>({label:a.label, real:ganttAvgForArea(project,a.key), prop:ganttProposedAvgForArea(project,a.key)})).filter(x=> x.real!==null || x.prop!==null);
+    if(gAreas.length){
+      s = newSlide();
+      title(s, 'Avance del cronograma (Gantt)', 'Avance real reportado vs. avance propuesto según las fechas del cronograma');
+      s.addChart(pptx.ChartType.bar, [
+          {name:'Real', labels:gAreas.map(x=>x.label), values:gAreas.map(x=>x.real??0)},
+          {name:'Propuesto', labels:gAreas.map(x=>x.label), values:gAreas.map(x=>x.prop??0)}],
+        {x:0.4, y:1.55, w:W-0.8, h:3.6, barGrouping:'clustered', chartColors:[brand,'CBD5E1'], valAxisMaxVal:100, valAxisMinVal:0, showValue:true,
+         dataLabelFormatCode:'0"%"', dataLabelFontSize:8, catAxisLabelFontSize:9, showLegend:true, legendPos:'b', legendFontSize:9, valGridLine:{color:'EEF1F5', size:0.5}});
+    }
+
+    /* ---------- 9. Cierre ---------- */
+    s = pptx.addSlide();
+    s.background = {color: brand};
+    if(olatiIcon) s.addImage(fitBox(olatiIcon, W/2-0.45, 0.8, 0.9, 0.9));
+    s.addText('¡Muchas gracias!', {x:0.5, y:1.9, w:W-1, h:0.7, fontSize:30, bold:true, color:'FFFFFF', align:'center', fontFace:FONT});
+    s.addText('OLATI Consulting', {x:0.5, y:2.6, w:W-1, h:0.4, fontSize:14, color:'DCE7F3', align:'center', fontFace:FONT});
+    s.addText('www.olaticonsulting.com   ·   contact@olaticonsulting.com', {x:0.5, y:3.05, w:W-1, h:0.35, fontSize:11, color:'FFFFFF', align:'center', fontFace:FONT});
+    s.addText('Perú: +51 950 492 282      México: +52 3316070597', {x:0.5, y:3.45, w:W-1, h:0.35, fontSize:10, color:'DCE7F3', align:'center', fontFace:FONT});
+
+    const safe = (project.empresa||'proyecto').replace(/[^\w\-]+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'');
+    await pptx.writeFile({fileName:`Informe_Proyecto_${safe}_${hoy}.pptx`});
+    showToast('Informe descargado');
+  }catch(err){
+    console.error('Error generando el informe completo:', err);
+    showSaveError('No se pudo generar el informe: '+err.message);
+  }
+}
 
 </script>
 </body>
