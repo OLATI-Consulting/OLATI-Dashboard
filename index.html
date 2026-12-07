@@ -720,6 +720,395 @@
   .pf-toolbar{scroll-margin-top:80px;}
   .pf-stats span{text-transform:none;letter-spacing:0;font-size:10.5px;white-space:nowrap;}
 
+  /* =================================================================
+     V3 · Notas, reuniones, % de avance, capacitaciones y cronograma
+     ================================================================= */
+  .muted{color:var(--text-mute);}
+  .link-btn{border:none;background:none;color:var(--brand-2);font-weight:600;font-size:12.5px;cursor:pointer;padding:2px 4px;}
+  .link-btn:hover{text-decoration:underline;}
+  .hint-line{font-size:12px;color:var(--text-soft);margin:6px 0 10px;}
+  .mono-cell{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-soft);}
+  .kpi.c5{--kc:#0891b2;}
+  .add-btn.sm{padding:7px 11px;font-size:12px;}
+  .sync .sync-use{color:#fbbf24;font-weight:600;}
+  .sync.full .sync-dot{background:#fbbf24;}
+  .si-badge.warn{background:#f59e0b;} .si-badge.info{background:#22c55e;}
+
+  /* Avatares */
+  .av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;flex:none;font-size:11px;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,var(--avc),color-mix(in srgb,var(--avc) 65%,#000));box-shadow:0 0 0 2px #fff;}
+  .av.sm{width:24px;height:24px;font-size:9.5px;}
+  .members-row{display:flex;align-items:center;gap:0;margin-top:8px;flex-wrap:wrap;}
+  .members-row .av{margin-right:-6px;}
+  .members-row > span:not(.av){margin-left:14px;font-size:12px;color:var(--text-soft);}
+  .members-row .link-btn{margin-left:8px;}
+  .chip{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px;margin:1px 3px 1px 0;
+    background:color-mix(in srgb,var(--cc) 14%,#fff);color:color-mix(in srgb,var(--cc) 75%,#000);}
+  .chip-checks{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow-y:auto;padding:2px;}
+  .cc{display:inline-flex;align-items:center;cursor:pointer;user-select:none;}
+  .cc input{display:none;}
+  .cc span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:20px;border:1px solid var(--border);background:#fff;color:var(--text-soft);transition:all .15s;}
+  .cc span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc);}
+  .cc:hover span{border-color:var(--cc);}
+  .cc input:checked + span{background:color-mix(in srgb,var(--cc) 14%,#fff);border-color:var(--cc);color:color-mix(in srgb,var(--cc) 70%,#000);font-weight:600;}
+  .cc input:checked + span::after{content:"✓";font-weight:700;}
+
+  /* Selector flotante de % y notas */
+  .floating-pop{position:absolute;z-index:400;background:#fff;border-radius:14px;box-shadow:0 18px 44px rgba(12,28,46,.28);border:1px solid var(--border);padding:12px;animation:pop .16s var(--ease);}
+  .fp-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-soft);margin-bottom:8px;}
+  .pct-pop{width:270px;}
+  .pp-quick{display:flex;gap:5px;}
+  .pp-quick button{flex:1;padding:8px 0;border-radius:9px;border:1px solid var(--border);background:#f8fafc;font-weight:700;font-size:12.5px;color:var(--navy);cursor:pointer;transition:all .12s;}
+  .pp-quick button:hover{border-color:var(--brand);background:var(--brand-soft);}
+  .pp-quick button.on{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .pp-slider{display:flex;align-items:center;gap:10px;margin:12px 2px 10px;}
+  .pp-slider input{flex:1;accent-color:var(--brand);}
+  .pp-slider output{width:40px;text-align:right;font-weight:700;color:var(--navy);}
+  .pp-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .pp-foot small{color:var(--text-mute);font-size:11px;}
+  .pp-foot button{border:none;border-radius:8px;padding:7px 12px;font-weight:600;font-size:12.5px;cursor:pointer;}
+  .pp-ok{background:var(--brand);color:#fff;} .pp-ok:hover{background:var(--brand-2);}
+  .pp-na,.pp-cancel{background:#eef2f6;color:var(--text-soft);margin-right:6px;}
+  .note-pop{width:340px;}
+  .note-pop textarea{width:100%;min-height:90px;border:1px solid var(--border);border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;resize:vertical;margin-bottom:8px;}
+  .note-pop textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(20,135,196,.13);}
+  .gt-pct-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .gt-pct-row input[type=range]{flex:1;min-width:160px;accent-color:var(--brand);}
+  .gt-pct-row .pp-quick{flex:none;}
+  .gt-pct-row .pp-quick button{padding:6px 9px;font-size:11.5px;}
+  #gtPctWrap.auto input, #gtPctWrap.auto .pp-quick{opacity:.4;pointer-events:none;}
+
+  /* Celdas de % (documentos) y avance (actividades) */
+  .pct-chip{position:relative;overflow:hidden;min-width:78px;height:26px;border-radius:14px;border:1px solid color-mix(in srgb,var(--pcc) 35%,var(--border));background:#fff;cursor:pointer;padding:0 10px;transition:transform .12s, box-shadow .12s;}
+  .pct-chip:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm);}
+  .pct-chip .pc-bar{position:absolute;inset:0 auto 0 0;width:var(--pcv);background:color-mix(in srgb,var(--pcc) 18%,#fff);}
+  .pct-chip .pc-txt{position:relative;font-size:12px;font-weight:700;color:var(--pcc);}
+  .pct-chip.na{background:#f1f3f7;color:#9aa5b4;font-size:11.5px;font-weight:600;border-color:transparent;}
+  .av-mini{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-width:90px;border:none;background:none;cursor:pointer;padding:4px 0;}
+  .av-mini::before{content:"";position:absolute;left:0;right:40px;height:8px;border-radius:5px;background:#eef2f7;}
+  .av-mini span{position:relative;display:block;height:8px;border-radius:5px;max-width:calc(100% - 40px);transition:width .3s;}
+  .av-mini b{position:absolute;right:0;font-size:12px;color:var(--navy);}
+  .av-mini:hover::before{background:#e2e8f0;}
+  .av-mini.done{cursor:default;}
+  .av-mini.done::after{content:"100%";position:absolute;right:0;font-size:12px;font-weight:700;color:var(--ok);}
+  .inline-note{margin-top:5px;font-size:11.8px;color:var(--text-soft);cursor:pointer;border-radius:7px;padding:3px 7px;display:inline-block;max-width:100%;transition:background .12s;}
+  .inline-note span{color:var(--text-mute);opacity:0;transition:opacity .15s;}
+  tr:hover .inline-note span{opacity:1;}
+  .inline-note.has{background:#f6f8fb;color:#44506b;}
+  .inline-note:hover{background:var(--brand-soft);color:var(--brand-2);}
+  .open-table{display:block;width:100%;padding:11px;border:1px dashed var(--border);border-radius:12px;background:#fff;color:var(--brand-2);font-weight:600;font-size:13px;cursor:pointer;}
+  .open-table:hover{background:var(--brand-soft);border-color:var(--brand);}
+
+  /* Bloque superior del área: reunión + notas */
+  .area-top{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:26px;align-items:start;}
+  .meet-card, .notes-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;}
+  .meet-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#f59e0b,#ec4899);}
+  .notes-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#8b5cf6,#3b82f6);}
+  .meet-card h4, .notes-card h4{margin:0;font-size:15px;color:var(--navy);}
+  .mt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+  .mt-week{display:flex;align-items:center;gap:6px;margin:8px 0;font-size:12.8px;color:var(--text-soft);}
+  .mt-nav{width:26px;height:26px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:15px;line-height:1;color:var(--navy);}
+  .mt-nav:disabled{opacity:.35;cursor:default;}
+  .mt-nav:not(:disabled):hover{border-color:var(--brand);color:var(--brand);}
+  .mt-status{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px;}
+  .mt-status.ok{background:#dcfce7;color:#15803d;} .mt-status.no{background:#fee2e2;color:#b91c1c;} .mt-status.pend{background:#fef3c7;color:#b45309;}
+  .mt-ring{--v:0;--rc:#cbd5e1;width:88px;height:88px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--rc) calc(var(--v)*1%), #eef1f6 0);}
+  .mt-ring > div{width:70px;height:70px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .mt-ring b{font-family:'Space Grotesk',sans-serif;font-size:19px;color:var(--navy);line-height:1;}
+  .mt-ring small{font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-mute);margin-top:2px;}
+  .mt-big{width:100%;display:flex;align-items:center;gap:14px;margin:14px 0 12px;padding:16px 18px;border:none;border-radius:14px;cursor:pointer;text-align:left;color:#fff;
+    background:linear-gradient(120deg,#f59e0b,#f97316 55%,#ec4899);box-shadow:0 10px 24px rgba(249,115,22,.32);transition:transform .15s var(--ease), box-shadow .15s;}
+  .mt-big:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(249,115,22,.4);}
+  .mt-big.done{background:linear-gradient(120deg,#16a34a,#14b8a6);box-shadow:0 10px 24px rgba(20,184,166,.3);}
+  .mt-big .mb-ico{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px;font-weight:700;flex:none;}
+  .mt-big b{display:block;font-size:17px;font-family:'Space Grotesk',sans-serif;}
+  .mt-big small{display:block;font-size:12px;opacity:.9;margin-top:2px;}
+  .mt-who{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+  .mt-person{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px 3px 3px;border-radius:20px;}
+  .mt-person.ok{background:#dcfce7;color:#166534;} .mt-person.no{background:#f1f5f9;color:#94a3b8;text-decoration:line-through;}
+  .mt-person.no .av{filter:grayscale(1);opacity:.6;}
+  .mt-sub{font-size:11.5px;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}
+  .mt-sub small{text-transform:none;letter-spacing:0;font-weight:400;color:var(--text-mute);}
+  .hm-row{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;}
+  .hm-cell{--hc:#178a4c;height:30px;border-radius:7px;border:none;cursor:pointer;font-size:10px;font-weight:700;color:#fff;background:var(--hc);transition:transform .12s;}
+  .hm-cell:hover{transform:scale(1.12);}
+  .hm-cell.none{background:#f1f5f9;border:1px dashed #cbd5e1;}
+  .hm-cell.no{background:#fecaca;color:#b91c1c;}
+  .hm-cell.yes{background:#86efac;color:#166534;}
+  .hm-cell.sel{outline:2px solid var(--navy);outline-offset:1px;}
+  .mt-stats{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;color:var(--text-soft);}
+  .mt-stats b{color:var(--navy);}
+  .mt-link{border:none;background:none;color:var(--brand-2);font-weight:600;font-size:12.5px;cursor:pointer;}
+  .mt-people{margin-top:10px;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;}
+  .mp-row{display:flex;align-items:center;gap:8px;font-size:12.5px;}
+  .mp-name{width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .mp-bar{flex:1;height:7px;border-radius:5px;background:#eef2f7;overflow:hidden;}
+  .mp-bar span{display:block;height:100%;border-radius:5px;}
+  .mp-row b{width:38px;text-align:right;font-size:12px;} .mp-row small{width:34px;color:var(--text-mute);}
+
+  .nc-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .nc-count{font-size:11px;font-weight:700;background:#ede9fe;color:#6d28d9;border-radius:12px;padding:1px 8px;}
+  .nc-add textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;resize:vertical;background:#fbfcfe;transition:all .15s;}
+  .nc-add textarea:focus{outline:none;border-color:#8b5cf6;background:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.12);}
+  .nc-row{display:flex;gap:8px;margin-top:8px;}
+  .nc-row input{flex:1;min-width:0;border:1px solid var(--border);border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;}
+  .nc-row button{border:none;border-radius:9px;padding:8px 14px;font-weight:600;font-size:12.5px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#8b5cf6,#3b82f6);}
+  .nc-list{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:330px;overflow-y:auto;}
+  .nc-item{border:1px solid var(--border-2);border-radius:12px;padding:9px 11px;background:#fbfcfe;animation:fadeIn .25s ease;}
+  .nc-item.pinned{background:#fffbeb;border-color:#fde68a;}
+  .nc-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-mute);margin-bottom:4px;}
+  .nc-meta b{color:var(--navy);}
+  .nc-act{margin-left:auto;display:flex;gap:2px;opacity:0;transition:opacity .15s;}
+  .nc-item:hover .nc-act{opacity:1;}
+  .nc-act button{border:none;background:none;cursor:pointer;font-size:12px;padding:2px 5px;border-radius:5px;color:var(--text-soft);}
+  .nc-act button:hover{background:#eef2f6;}
+  .nc-text{font-size:13px;line-height:1.45;color:var(--text);}
+  .nc-empty{font-size:12.5px;color:var(--text-mute);text-align:center;padding:14px;}
+  .nc-more{border:none;background:none;color:#7c3aed;font-weight:600;font-size:12.5px;cursor:pointer;padding:4px;}
+  .ac-note{margin-top:10px;font-size:12.2px;color:#4c1d95;background:#f5f3ff;border-radius:9px;padding:7px 10px;}
+  .ac-note small{color:#8b7fb0;}
+
+  /* Modal de asistencia */
+  .mt-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+  .mt-modal-head label{font-size:12px;font-weight:600;color:var(--navy);}
+  .mt-modal-head small{font-weight:400;color:var(--text-mute);}
+  .mt-list{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto;}
+  .mt-li{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:1px solid var(--border);cursor:pointer;background:#fff;transition:all .15s;}
+  .mt-li:hover{border-color:#cbd5e1;}
+  .mt-li.on{background:#f0fdf4;border-color:#86efac;}
+  .mt-li-t{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .mt-li-t b{font-size:13.5px;} .mt-li-t small{font-size:11.5px;color:var(--text-mute);}
+  .mt-li-s{width:52px;font-size:12px;font-weight:700;color:var(--text-mute);}
+  .mt-li.on .mt-li-s{color:#16a34a;}
+  .mt-li-x{border:none;background:none;color:#cbd5e1;cursor:pointer;font-size:12px;}
+  .mt-li-x:hover{color:var(--bad);}
+  .switch{width:42px;height:24px;border-radius:14px;background:#e2e8f0;position:relative;flex:none;transition:background .2s;}
+  .switch i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s var(--ease);}
+  .switch.on{background:#22c55e;} .switch.on i{transform:translateX(18px);}
+  .mt-modal-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;}
+  .mt-modal-foot select{border:1px dashed var(--border);border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;color:var(--brand-2);background:#fff;max-width:60%;}
+  .mt-modal-foot span{font-size:13px;color:var(--text-soft);}
+  .mt-empty{padding:18px;text-align:center;color:var(--text-soft);font-size:13px;border:1px dashed var(--border);border-radius:12px;}
+
+  /* Cuadro de asistencia por área (Panel del proyecto) */
+  .am-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--text-soft);}
+  .am-legend span{display:flex;align-items:center;gap:5px;}
+  .am-legend i{width:12px;height:12px;border-radius:4px;display:inline-block;}
+  .am-legend i.x{background:#fecaca;} .am-legend i.n{background:#f1f5f9;border:1px dashed #cbd5e1;}
+  .am-wrap{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:14px;}
+  .am-table{border:none;box-shadow:none;border-radius:0;min-width:760px;}
+  .am-table th, .am-table td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--border-2);font-size:12px;}
+  .am-table thead th{font-size:10.5px;}
+  .am-table tbody th{text-align:left;padding-left:14px;white-space:nowrap;font-size:13px;font-weight:600;background:#fff;}
+  .am-table tbody th a{color:var(--navy);text-decoration:none;} .am-table tbody th a:hover{color:var(--brand-2);text-decoration:underline;}
+  .am-table tbody th small{display:block;font-size:10.5px;color:var(--text-mute);font-weight:400;margin-left:16px;}
+  .am-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;}
+  .am-cell{--hc:#178a4c;width:100%;min-width:38px;height:30px;border:none;border-radius:8px;cursor:pointer;font-size:11px;font-weight:700;color:#fff;background:var(--hc);transition:transform .12s;}
+  .am-cell:hover{transform:scale(1.1);}
+  .am-cell.none{background:#f8fafc;border:1px dashed #e2e8f0;}
+  .am-cell.no{background:#fecaca;color:#b91c1c;}
+  .am-tot{font-size:13px !important;}
+  .charts-row.single{grid-template-columns:1fr;}
+  .charts-row.single canvas{max-height:220px;}
+
+  /* Personas */
+  .pp-name{display:flex;align-items:center;gap:10px;}
+  .pp-name b{display:block;font-size:13.5px;} .pp-name small{font-size:11.5px;color:var(--text-mute);}
+  .people-table td{vertical-align:middle;}
+
+  /* ---------- Capacitaciones ---------- */
+  .cap-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:20px;color:var(--c);background:var(--b);white-space:nowrap;}
+  .cap-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .cap-top{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-bottom:20px;}
+  .cap-next{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;}
+  .cap-next h4{margin:0 0 4px;font-size:14px;color:var(--navy);}
+  .cn-item{display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--border-2);background:#fbfcfe;cursor:pointer;transition:all .15s;}
+  .cn-item:hover{border-color:#a7f3d0;background:#f0fdf4;transform:translateX(3px);}
+  .cn-date{width:48px;height:52px;border-radius:11px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#22c55e,#14b8a6);}
+  .cn-date b{font-size:19px;line-height:1;font-family:'Space Grotesk',sans-serif;} .cn-date small{font-size:10px;text-transform:uppercase;}
+  .cn-body{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .cn-body b{font-size:13.5px;color:var(--navy);} .cn-body small{font-size:11.5px;color:var(--text-soft);}
+  .cn-body .cap-pill{align-self:flex-start;}
+  .cap-alert{font-size:12.5px;color:#92400e;background:#fef3c7;border-radius:10px;padding:8px 11px;}
+  .cap-list{display:flex;flex-direction:column;gap:8px;}
+  .cap-row{display:grid;grid-template-columns:110px 1fr 140px 110px 48px auto auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--border);
+    border-left:4px solid var(--sc);border-radius:14px;padding:12px 16px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .15s var(--ease), box-shadow .15s;}
+  .cap-row:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .cr-date b{display:block;font-size:13px;color:var(--navy);} .cr-date small{font-size:11px;color:var(--text-mute);}
+  .cr-main b{font-size:14px;color:var(--navy);}
+  .cr-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center;}
+  .cr-exp{font-size:11.5px;color:var(--text-soft);margin-left:4px;}
+  .cr-asis small{display:block;font-size:11px;color:var(--text-soft);margin-top:4px;}
+  .cr-reg{display:flex;align-items:center;gap:3px;}
+  .cr-reg i{width:10px;height:10px;border-radius:3px;background:#e2e8f0;}
+  .cr-reg i.on{background:#22c55e;}
+  .cr-reg small{margin-left:5px;font-size:11px;color:var(--text-soft);}
+  .cr-com{font-size:12px;color:var(--text-soft);}
+  .cr-done{border:1px solid #86efac;background:#f0fdf4;color:#15803d;font-weight:700;font-size:12px;padding:6px 10px;border-radius:9px;cursor:pointer;white-space:nowrap;}
+  .cr-done:hover{background:#22c55e;color:#fff;}
+  .empty-big{text-align:center;padding:46px 20px;background:#fff;border:1px dashed var(--border);border-radius:18px;}
+  .eb-ico{font-size:44px;margin-bottom:8px;animation:float 4s ease-in-out infinite;}
+  .empty-big h4{margin:0 0 6px;font-size:18px;color:var(--navy);}
+  .empty-big p{margin:0 auto 16px;max-width:480px;color:var(--text-soft);font-size:13.5px;line-height:1.5;}
+  .cap-tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:12px 0 16px;overflow-x:auto;}
+  .cap-tabs button{border:none;background:none;padding:10px 12px;font-weight:600;font-size:13px;color:var(--text-soft);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+  .cap-tabs button:hover{color:var(--navy);}
+  .cap-tabs button.on{color:var(--brand-2);border-bottom-color:var(--brand);}
+  .cap-body{min-height:260px;animation:fadeIn .2s ease;}
+  .cap-info{font-size:12.5px;color:#1e40af;background:#eff6ff;border-radius:10px;padding:9px 12px;margin-bottom:10px;}
+  .cap-info.ok{color:#166534;background:#f0fdf4;}
+  .cap-conv-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  .cap-people{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;}
+  .cp-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border-2);border-radius:11px;}
+  .cp-row.conv{border-color:#bfdbfe;background:#f8fbff;}
+  .cp-tg{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text-soft);cursor:pointer;padding:5px 9px;border-radius:8px;border:1px solid var(--border);background:#fff;white-space:nowrap;}
+  .cp-tg input{accent-color:var(--brand);}
+  .cp-tg.asis{border-color:#bbf7d0;color:#15803d;} .cp-tg.asis input{accent-color:#16a34a;}
+  .cp-tg.dis{opacity:.4;}
+  .cap-regs{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .reg-item{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;border:1px solid var(--border);cursor:pointer;font-size:13.5px;font-weight:500;transition:all .15s;}
+  .reg-item input{display:none;}
+  .ri-box{width:22px;height:22px;border-radius:7px;border:2px solid #cbd5e1;display:grid;place-items:center;color:transparent;font-weight:700;font-size:13px;transition:all .15s;}
+  .reg-item.on{background:#f0fdf4;border-color:#86efac;}
+  .reg-item.on .ri-box{background:#22c55e;border-color:#22c55e;color:#fff;}
+  .ev-link{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--brand-2);}
+
+  /* ---------- Cronograma (Gantt) ---------- */
+  .g-addbtns{display:flex;gap:8px;flex-wrap:wrap;}
+  .g-start{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px;box-shadow:var(--shadow-sm);}
+  .g-start h4{margin:0 0 16px;font-size:18px;color:var(--navy);}
+  .gs-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .gs-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:20px;border-radius:16px;border:1px solid var(--border);background:#fbfcfe;cursor:pointer;transition:all .2s var(--ease);font:inherit;}
+  .gs-opt:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#93c5fd;background:#fff;}
+  .gs-opt.rec{border-color:#fcd34d;background:linear-gradient(160deg,#fffbeb,#fff 60%);}
+  .gs-ico{font-size:28px;}
+  .gs-opt b{font-size:15px;color:var(--navy);} .gs-opt small{font-size:12.5px;color:var(--text-soft);line-height:1.45;}
+  .gs-opt em{position:absolute;top:14px;right:14px;font-style:normal;font-size:10.5px;font-weight:700;color:#b45309;background:#fef3c7;padding:3px 8px;border-radius:10px;}
+  .g-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px;}
+  .gst{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:4px;}
+  .gst span{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-soft);}
+  .gst b{font-family:'Space Grotesk',sans-serif;font-size:24px;color:var(--navy);line-height:1.1;}
+  .gst small{font-size:11px;color:var(--text-mute);line-height:1.35;}
+  .g-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .g-toolbar .spacer{flex:1;}
+  .seg{display:inline-flex;background:#eef2f6;border-radius:10px;padding:3px;}
+  .seg button{border:none;background:none;padding:6px 13px;border-radius:8px;font-weight:600;font-size:12.5px;color:var(--text-soft);cursor:pointer;}
+  .seg button.on{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm);}
+  .seg.big{display:flex;margin:12px 0 16px;}
+  .seg.big button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;}
+  .seg.big button b{font-size:13.5px;} .seg.big button small{font-size:11px;font-weight:500;color:var(--text-mute);}
+  .seg.big button.on{color:var(--brand-2);}
+  .tb-btn{border:1px solid var(--border);background:#fff;border-radius:9px;padding:7px 11px;font-weight:600;font-size:12.5px;color:var(--text-soft);cursor:pointer;}
+  .tb-btn:hover{border-color:var(--brand);color:var(--brand-2);}
+  .tb-menu{position:relative;}
+  .tb-drop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;width:260px;}
+  .tb-menu.open .tb-drop{display:block;animation:pop .15s var(--ease);}
+  .tb-drop button, .tb-drop label{display:block;width:100%;text-align:left;border:none;background:none;padding:9px 11px;border-radius:8px;font-size:13px;cursor:pointer;color:var(--text);}
+  .tb-drop button:hover, .tb-drop label:hover{background:#f1f5f9;}
+  .tb-drop .danger{color:var(--bad);}
+  .g-legend{display:flex;gap:10px;font-size:11px;color:var(--text-soft);flex-wrap:wrap;}
+  .g-legend span{display:flex;align-items:center;gap:4px;}
+  .g-legend i{display:inline-block;}
+  .lg-tk{width:18px;height:9px;border-radius:3px;background:#1487c4;}
+  .lg-ph{width:18px;height:5px;border-radius:2px;background:#132a43;}
+  .lg-ms{width:9px;height:9px;background:#f59e0b;transform:rotate(45deg);}
+  .lg-pl{width:2px;height:12px;background:#0f172a;}
+  .lg-late{width:18px;height:9px;border-radius:3px;border:2px solid #ef4444;}
+
+  .gt-scroll{position:relative;overflow:auto;max-height:calc(100vh - 230px);min-height:260px;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);}
+  .gt-canvas{position:relative;}
+  .gt-head{position:sticky;top:0;z-index:6;display:flex;height:52px;background:#f8fafc;border-bottom:1px solid var(--border);}
+  .gt-left{position:sticky;left:0;z-index:4;width:600px;flex:none;display:flex;align-items:center;background:#fff;border-right:1px solid var(--border);}
+  .gt-left.gh{z-index:7;background:#f8fafc;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-soft);}
+  .gt-right{position:relative;flex:none;height:100%;}
+  .gt-right.gh .gh-top, .gt-right.gh .gh-bot{position:relative;height:26px;}
+  .gh-m{position:absolute;top:0;height:26px;line-height:26px;padding-left:8px;font-size:11.5px;font-weight:700;color:var(--navy);border-left:1px solid var(--border);white-space:nowrap;overflow:hidden;text-transform:capitalize;}
+  .gh-u{position:absolute;top:0;height:26px;line-height:26px;text-align:center;font-size:10.5px;color:var(--text-soft);border-left:1px solid #eef1f5;white-space:nowrap;overflow:hidden;}
+  .gh-u small{margin-left:2px;font-size:9px;color:var(--text-mute);}
+  .gh-u.we{background:#f1f5f9;}
+  .gt-body{position:relative;}
+  .gt-lines{position:absolute;top:0;bottom:0;z-index:0;pointer-events:none;}
+  .gl{position:absolute;top:0;bottom:0;width:1px;background:#f1f4f8;}
+  .gl.m{background:#e2e8f0;}
+  .gl.we{background:#f8fafc;width:auto;}
+  .g-today{position:absolute;top:0;bottom:0;width:2px;background:#ef4444;z-index:3;}
+  .g-today span{position:absolute;top:4px;left:4px;font-size:10px;font-weight:700;color:#fff;background:#ef4444;padding:1px 6px;border-radius:6px;white-space:nowrap;}
+  .g-pend{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #7c3aed;z-index:2;}
+  .g-pend span{position:absolute;bottom:6px;left:4px;font-size:10px;font-weight:700;color:#7c3aed;background:#f5f3ff;padding:1px 6px;border-radius:6px;white-space:nowrap;}
+  .gt-row{position:relative;z-index:1;display:flex;height:40px;border-bottom:1px solid #f1f4f8;}
+  .gt-row:hover .gt-left{background:#f8fbff;}
+  .gt-row.is-ph .gt-left{background:#fbfcfe;}
+  .gt-row.lv1 .g-nm{font-weight:700;color:var(--navy);font-size:13.5px;}
+  .gt-row.lv2 .g-nm{font-weight:500;}
+  .gt-row.lv3 .g-nm, .gt-row.lv4 .g-nm{font-size:12.5px;color:var(--text-soft);}
+  .gc{font-size:12.5px;padding:0 6px;white-space:nowrap;overflow:hidden;}
+  .gc.wbs{width:44px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-mute);padding-left:12px;}
+  .gc.name{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:100%;}
+  .gc.areas{width:58px;display:flex;align-items:center;gap:3px;}
+  .gc.areas i{width:10px;height:10px;border-radius:50%;}
+  .gc.areas small{font-size:10px;color:var(--text-mute);}
+  .gc.resp{width:40px;}
+  .gc.dt{width:70px;font-size:11.5px;color:var(--text-soft);}
+  .gc.pct{width:64px;text-align:center;}
+  .g-car{width:18px;height:18px;flex:none;border:none;background:none;cursor:pointer;color:var(--text-soft);font-size:11px;padding:0;}
+  .g-car.sp{display:grid;place-items:center;color:#cbd5e1;font-size:9px;cursor:default;}
+  .g-nm{cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .g-nm:hover{color:var(--brand-2);text-decoration:underline;}
+  .g-link{font-size:10px;color:var(--proc);background:var(--proc-soft);border-radius:8px;padding:0 5px;flex:none;}
+  .g-late{font-size:9.5px;font-weight:700;color:#fff;background:#ef4444;border-radius:8px;padding:1px 6px;flex:none;}
+  .g-acts{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:none;gap:2px;background:#fff;border-radius:8px;box-shadow:var(--shadow-md);padding:2px;}
+  .gt-row:hover .g-acts{display:flex;}
+  .g-acts button{width:24px;height:24px;border:none;background:none;border-radius:6px;cursor:pointer;font-size:12px;color:var(--text-soft);}
+  .g-acts button:hover{background:var(--brand-soft);color:var(--brand-2);}
+  .g-pct{position:relative;overflow:hidden;width:52px;height:22px;border-radius:11px;border:1px solid var(--border);background:#fff;font-size:11.5px;font-weight:700;color:var(--navy);cursor:pointer;}
+  .g-pct::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--pv);background:#dcfce7;z-index:0;}
+  .g-pct span{position:relative;} .g-pct:hover{border-color:var(--brand);}
+  .gt-bar{position:absolute;top:50%;transform:translateY(-50%);cursor:grab;touch-action:none;user-select:none;}
+  .gt-bar.dragging{cursor:grabbing;opacity:.9;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:5;}
+  .gt-bar.tk{height:24px;border-radius:7px;background:color-mix(in srgb,var(--bc) 30%,#fff);border:1px solid color-mix(in srgb,var(--bc) 60%,#fff);}
+  .gt-bar.tk .gt-fill{position:absolute;inset:0 auto 0 0;border-radius:6px 0 0 6px;background:linear-gradient(90deg,var(--bc),color-mix(in srgb,var(--bc) 75%,#000));}
+  .gt-bar.tk.done .gt-fill{border-radius:6px;}
+  .gt-bar.tk.late{box-shadow:0 0 0 2px #ef4444;}
+  .gt-bar.tk:hover{box-shadow:0 4px 12px rgba(0,0,0,.18);}
+  .gt-bar.tk.late:hover{box-shadow:0 0 0 2px #ef4444, 0 4px 12px rgba(0,0,0,.18);}
+  .gt-bar.ph{height:12px;border-radius:3px;background:#cbd5e1;}
+  .gt-bar.ph .gt-fill{position:absolute;inset:0 auto 0 0;background:#132a43;border-radius:3px 0 0 3px;}
+  .gt-bar.ph::before, .gt-bar.ph::after{content:"";position:absolute;bottom:-6px;border:6px solid transparent;border-top-color:#132a43;}
+  .gt-bar.ph::before{left:-1px;border-left-color:#132a43;border-width:6px 4px;}
+  .gt-bar.ph::after{right:-1px;border-right-color:#132a43;border-width:6px 4px;}
+  .gt-bar.ms{width:18px;height:18px;}
+  .gt-bar.ms i{position:absolute;inset:2px;background:#f59e0b;transform:rotate(45deg);border-radius:3px;box-shadow:0 2px 6px rgba(245,158,11,.45);}
+  .gt-bar.ms.done i{background:#22c55e;}
+  .gt-lbl{position:absolute;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;white-space:nowrap;pointer-events:none;}
+  .gt-bar.tk .gt-lbl:not(.out){left:8px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);}
+  .gt-lbl.out{color:var(--text-soft);font-weight:600;}
+  .gt-bar.ms .gt-lbl.out{left:24px;}
+  .gt-h{position:absolute;top:0;bottom:0;width:8px;cursor:ew-resize;z-index:2;}
+  .gt-h.l{left:-2px;} .gt-h.r{right:-2px;}
+  .gt-bar.tk:hover .gt-h::after{content:"";position:absolute;top:5px;bottom:5px;left:3px;width:2px;border-radius:2px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.2);}
+  .gt-plan{position:absolute;top:-4px;bottom:-4px;width:2px;background:#0f172a;border-radius:2px;pointer-events:none;}
+  .g-dragtip{position:fixed;z-index:500;display:none;background:#0f172a;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+  .gt-row.add-row{border-bottom:none;}
+  .g-addrow{border:none;background:none;color:var(--brand-2);font-weight:600;font-size:12.5px;cursor:pointer;padding:0 14px;height:100%;}
+  .g-addrow:hover{text-decoration:underline;}
+
+  .anim .view.active .meet-card, .anim .view.active .notes-card{animation:rise .45s var(--ease) both;}
+  .anim .view.active .notes-card{animation-delay:.06s;}
+  .anim .view.active .cap-row{animation:rise .4s var(--ease) both;}
+  .anim .view.active .gst{animation:pop .4s var(--ease) both;}
+
+  @media (max-width:1100px){ .area-top, .cap-top{grid-template-columns:1fr;} .g-stats{grid-template-columns:repeat(3,1fr);} .cap-row{grid-template-columns:100px 1fr auto;} .cap-row .cr-asis, .cap-row .cr-reg, .cap-row .cr-com{display:none;} }
+  @media (max-width:760px){
+    .gs-opts{grid-template-columns:1fr;} .g-stats{grid-template-columns:1fr 1fr;}
+    .gt-left{width:300px !important;} .gc.areas, .gc.resp, .gc.dt, .gc.wbs{display:none;}
+    .cap-regs{grid-template-columns:1fr;}
+    .hm-row{grid-template-columns:repeat(6,1fr);} .hm-row .hm-cell:nth-child(-n+6){display:none;}
+  }
+  @media print{
+    .meet-card .mt-big, .mt-nav, .notes-card .nc-add, .nc-act, .inline-note span, .open-table, .cr-act{display:none !important;}
+    .area-top{grid-template-columns:1fr 1fr;}
+  }
+
 </style>
 </head>
 <body>
@@ -748,7 +1137,7 @@
       <label class="fa-btn" for="fileImportAll" title="Importar respaldo (.json)"><svg viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg></label>
       <input type="file" id="fileImportAll" accept="application/json">
     </div>
-    <div class="sync saving" id="syncStatus" title="Estado de la conexión con la base de datos"><span class="sync-dot"></span><span class="sync-txt">Conectando…</span></div>
+    <div class="sync saving" id="syncStatus" title="Estado de la conexión con la base de datos"><span class="sync-dot"></span><span class="sync-txt">Conectando…</span><span class="sync-use"></span></div>
   </div>
 </aside>
 <div class="side-backdrop" id="sideBackdrop"></div>
@@ -825,13 +1214,14 @@
 
 <!-- Modal: Área -->
 <div class="overlay" id="overlayArea">
-  <div class="modal" style="max-width:420px;">
+  <div class="modal" style="max-width:520px;">
     <h3 id="areaModalTitle">Nueva área</h3>
     <div class="sub">Ej. RRHH, Mantenimiento, Compras, Calidad, Producción...</div>
     <input type="hidden" id="areaEditKey">
     <div class="field"><label>Nombre del área</label><input id="areaNombre" placeholder="Ej. Recursos Humanos"></div>
     <div class="field"><label>Responsable del área (líder del proceso)</label><select id="areaResponsable"></select></div>
     <div class="field"><label>Responsable 2 del área (opcional)</label><select id="areaResponsable2"></select></div>
+    <div class="field"><label>Integrantes del área <small style="font-weight:400;color:var(--text-soft)">(se convocan a la reunión semanal)</small></label><div class="chip-checks" id="areaMembers"></div></div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal('overlayArea')">Cancelar</button>
       <button class="btn-save" id="areaSaveBtn">Crear área</button>
@@ -841,7 +1231,7 @@
 
 <!-- Modal: Registro de Personas -->
 <div class="overlay" id="overlayPeople">
-  <div class="modal" style="max-width:640px;">
+  <div class="modal" style="max-width:820px;">
     <h3>Registro de personas</h3>
     <div class="sub">Responsables, Asesores SIG y Coordinador SIG — para desglosar y reportar por responsable.</div>
     <div id="peopleListWrap"></div>
@@ -854,7 +1244,7 @@
 
 <!-- Modal: Persona (agregar/editar) -->
 <div class="overlay" id="overlayPersonForm">
-  <div class="modal" style="max-width:420px;">
+  <div class="modal" style="max-width:520px;">
     <h3 id="personFormTitle">Nueva persona</h3>
     <input type="hidden" id="personId">
     <div class="field"><label>Nombre</label><input id="personName" placeholder="Nombre completo"></div>
@@ -871,6 +1261,7 @@
         <option value="Responsable"><option value="Asesor SIG"><option value="Coordinador SIG">
       </datalist>
     </div>
+    <div class="field"><label>Áreas / procesos en los que participa</label><div class="chip-checks" id="personAreas"></div></div>
     <div class="modal-actions">
       <button class="btn-delete-inline" id="personDeleteBtn" style="display:none;margin-right:auto;">Eliminar</button>
       <button class="btn-cancel" onclick="closeModal('overlayPersonForm')">Cancelar</button>
@@ -958,9 +1349,11 @@
       </div>
     </div>
     <div class="field"><label>Nombre del documento</label><input id="dcName" placeholder="Ej. Reclutamiento y Selección de Personal"></div>
-    <div class="checkline"><input type="checkbox" id="dcElaborado"><label for="dcElaborado" style="margin:0;">Elaborado / Firmado</label></div>
-    <div class="checkline"><input type="checkbox" id="dcRevisado"><label for="dcRevisado" style="margin:0;">Revisado con el Jefe de Área</label></div>
-    <div class="checkline"><input type="checkbox" id="dcRegistros"><label for="dcRegistros" style="margin:0;">Con registros de uso</label></div>
+    <div class="field-row3">
+      <div class="field"><label>Elaborado / Firmado</label><select id="dcElaborado"><option value="na">No aplica</option><option value="0">0%</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option></select></div>
+      <div class="field"><label>Revisado con el Jefe</label><select id="dcRevisado"><option value="na">No aplica</option><option value="0">0%</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option></select></div>
+      <div class="field"><label>Con registros de uso</label><select id="dcRegistros"><option value="na">No aplica</option><option value="0">0%</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option></select></div>
+    </div>
     <div class="field"><label>Nota (opcional)</label><input id="dcNota" placeholder="Ej. En poder del Coordinador SIG"></div>
     <div class="modal-actions">
       <button class="btn-delete-inline" id="dcDeleteBtn" style="display:none;margin-right:auto;">Eliminar</button>
@@ -988,7 +1381,11 @@
       <div class="field"><label>Vence</label><input type="date" id="fFechaLimite"></div>
       <div class="field"><label>Cumplida</label><input type="date" id="fFechaCumplida"></div>
     </div>
-    <div class="field"><label>Fase del Gantt relacionada (opcional)</label><input id="fGanttPhase" list="ganttPhaseDatalist" placeholder="Ej. 1.1.5 Armado de la estructura acorde al SIG"><datalist id="ganttPhaseDatalist"></datalist></div>
+    <div class="field"><label>Avance de la actividad <b id="fAvanceVal">0%</b></label>
+      <div class="gt-pct-row"><input type="range" min="0" max="100" step="5" id="fAvance" oninput="document.getElementById('fAvanceVal').textContent=this.value+'%'">
+        <div class="pp-quick"><button type="button" onclick="document.getElementById('fAvance').value=0; document.getElementById('fAvanceVal').textContent='0%'">0%</button><button type="button" onclick="document.getElementById('fAvance').value=25; document.getElementById('fAvanceVal').textContent='25%'">25%</button><button type="button" onclick="document.getElementById('fAvance').value=50; document.getElementById('fAvanceVal').textContent='50%'">50%</button><button type="button" onclick="document.getElementById('fAvance').value=75; document.getElementById('fAvanceVal').textContent='75%'">75%</button><button type="button" onclick="document.getElementById('fAvance').value=100; document.getElementById('fAvanceVal').textContent='100%'">100%</button></div></div>
+      <div class="hint">Registra cuánto se ha avanzado aunque aún no esté cumplida. Al poner fecha de cumplida, el avance pasa a 100%.</div></div>
+    <div class="field" id="fGanttTaskField"><label>Tarea del cronograma relacionada (opcional)</label><select id="fGanttTask"></select></div>
     <div class="field"><label>Observación (opcional)</label><textarea id="fObs" placeholder="Notas adicionales"></textarea></div>
     <div class="modal-actions">
       <button class="btn-delete-inline" id="fDeleteBtn" style="display:none;margin-right:auto;">Eliminar</button>
@@ -1003,6 +1400,81 @@
 <footer class="report-note">
   Generado automáticamente por el Dashboard de Seguimiento de OLATI Consulting.
 </footer>
+
+<!-- Modal: Asistencia a la reunión semanal -->
+<div class="overlay" id="overlayMeeting">
+  <div class="modal" style="max-width:560px;">
+    <h3 id="mtTitle">Reunión semanal</h3>
+    <div class="sub" id="mtWeek"></div>
+    <div class="field-row">
+      <div class="field"><label>¿Se realizó la reunión?</label>
+        <select id="mtRealizada" onchange="syncMeetRealizada()"><option value="si">Sí, se realizó</option><option value="no">No se realizó</option></select></div>
+      <div class="field"><label>Fecha de la reunión</label><input type="date" id="mtFecha"></div>
+    </div>
+    <div id="mtPeopleBlock">
+      <div class="mt-modal-head"><label>Asistencia <small>(toca a cada persona para marcar si asistió)</small></label>
+        <div><button type="button" class="link-btn" onclick="meetAll(true)">Todos asistieron</button> · <button type="button" class="link-btn" onclick="meetAll(false)">Nadie</button></div></div>
+      <div id="mtList" class="mt-list"></div>
+      <div class="mt-modal-foot"><select id="mtAddPerson" onchange="if(this.value){ window.__mtList.push({id:this.value, asistio:true}); this.querySelector('option[value=&quot;'+this.value+'&quot;]').remove(); this.value=''; renderMeetingList(); }"></select><span id="mtCount"></span></div>
+    </div>
+    <div class="field" style="margin-top:12px;"><label>Notas / acuerdos de la reunión (opcional)</label><textarea id="mtNotas" rows="2" placeholder="Acuerdos principales"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-delete-inline" id="mtDeleteBtn" style="margin-right:auto;" onclick="deleteMeeting()">Borrar registro</button>
+      <button class="btn-cancel" onclick="closeModal('overlayMeeting')">Cancelar</button>
+      <button class="btn-save" onclick="saveMeeting()">Guardar asistencia</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Capacitación -->
+<div class="overlay" id="overlayCap">
+  <div class="modal" style="max-width:700px;">
+    <h3 id="capTitle">Capacitación</h3>
+    <div class="cap-tabs" id="capTabs"></div>
+    <div id="capBody" class="cap-body"></div>
+    <div class="modal-actions">
+      <button class="btn-delete-inline" id="capDeleteBtn" style="margin-right:auto;" onclick="deleteCap()">Eliminar</button>
+      <button class="btn-cancel" onclick="closeModal('overlayCap')">Cancelar</button>
+      <button class="btn-save" onclick="saveCap()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Tarea del cronograma (Gantt) -->
+<div class="overlay" id="overlayGTask">
+  <div class="modal" style="max-width:600px;">
+    <h3 id="gtTitle">Nueva tarea</h3>
+    <div class="seg big" id="gtTipo">
+      <button type="button" data-t="fase" onclick="gtSetTipo('fase')"><b>▬ Fase</b><small>Agrupa tareas</small></button>
+      <button type="button" data-t="tarea" onclick="gtSetTipo('tarea')"><b>▭ Tarea</b><small>Trabajo con duración</small></button>
+      <button type="button" data-t="hito" onclick="gtSetTipo('hito')"><b>◆ Hito</b><small>Un momento clave</small></button>
+    </div>
+    <div class="field"><label>Nombre</label><input id="gtName" placeholder="Ej. Elaboración de procedimientos" onkeydown="if(event.key==='Enter') saveGanttTask()"></div>
+    <div class="field" id="gtParentField"><label>Pertenece a la fase</label><select id="gtParent"></select></div>
+    <div class="cap-info" id="gtDatesAuto" style="display:none;">Esta fase contiene tareas: sus fechas y su % se calculan automáticamente.</div>
+    <div class="field-row3">
+      <div class="field"><label id="gtStartLbl">Inicio</label><input type="date" id="gtStart" onchange="gtStartChanged(); gtSyncDur();"></div>
+      <div class="field" id="gtEndField"><label>Fin</label><input type="date" id="gtEnd" onchange="gtSyncDur()"></div>
+      <div class="field" id="gtDurField"><label>Duración (días)</label><input type="number" min="1" id="gtDur" oninput="gtDurChanged()"></div>
+    </div>
+    <div class="field" id="gtPctWrap"><label>Avance real <b id="gtPctVal">0%</b></label>
+      <div class="gt-pct-row"><input type="range" min="0" max="100" step="5" id="gtPct" oninput="gtPctOut()">
+        <div class="pp-quick"><button type="button" onclick="gtQuick(0)">0%</button><button type="button" onclick="gtQuick(25)">25%</button><button type="button" onclick="gtQuick(50)">50%</button><button type="button" onclick="gtQuick(75)">75%</button><button type="button" onclick="gtQuick(100)">100%</button></div></div>
+      <div class="hint" id="gtPctAuto" style="display:none;">Se calcula con el avance de sus tareas.</div></div>
+    <div class="field"><label>Áreas involucradas</label><div class="chip-checks" id="gtAreas"></div></div>
+    <div class="field-row">
+      <div class="field"><label>Responsable</label><select id="gtResp"></select></div>
+      <div class="field"><label>Depende de (empieza después de)</label><select id="gtDeps"></select></div>
+    </div>
+    <div class="field"><label>Notas</label><textarea id="gtNotes" rows="2"></textarea></div>
+    <div class="cap-info" id="gtLinked" style="display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn-delete-inline" id="gtDeleteBtn" style="margin-right:auto;" onclick="deleteGanttTask()">Eliminar</button>
+      <button class="btn-cancel" onclick="closeModal('overlayGTask')">Cancelar</button>
+      <button class="btn-save" onclick="saveGanttTask()">Guardar</button>
+    </div>
+  </div>
+</div>
 
 <div id="customReportPrintRoot" style="display:none;"></div>
 
@@ -1104,15 +1576,32 @@ function setSync(state){
   const [cls, txt] = map[state] || map.ok;
   el.className = 'sync ' + cls;
   el.querySelector('.sync-txt').textContent = txt;
+  const b = window.__dbBytes || dataBytes(DATA);
+  const pct = Math.round(b/DB_LIMIT*100);
+  el.title = `Estado de la conexión · Uso de la base de datos: ${pct}% (${Math.round(b/1024)} KB de ~1000 KB)`;
+  el.classList.toggle('full', pct>=85);
+  const u = el.querySelector('.sync-use'); if(u) u.textContent = pct>=70? `· ${pct}% usado` : '';
 }
 function showToast(msg, kind){
   let wrap = document.getElementById('toastWrap');
   if(!wrap){ wrap = document.createElement('div'); wrap.id='toastWrap'; document.body.appendChild(wrap); }
+  Array.from(wrap.children).forEach(x=>{ if(x.dataset.msg===msg) x.remove(); });
   const t = document.createElement('div');
+  t.dataset.msg = msg;
   t.className = 'toast ' + (kind||'ok');
   t.innerHTML = `<span class="toast-ico">${kind==='error'?'!':'✓'}</span><span>${msg}</span>`;
   wrap.appendChild(t);
   setTimeout(()=>{ t.classList.add('out'); setTimeout(()=> t.remove(), 300); }, 2200);
+}
+/* Firestore admite como máximo 1 MiB por documento; todo el dashboard vive en uno solo */
+const DB_LIMIT = 1000000;
+function dataBytes(obj){ try{ return new Blob([JSON.stringify(obj)]).size; }catch(e){ return 0; } }
+function friendlySaveError(err){
+  const msg = String((err && (err.message||err.code)) || '');
+  if((err && err.code==='too-big') || /exceeds the maximum|maximum allowed size|too large|bytes/i.test(msg))
+    return 'No se pudo guardar: la base de datos llegó a su límite de tamaño (1 MB). Usa imágenes más livianas o archiva y exporta proyectos antiguos.';
+  if(err && err.code==='permission-denied') return 'No se pudo guardar: Firebase rechazó el permiso de escritura. Revisa las reglas de la base de datos.';
+  return 'No se pudo guardar. Revisa tu conexión a internet e intenta de nuevo.';
 }
 async function runMutation(mutatorFn){
   // Actualización optimista: aplica el cambio de inmediato en pantalla,
@@ -1126,14 +1615,19 @@ async function runMutation(mutatorFn){
       const freshData = snap.exists ? snap.data() : { projects: [] };
       if(!Array.isArray(freshData.projects)) freshData.projects = [];
       mutatorFn(freshData);
+      const bytes = dataBytes(freshData);
+      if(bytes > DB_LIMIT){ const e = new Error('too-big'); e.code = 'too-big'; e.bytes = bytes; throw e; }
       tx.set(dataDocRef, freshData);
+      window.__dbBytes = bytes;
     });
     __syncPending--; if(!__syncPending){ setSync('ok'); showToast('Cambios guardados'); }
   }catch(err){
     __syncPending--;
     console.error('Error al guardar (transacción):', err);
     setSync('error');
-    showSaveError();
+    showSaveError(friendlySaveError(err));
+    // Se deshace el cambio en pantalla para no mostrar algo que no se guardó
+    if(window.__lastServerData){ DATA = JSON.parse(JSON.stringify(window.__lastServerData)); renderAll(); }
   }
 }
 
@@ -1246,7 +1740,9 @@ const ICONS = {
   ppt:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 13V9h2.5a1.6 1.6 0 0 1 0 3.2H8"/><path d="M14 13v-2.5M17 13V9"/></svg>',
   search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
   updown:'<svg viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>',
-  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>'
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  cap:'<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 13l3 3 5-6"/></svg>'
 };
 function todayISO(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 const ESTADO_LABEL = {activo:'Activo', pausado:'Pausado', cerrado:'Cerrado'};
@@ -1352,15 +1848,18 @@ function renderSidebar(){
   const tile = (cls, icon, label, color) => `<button class="tile ${cls}" style="--tc:${color}" title="${label}"><span class="tile-ico">${ICONS[icon]}</span><span class="tile-txt">${label}</span></button>`;
   ctx.innerHTML =
     (p.archivado? `<div class="side-archived">${ICONS.archive}<span>Proyecto archivado</span></div>` : '') +
-    sideGroup('areas', 'Áreas', true, `
+    sideGroup('proj', 'Seguimiento', true, `
       ${item('general','Panel del proyecto')}
+      <button class="side-item ${currentAreaKey==='__gantt'?'active':''}" data-area="__gantt" style="--ac:#f59e0b" title="Cronograma (Gantt)"><span class="si-ico">${ICONS.gantt}</span><span class="si-txt">Cronograma (Gantt)</span>${(()=>{ const n = gLeafInfo(p).filter(x=> !x.t.milestone && (Number(x.t.pct)||0)<100 && gPlanned(x.t)!==null && gPlanned(x.t)-(Number(x.t.pct)||0)>=15).length; return n? `<span class="si-badge warn" title="${n} tarea(s) atrasada(s)">${n}</span>` : ''; })()}</button>
+      <button class="side-item ${currentAreaKey==='__capac'?'active':''}" data-area="__capac" style="--ac:#22c55e" title="Capacitaciones"><span class="si-ico">${ICONS.cap}</span><span class="si-txt">Capacitaciones</span>${(()=>{ const s = capStats(p); return s.proximas? `<span class="si-badge info" title="${s.proximas} en los próximos 7 días">${s.proximas}</span>` : ''; })()}</button>`) +
+    sideGroup('areas', 'Áreas', true, `
       ${p.areas.map(a=> item(a.key, a.label, a.color, areaVencidas(a))).join('')}
       <button class="side-item add" id="sideAddArea"><span class="si-ico">${ICONS.plus}</span><span class="si-txt">Agregar área</span></button>`) +
     sideGroup('tools', 'Herramientas', true, `<div class="tiles">
       ${tile('t-cal','cal','Calendario','#3b82f6')}
       ${tile('t-people','people','Personas','#14b8a6')}
       ${tile('t-byperson','list','Responsables','#8b5cf6')}
-      ${tile('t-gantt','gantt','Gantt','#f59e0b')}
+      ${tile('t-att','check','Asistencia','#f59e0b')}
     </div>`) +
     sideGroup('reports', 'Informes', true, `<div class="tiles">
       ${tile('t-full','ppt','Informe completo','#1487c4')}
@@ -1374,7 +1873,7 @@ function renderSidebar(){
   on('.t-cal',      ()=> openCalendarModal(p.id));
   on('.t-people',   ()=> openPeopleModal(p.id));
   on('.t-byperson', ()=> openByPersonModal(p.id));
-  on('.t-gantt',    ()=> openGanttModal(p.id));
+  on('.t-att',      ()=>{ goTo(p.id, 'general'); setTimeout(()=>{ const el = document.querySelector('.att-matrix'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 120); });
   on('.t-full',     ()=> generateProjectFullPPTX(p.id));
   on('.t-custom',   ()=> openCustomReportModal(p.id));
   on('.t-ganttrep', ()=> generateGanttProgressPPTX(p.id));
@@ -1391,7 +1890,8 @@ function renderTopbar(){
   const crumb = document.getElementById('crumb');
   if(currentView==='portfolio' || !p){ crumb.innerHTML = '<b>Panel de proyectos</b>'; return; }
   const area = currentAreaKey==='general' ? null : findArea(p, currentAreaKey);
-  crumb.innerHTML = `<a href="javascript:void(0)" onclick="goHome()">Proyectos</a>${ICONS.chev}<span>${p.empresa||'(sin nombre)'}</span>${ICONS.chev}<b>${area? area.label : 'Panel del proyecto'}</b>`;
+  const lbl = currentAreaKey==='__gantt'? 'Cronograma (Gantt)' : currentAreaKey==='__capac'? 'Capacitaciones' : area? area.label : 'Panel del proyecto';
+  crumb.innerHTML = `<a href="javascript:void(0)" onclick="goHome()">Proyectos</a>${ICONS.chev}<span>${p.empresa||'(sin nombre)'}</span>${ICONS.chev}<b>${esc(lbl)}</b>`;
 }
 /* Compatibilidad: el código antiguo llamaba renderProjectTabs() */
 function renderProjectTabs(){ renderSidebar(); }
@@ -1520,17 +2020,22 @@ function wireProjectWrap(p){
 function renderProjectContent(p){
   const viewsEl = document.getElementById(`views-${p.id}`);
   let activeArea = p.id===currentProjectId ? currentAreaKey : 'general';
-  if(activeArea!=='general' && !findArea(p, activeArea)) activeArea = 'general';
+  const SPECIAL = ['__gantt','__capac'];
+  if(activeArea!=='general' && !SPECIAL.includes(activeArea) && !findArea(p, activeArea)) activeArea = 'general';
   const all = isPrinting();   // al imprimir se necesitan todas las vistas
 
   let viewsHtml = `<div class="view ${activeArea==='general'?'active':''}" id="view-${p.id}-general"></div>`;
   p.areas.forEach(a=>{
     viewsHtml += `<div class="view ${activeArea===a.key?'active':''}" id="view-${p.id}-${a.key}"></div>`;
   });
+  viewsHtml += `<div class="view ${activeArea==='__capac'?'active':''}" id="view-${p.id}-__capac"></div>`;
+  if(!all) viewsHtml += `<div class="view ${activeArea==='__gantt'?'active':''}" id="view-${p.id}-__gantt"></div>`;
   viewsEl.innerHTML = viewsHtml;
 
   if(all || activeArea==='general') renderPanelGeneral(p);
   p.areas.forEach(a=>{ if(all || activeArea===a.key) renderAreaView(p, a); });
+  if((all && (p.capacitaciones||[]).length) || activeArea==='__capac') renderCapacView(p);
+  if(!all && activeArea==='__gantt') renderGanttView(p);
 }
 
 /* ================= PANEL GENERAL (por proyecto) ================= */
@@ -1565,6 +2070,7 @@ function renderPanelGeneral(p){
       <div class="kpi proc" title="De todas las actividades cuya fecha ya pasó (sin importar la semana), cuántas ya se cumplieron — no se resetea cada semana ni se mezcla con actividades futuras"><div class="kpi-label">% de cumplimiento acumulado</div><div class="kpi-val">${aLaFechaPct? aLaFechaPct.pct+'%' : '—'}</div></div>
       <div class="kpi ok" title="De las actividades que vencían esta semana, cuántas ya se marcaron como cumplidas (sin exigir puntualidad)"><div class="kpi-label">% cumplimiento semanal</div><div class="kpi-val">${weekPct? weekPct.pct+'%' : '—'}</div></div>
       <div class="kpi proc" title="Promedio del Gantt en los ítems etiquetados con cada área"><div class="kpi-label">% Avance del Gantt hasta la fecha</div><div class="kpi-val">${ganttGeneral!==null? ganttGeneral+'%' : '—'}</div></div>
+      <div class="kpi c5" title="Promedio del % de avance registrado en cada actividad (las cumplidas cuentan 100%)"><div class="kpi-label">% Avance de actividades</div><div class="kpi-val">${(()=>{ const v = avgAvance(p.areas.filter(a=>a.key!=='OLATI_INTERNO').flatMap(a=>a.activities)); return v===null?'—':v+'%'; })()}</div></div>
       <div class="kpi neutral"><div class="kpi-label">Total de Actividades Programadas</div><div class="kpi-val">${total}</div></div>
       <div class="kpi proc clickable" onclick="setFilter('${scopeId}','en_proceso')"><div class="kpi-label">Actividades en Proceso</div><div class="kpi-val">${enProceso}</div></div>
       <div class="kpi bad clickable" onclick="setFilter('${scopeId}','vencido')"><div class="kpi-label">Actividades Vencidas</div><div class="kpi-val">${vencidos}</div></div>
@@ -1610,17 +2116,21 @@ function renderPanelGeneral(p){
             <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
               ${bar('% Vencido acum.', afp? afp.pct : null)}
               ${bar('% Semana', wp? wp.pct : null)}
+              ${bar('% Avance activ.', avgAvance(a.activities))}
               ${bar('% Gantt', gAvg)}
               ${badge('Total', totalA, '#1B2A4A')}
               ${badge('Proceso', enProcA, '#2563eb')}
               ${badge('Vencidas', vencA, '#c22b2b')}
               ${badge('Atraso(d)', atrasoA, '#667085')}
               ${badge('Por vencer', porVenA, '#c17d0e')}
+              ${(()=>{ const at = areaAttendance(p, a).pctAsistencia; return badge('Asistencia', at===null?'—':at+'%', pctColor(at)); })()}
             </div>
+            ${(()=>{ const n = (a.notas||[]).slice().sort((x,y)=> (y.pin?1:0)-(x.pin?1:0) || (y.fecha||'').localeCompare(x.fecha||''))[0]; return n? `<div class="ac-note">📝 ${esc(n.texto.length>140? n.texto.slice(0,140)+'…' : n.texto)} <small>— ${esc(n.autor||'')} ${fmtDate((n.fecha||'').slice(0,10))}</small></div>` : ''; })()}
           </div>`;
         }).join('')}
       </div>
     </div>
+    ${attendanceMatrix(p)}
     <div class="docs-section">
       <div class="section-head" data-scope-tbl="${scopeId}" style="cursor:pointer;" onclick="toggleSection('${scopeId}-tbl')">
         <h3 class="section-title"><span style="display:inline-block;width:14px;">${isSectionOpen(scopeId+'-tbl')?'▾':'▸'}</span> Actividades por área</h3>
@@ -1654,138 +2164,11 @@ function renderPanelGeneral(p){
     labels: docsAll.map(d=>d.label),
     datasets:[{label:'% Revisado con jefe', data: docsAll.map(d=>d.stats.revisado), backgroundColor: docsAll.map(d=>d.color)}]
   }, {scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}}}});
+  drawAttendanceChart(p);
   requestAnimationFrame(()=> window.scrollTo(window.scrollX, __scrollY));
 }
 
-/* ================= AREA VIEW (documental + semanal) ================= */
-function renderAreaView(p, area){
-  const __scrollY = window.scrollY;
-  const el = document.getElementById(`view-${p.id}-${area.key}`);
-  if(!el) return;
-  const ds = docStats(area.docs);
-  const acts = area.activities.map((a,i)=>({...a, status: computeStatus(a), localIndex:i+1}));
-  const total = acts.length;
-  const cumplidos = acts.filter(a=> a.status.key==='cumplido_tiempo'||a.status.key==='cumplido_retraso').length;
-  const enProceso = acts.filter(a=> a.status.key==='en_proceso').length;
-  const porVencer = acts.filter(a=> a.status.key==='por_vencer').length;
-  const vencidos = acts.filter(a=> a.status.key==='vencido').length;
-  const pct = total? Math.round(cumplidos/total*100):0;
-  const atrasos = acts.filter(a=>a.status.key==='cumplido_retraso').map(a=>a.status.dias);
-  const atrasoProm = atrasos.length? Math.round(atrasos.reduce((s,d)=>s+d,0)/atrasos.length):0;
-  const aTiempo = acts.filter(a=>a.status.key==='cumplido_tiempo').length;
-  const conRetraso = acts.filter(a=>a.status.key==='cumplido_retraso').length;
-  const scopeId = `${p.id}-${area.key}`;
-  const filtered = applyFilter(acts, scopeId);
-
-  el.innerHTML = `
-    <div class="view-head">
-      <div>
-        <h3 class="vh">${area.label}</h3>
-        <p>Responsable del área: <b>${personName(p, area.responsableId) || area.responsable || '— sin asignar'}${area.responsable2Id? ' y ' + personName(p, area.responsable2Id) : ''}</b></p>
-        <p>Avance documental acumulado y seguimiento de actividades puntuales de la semana.</p>
-      </div>
-      <div style="display:flex;gap:8px;">
-        <button class="add-btn ghost" onclick="openAreaEditModal('${p.id}','${area.key}')">✎ Editar área</button>
-        <button class="add-btn ghost" onclick="deleteArea('${p.id}','${area.key}')">Eliminar área</button>
-      </div>
-    </div>
-
-    <div class="docs-section">
-      <div class="section-head">
-        <h3 class="section-title" style="cursor:pointer;" onclick="toggleSection('${p.id}-${area.key}-docs')"><span style="display:inline-block;width:14px;">${isSectionOpen(p.id+'-'+area.key+'-docs')?'▾':'▸'}</span> Avance documental (acumulado)</h3>
-        <button class="add-btn" onclick="openDocModal('${p.id}','${area.key}', null)">+ Agregar documento</button>
-      </div>
-      <div class="kpi-row">
-        <div class="kpi neutral"><div class="kpi-label">Total documentos</div><div class="kpi-val">${ds.total}</div></div>
-        <div class="kpi ok"><div class="kpi-label">% Elaborado / Firmado</div><div class="kpi-val">${ds.elaborado}%</div></div>
-        <div class="kpi proc"><div class="kpi-label">% Revisado con jefe</div><div class="kpi-val">${ds.revisado}%</div></div>
-        <div class="kpi warn"><div class="kpi-label">% Con registros de uso</div><div class="kpi-val">${ds.registros}%</div></div>
-      </div>
-      ${isSectionOpen(p.id+'-'+area.key+'-docs') ? `
-      <table class="docs-table">
-        <thead><tr><th>Código</th><th>Documento</th><th>Tipo</th><th>Elaborado/Firmado</th><th>Revisado c/ Jefe</th><th>Registros de Uso</th><th class="actions-col"></th></tr></thead>
-        <tbody>
-        ${area.docs.length? area.docs.map(d=>`
-          <tr>
-            <td>${d.code}</td>
-            <td>${d.name}${d.nota?`<div class="doc-note">${d.nota}</div>`:''}</td>
-            <td>${d.tipo}</td>
-            <td>${docBadge(d.elaborado, `toggleDoc('${p.id}','${area.key}','${d.id}','elaborado')`)}</td>
-            <td>${docBadge(d.revisado, `toggleDoc('${p.id}','${area.key}','${d.id}','revisado')`)}</td>
-            <td>${docBadge(d.registros, `toggleDoc('${p.id}','${area.key}','${d.id}','registros')`)}</td>
-            <td class="actions-col"><div class="row-actions">
-              <button onclick="openDocModal('${p.id}','${area.key}','${d.id}')">✎</button>
-            </div></td>
-          </tr>`).join('') : `<tr class="empty-row"><td colspan="7">Sin documentos registrados todavía.</td></tr>`}
-        </tbody>
-      </table>` : ''}
-    </div>
-
-    <div class="docs-section">
-      <div class="section-head" data-scope-tbl="${scopeId}">
-        <h3 class="section-title" style="cursor:pointer;" onclick="toggleSection('${scopeId}-tbl')"><span style="display:inline-block;width:14px;">${isSectionOpen(scopeId+'-tbl')?'▾':'▸'}</span> Seguimiento semanal de actividades</h3>
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div class="att-wrap">
-            <label class="att-check">
-              <input type="checkbox" ${((area.asistencia||{})[getCurrentWeekRange().start])? 'checked':''} onchange="toggleAsistencia('${p.id}','${area.key}')">
-              <span>Asistencia a reunión esta semana</span>
-            </label>
-            <button type="button" class="att-hist-btn" onclick="toggleAttPanel('${p.id}','${area.key}')" title="Ver/corregir semanas anteriores">🕘 últimas semanas</button>
-            ${isAttOpen(p.id, area.key) ? asistenciaTooltip(p.id, area) : ''}
-          </div>
-          <button class="add-btn" onclick="openActivityModal('${p.id}','${area.key}', null)">+ Nueva actividad</button>
-        </div>
-      </div>
-      <div class="kpi-row">
-        <div class="kpi proc" title="De todas las actividades de esta área cuya fecha ya pasó (sin importar la semana), cuántas ya se cumplieron"><div class="kpi-label">% de cumplimiento acumulado</div><div class="kpi-val">${(()=>{const afp=cumplidoPctGeneral(area.activities); return afp? afp.pct+'%' : '—';})()}</div></div>
-        <div class="kpi ok" title="De las actividades de esta área que vencían esta semana, cuántas ya se marcaron como cumplidas (sin exigir puntualidad)"><div class="kpi-label">% cumplimiento semanal</div><div class="kpi-val">${(()=>{const wr=getCurrentWeekRange(); const wp=cumplidoPctForActs(area.activities, wr.start, wr.end); return wp? wp.pct+'%' : '—';})()}</div></div>
-        <div class="kpi proc" title="Promedio del Gantt en los ítems etiquetados con esta área"><div class="kpi-label">% Avance del Gantt hasta la fecha</div><div class="kpi-val">${(()=>{const g=ganttAvgForArea(p, area.key); return g!==null? g+'%' : '—';})()}</div></div>
-        <div class="kpi neutral"><div class="kpi-label">Total de Actividades Programadas</div><div class="kpi-val">${total}</div></div>
-        <div class="kpi proc clickable" onclick="setFilter('${scopeId}','en_proceso')"><div class="kpi-label">Actividades en Proceso</div><div class="kpi-val">${enProceso}</div></div>
-        <div class="kpi bad clickable" onclick="setFilter('${scopeId}','vencido')"><div class="kpi-label">Actividades Vencidas</div><div class="kpi-val">${vencidos}</div></div>
-        <div class="kpi neutral"><div class="kpi-label">Días de Atraso</div><div class="kpi-val">${atrasoProm}d</div></div>
-        <div class="kpi warn clickable" onclick="setFilter('${scopeId}','por_vencer')"><div class="kpi-label">Por vencer (≤5 días)</div><div class="kpi-val">${porVencer}</div></div>
-      </div>
-      <div class="charts-row">
-        <div class="chart-card"><h4>Distribución de estatus</h4><canvas id="chart-${p.id}-${area.key}-status"></canvas></div>
-        <div class="chart-card"><h4>Cumplimiento (a tiempo vs. con retraso)</h4><canvas id="chart-${p.id}-${area.key}-cump"></canvas></div>
-      </div>
-      ${isSectionOpen(scopeId+'-tbl') ? `
-      ${filterBar(scopeId)}
-      <table>
-        <thead><tr><th>Actividad</th><th>Responsable</th><th>Inicio</th><th>Vence</th><th>Cumplida</th><th>Estatus</th><th class="actions-col"></th></tr></thead>
-        <tbody>
-        ${filtered.length? filtered.map(a=>`
-          <tr>
-            <td>${numDesc(a.desc, a.localIndex)}${a.obs?`<div class="doc-note">${a.obs}</div>`:''}</td>
-            <td>${respLabel(a, p)}</td><td>${fmtDate(a.fechaCompromiso)}</td><td>${fmtDate(a.fechaLimite)}</td><td>${fmtDate(a.fechaCumplida)}</td>
-            <td><span class="status-pill ${a.status.key}">${a.status.text}</span></td>
-            <td class="actions-col"><div class="row-actions">
-              ${!a.fechaCumplida?`<button class="done" onclick="markDone('${p.id}','${area.key}','${a.id}')">✓</button>`:''}
-              <button onclick="openActivityModal('${p.id}','${area.key}','${a.id}')">✎</button>
-              <button class="del" onclick="deleteActivity('${p.id}','${area.key}','${a.id}')">✕</button>
-            </div></td>
-          </tr>`).join('') : `<tr class="empty-row"><td colspan="7">Sin actividades con este estatus.</td></tr>`}
-        </tbody>
-      </table>` : ''}
-    </div>
-  `;
-
-  const nz2 = nonZeroSlices(
-    ['Cumplido a tiempo','Cumplido con retraso','En proceso','Por vencer','Vencido'],
-    [acts.filter(a=>a.status.key==='cumplido_tiempo').length, acts.filter(a=>a.status.key==='cumplido_retraso').length, enProceso, porVencer, vencidos],
-    ['#178a4c','#7d8f1f','#2563eb','#c17d0e','#c22b2b']
-  );
-  mkChart(`chart-${p.id}-${area.key}-status`, 'doughnut', {
-    labels: nz2.labels,
-    datasets:[{data: nz2.values, backgroundColor: nz2.colors}]
-  });
-  mkChart(`chart-${p.id}-${area.key}-cump`, 'bar', {
-    labels:['A tiempo','Con retraso','Vencidos'],
-    datasets:[{data:[aTiempo, conRetraso, vencidos], backgroundColor:['#178a4c','#7d8f1f','#c22b2b']}]
-  });
-  requestAnimationFrame(()=> window.scrollTo(window.scrollX, __scrollY));
-}
+/* La vista de área está en areaview.js */
 
 /* ================= Chart helper ================= */
 if(window.ChartDataLabels) Chart.register(window.ChartDataLabels);
@@ -1894,7 +2277,9 @@ function openProjectModal(project){
   document.getElementById('pjColor').value = project? (project.color||'#132a43') : '#132a43';
   document.getElementById('pjLogoData').value = project? (project.logo||'') : '';
   document.getElementById('pjLogoFile').value = '';
-  document.getElementById('pjLogoPreview').innerHTML = (project && project.logo)? `<img src="${project.logo}" style="max-height:50px;max-width:160px;border:1px solid var(--border);border-radius:6px;padding:4px;">` : '';
+  document.getElementById('pjLogoPreview').innerHTML = (project && project.logo)? `<img src="${project.logo}" style="max-height:50px;max-width:160px;border:1px solid var(--border);border-radius:6px;padding:4px;"> <button type="button" class="link-btn" onclick="document.getElementById('pjLogoData').value=''; document.getElementById('pjLogoPreview').innerHTML='';">Quitar logo</button>` : '';
+  // un logo antiguo muy pesado se optimiza al guardar el proyecto
+  if(project && project.logo && project.logo.length > 120000){ compressLogo(project.logo).then(s=>{ if(s && document.getElementById('pjId').value===project.id && document.getElementById('pjLogoData').value===project.logo) document.getElementById('pjLogoData').value = s; }); }
   document.getElementById('pjDeleteBtn').style.display = project? 'inline-block':'none';
   openModal('overlayProject');
 }
@@ -1933,14 +2318,43 @@ function trimImageWhitespace(dataUrl){
     img.src = dataUrl;
   });
 }
+/* Reduce el logo a un tamaño adecuado para pantalla e informes (máx. 480×200 px) y lo comprime.
+   Un logo a resolución completa puede pesar más de 1 MB y no entra en la base de datos. */
+function compressLogo(dataUrl){
+  return new Promise(resolve=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const tryOut = (maxW, maxH, q)=>{
+        const r = Math.min(1, maxW/img.width, maxH/img.height);
+        const w = Math.max(1, Math.round(img.width*r)), h = Math.max(1, Math.round(img.height*r));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        let out = c.toDataURL('image/webp', q);
+        if(!out.startsWith('data:image/webp')) out = c.toDataURL('image/png');
+        return out;
+      };
+      let out = tryOut(480, 200, 0.9);
+      if(out.length > 90000) out = tryOut(360, 150, 0.85);
+      if(out.length > 90000) out = tryOut(260, 110, 0.8);
+      resolve(out);
+    };
+    img.onerror = ()=> resolve(null);
+    img.src = dataUrl;
+  });
+}
 document.getElementById('pjLogoFile').addEventListener('change', (e)=>{
   const file = e.target.files[0];
   if(!file) return;
+  if(!/^image\//.test(file.type)){ alert('El archivo debe ser una imagen (PNG, JPG, WEBP o SVG).'); e.target.value=''; return; }
+  const prev = document.getElementById('pjLogoPreview');
+  prev.innerHTML = '<span class="hint">Optimizando imagen…</span>';
   const reader = new FileReader();
   reader.onload = async ()=>{
     const trimmed = await trimImageWhitespace(reader.result);
-    document.getElementById('pjLogoData').value = trimmed;
-    document.getElementById('pjLogoPreview').innerHTML = `<img src="${trimmed}" style="max-height:50px;max-width:160px;border:1px solid var(--border);border-radius:6px;padding:4px;object-fit:contain;">`;
+    const small = await compressLogo(trimmed);
+    if(!small){ prev.innerHTML = '<span class="hint" style="color:var(--bad)">No se pudo leer la imagen.</span>'; return; }
+    document.getElementById('pjLogoData').value = small;
+    prev.innerHTML = `<img src="${small}" style="max-height:50px;max-width:160px;border:1px solid var(--border);border-radius:6px;padding:4px;object-fit:contain;"><span class="hint" style="margin-left:8px;">Optimizado: ${Math.round(file.size/1024)} KB → ${Math.round(small.length*0.75/1024)} KB</span> <button type="button" class="link-btn" onclick="document.getElementById('pjLogoData').value=''; document.getElementById('pjLogoPreview').innerHTML='';">Quitar logo</button>`;
   };
   reader.readAsDataURL(file);
 });
@@ -1986,6 +2400,12 @@ document.getElementById('btnEmptyNewProject').addEventListener('click', ()=> ope
 /* ---- Área ---- */
 let areaModalProjectId = null;
 let areaEditingKey = null;
+
+function areaMembersChecks(project, areaKey){
+  const people = project.people||[];
+  if(!people.length) return '<small class="muted">Primero registra personas en "Personas".</small>';
+  return people.map(x=>`<label class="cc" style="--cc:${avatarColor(x.id)}"><input type="checkbox" class="area-mem" value="${x.id}" ${areaKey && (x.areas||[]).includes(areaKey)?'checked':''}><span>${esc(x.name)}</span></label>`).join('');
+}
 function openAreaModal(project){
   areaModalProjectId = project.id;
   areaEditingKey = null;
@@ -1994,6 +2414,7 @@ function openAreaModal(project){
   document.getElementById('areaNombre').value = '';
   document.getElementById('areaResponsable').innerHTML = personOptionsHTML(project, '');
   document.getElementById('areaResponsable2').innerHTML = personOptionsHTML(project, '');
+  document.getElementById('areaMembers').innerHTML = areaMembersChecks(project, null);
   document.getElementById('areaSaveBtn').textContent = 'Crear área';
   openModal('overlayArea');
 }
@@ -2007,6 +2428,7 @@ function openAreaEditModal(projectId, areaKey){
   document.getElementById('areaNombre').value = area.label;
   document.getElementById('areaResponsable').innerHTML = personOptionsHTML(project, area.responsableId || '');
   document.getElementById('areaResponsable2').innerHTML = personOptionsHTML(project, area.responsable2Id || '');
+  document.getElementById('areaMembers').innerHTML = areaMembersChecks(project, areaKey);
   document.getElementById('areaSaveBtn').textContent = 'Guardar';
   openModal('overlayArea');
 }
@@ -2014,6 +2436,7 @@ document.getElementById('areaSaveBtn').addEventListener('click', ()=>{
   const name = document.getElementById('areaNombre').value.trim();
   const responsableId = document.getElementById('areaResponsable').value;
   const responsable2Id = document.getElementById('areaResponsable2').value;
+  const memberIds = Array.from(document.querySelectorAll('.area-mem:checked')).map(e=>e.value);
   if(!name){ alert('Ingresa un nombre de área'); return; }
   const project = findProject(areaModalProjectId);
   const newKey = name.toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'') + '_' + uid().slice(0,4);
@@ -2029,6 +2452,12 @@ document.getElementById('areaSaveBtn').addEventListener('click', ()=>{
     } else {
       p.areas.push({key:newKey, label:name, responsableId, responsable2Id, color:newColor, docs:[], activities:[]});
     }
+    const k = areaEditingKey || newKey;
+    (p.people||[]).forEach(x=>{
+      const has = (x.areas||[]).includes(k), want = memberIds.includes(x.id);
+      if(want && !has) x.areas = [...(x.areas||[]), k];
+      if(!want && has) x.areas = x.areas.filter(y=>y!==k);
+    });
   });
   closeModal('overlayArea');
 });
@@ -2044,9 +2473,12 @@ function openDocModal(projectId, areaKey, docId){
   document.getElementById('dcCode').value = doc? doc.code : '';
   document.getElementById('dcTipo').value = doc? doc.tipo : 'Procedimiento';
   document.getElementById('dcName').value = doc? doc.name : '';
-  document.getElementById('dcElaborado').checked = doc? !!doc.elaborado : true;
-  document.getElementById('dcRevisado').checked = doc? !!doc.revisado : false;
-  document.getElementById('dcRegistros').checked = doc? !!doc.registros : false;
+  const sv = v=> { const x = docVal(v); return x===null? 'na' : String(x); };
+  ['Elaborado','Revisado','Registros'].forEach(k=>{
+    const sel = document.getElementById('dc'+k); const v = doc? sv(doc[k.toLowerCase()]) : (k==='Elaborado'? '100' : '0');
+    if(!Array.from(sel.options).some(o=>o.value===v)) sel.insertAdjacentHTML('beforeend', `<option value="${v}">${v}%</option>`);
+    sel.value = v;
+  });
   document.getElementById('dcNota').value = doc? (doc.nota||'') : '';
   document.getElementById('dcDeleteBtn').style.display = doc? 'inline-block':'none';
   openModal('overlayDoc');
@@ -2057,9 +2489,9 @@ document.getElementById('dcSaveBtn').addEventListener('click', ()=>{
     code: document.getElementById('dcCode').value.trim(),
     tipo: document.getElementById('dcTipo').value,
     name: document.getElementById('dcName').value.trim(),
-    elaborado: document.getElementById('dcElaborado').checked,
-    revisado: document.getElementById('dcRevisado').checked,
-    registros: document.getElementById('dcRegistros').checked,
+    elaborado: (v=> v==='na'? null : +v)(document.getElementById('dcElaborado').value),
+    revisado: (v=> v==='na'? null : +v)(document.getElementById('dcRevisado').value),
+    registros: (v=> v==='na'? null : +v)(document.getElementById('dcRegistros').value),
     nota: document.getElementById('dcNota').value.trim()
   };
   runMutation((freshData)=>{
@@ -2176,13 +2608,17 @@ function openActivityModal(projectId, areaKey, actId){
   document.getElementById('actModalTitle').textContent = a? 'Editar actividad' : 'Nueva actividad';
   document.getElementById('fId').value = actId||'';
   document.getElementById('fDesc').value = a? stripNum(a.desc) : '';
-  document.getElementById('fFechaCompromiso').value = a? a.fechaCompromiso : new Date().toISOString().slice(0,10);
+  document.getElementById('fFechaCompromiso').value = a? a.fechaCompromiso : todayISO();
   document.getElementById('fFechaLimite').value = a? a.fechaLimite : '';
   document.getElementById('fFechaCumplida').value = a? a.fechaCumplida : '';
   document.getElementById('fObs').value = a? (a.obs||'') : '';
-  document.getElementById('fGanttPhase').value = a? (a.ganttPhase||'') : '';
-  const ganttTasks = (project.gantt && project.gantt.tasks) || [];
-  document.getElementById('ganttPhaseDatalist').innerHTML = ganttTasks.map(t=>`<option value="${(t.edt?t.edt+' ':'')+t.name}">`).join('');
+  const ganttTasks = gTasks(project);
+  let linkedId = a? (a.ganttTaskId || '') : '';
+  if(a && !linkedId && a.ganttPhase){ const m = ganttTasks.find(t=> gKey(t).trim()===a.ganttPhase.trim()); if(m) linkedId = m.id; }
+  document.getElementById('fGanttTask').innerHTML = `<option value="">— Ninguna —</option>` + ganttTasks.map(t=>`<option value="${t.id}" ${t.id===linkedId?'selected':''}>${'\u00a0\u00a0'.repeat(t.level-1)}${t.edt||''} ${esc(t.name)}</option>`).join('');
+  document.getElementById('fGanttTaskField').style.display = ganttTasks.length? 'block' : 'none';
+  const av = a? actAvance(a) : 0;
+  document.getElementById('fAvance').value = av; document.getElementById('fAvanceVal').textContent = av+'%';
   document.getElementById('fDeleteBtn').style.display = a? 'inline-block':'none';
   const areaSel = document.getElementById('fArea');
   areaSel.innerHTML = project.areas.map(ar=>`<option value="${ar.key}">${ar.label}</option>`).join('');
@@ -2218,8 +2654,11 @@ document.getElementById('fSaveBtn').addEventListener('click', ()=>{
     fechaLimite: document.getElementById('fFechaLimite').value,
     fechaCumplida: document.getElementById('fFechaCumplida').value || '',
     obs: document.getElementById('fObs').value.trim(),
-    ganttPhase: document.getElementById('fGanttPhase').value.trim()
+    ganttTaskId: document.getElementById('fGanttTask').value,
+    avance: +document.getElementById('fAvance').value
   };
+  if(payload.fechaCumplida) payload.avance = 100;
+  { const gt = gTasks(findProject(projectId)).find(t=>t.id===payload.ganttTaskId); payload.ganttPhase = gt? gKey(gt) : ''; }
   if(!payload.desc || !payload.fechaLimite){ alert('Actividad y fecha de vencimiento son obligatorias'); return; }
   const newActId = uid();
   currentAreaKey = isOlati? 'OLATI_INTERNO' : chosenAreaKey;
@@ -2256,12 +2695,12 @@ document.getElementById('fDeleteBtn').addEventListener('click', ()=>{
   closeModal('overlayAct');
 });
 function markDone(projectId, areaKey, actId){
-  const today = new Date().toISOString().slice(0,10);
+  const today = todayISO();
   runMutation((freshData)=>{
     const p = findProject(projectId, freshData); if(!p) return;
     const area = findArea(p, areaKey); if(!area) return;
     const a = area.activities.find(x=>x.id===actId); if(!a) return;
-    a.fechaCumplida = today;
+    a.fechaCumplida = today; a.avance = 100;
   });
 }
 function deleteActivity(projectId, areaKey, actId){
@@ -2297,15 +2736,16 @@ function renderPeopleList(){
   const client = people.filter(p=>p.team!=='olati');
   const wrap = document.getElementById('peopleListWrap');
   const tbl = (list, emptyMsg) => `
-    <table><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th class="actions-col"></th></tr></thead>
+    <table class="people-table"><thead><tr><th>Nombre</th><th>Rol</th><th>Áreas / procesos</th><th title="Asistencia a reuniones semanales">% Asist.</th><th class="actions-col"></th></tr></thead>
     <tbody>
-      ${list.length? list.map(p=>`
+      ${list.length? list.map(p=>{ const at = personAttendance(project, p.id); return `
         <tr>
-          <td>${p.name}</td>
-          <td>${p.email||'<span style="color:var(--text-soft);">— sin correo aún</span>'}</td>
-          <td>${p.role}</td>
+          <td><div class="pp-name">${avatar(p)}<div><b>${esc(p.name)}</b><small>${p.email? esc(p.email) : 'sin correo'}</small></div></div></td>
+          <td>${esc(p.role||'')}</td>
+          <td>${(p.areas||[]).map(k=>{ const a=findArea(project,k); return a? `<span class="chip" style="--cc:${a.color}">${esc(a.label)}</span>` : ''; }).join('') || '<span class="muted">—</span>'}</td>
+          <td>${at? `<b style="color:${pctColor(at.pct)}">${at.pct}%</b><small class="muted"> ${at.a}/${at.c}</small>` : '<span class="muted">—</span>'}</td>
           <td class="actions-col"><div class="row-actions"><button onclick="openPersonForm('${p.id}')">✎</button></div></td>
-        </tr>`).join('') : `<tr class="empty-row"><td colspan="4">${emptyMsg}</td></tr>`}
+        </tr>`; }).join('') : `<tr class="empty-row"><td colspan="5">${emptyMsg}</td></tr>`}
     </tbody></table>`;
   wrap.innerHTML = `
     <h4 style="margin:14px 0 8px;font-size:13.5px;color:var(--navy);">Equipo OLATI</h4>
@@ -2326,6 +2766,7 @@ function openPersonForm(personId){
   document.getElementById('personRole').value = p? p.role : 'Responsable';
   document.getElementById('personTeam').value = p? (p.team||'client') : 'olati';
   document.getElementById('personDeleteBtn').style.display = p? 'inline-block':'none';
+  document.getElementById('personAreas').innerHTML = project.areas.filter(a=>a.key!=='OLATI_INTERNO').map(a=>`<label class="cc" style="--cc:${a.color}"><input type="checkbox" class="person-area" value="${a.key}" ${p && (p.areas||[]).includes(a.key)?'checked':''}><span>${esc(a.label)}</span></label>`).join('') || '<small class="muted">El proyecto aún no tiene áreas.</small>';
   const usedRoles = Array.from(new Set((project.people||[]).map(x=>x.role).filter(Boolean)));
   const fixedRoles = ['Responsable','Asesor SIG','Coordinador SIG'];
   const allRoles = Array.from(new Set([...fixedRoles, ...usedRoles]));
@@ -2340,7 +2781,8 @@ document.getElementById('personSaveBtn').addEventListener('click', ()=>{
     name,
     email: document.getElementById('personEmail').value.trim(),
     role: document.getElementById('personRole').value,
-    team: document.getElementById('personTeam').value
+    team: document.getElementById('personTeam').value,
+    areas: Array.from(document.querySelectorAll('.person-area:checked')).map(e=>e.value)
   };
   const newPersonId = uid();
   runMutation((freshData)=>{
@@ -2955,14 +3397,6 @@ function buildGanttTree(tasks){
   });
   return roots;
 }
-function ganttCrossCheck(project, taskKey){
-  const acts = allActivitiesFlat(project);
-  const linked = acts.filter(a => a.ganttPhase && a.ganttPhase.trim() === taskKey.trim());
-  if(!linked.length) return null;
-  const withStatus = linked.map(a=>({...a, status: computeStatus(a)}));
-  const cumplidos = withStatus.filter(a=> a.status.key==='cumplido_tiempo'||a.status.key==='cumplido_retraso').length;
-  return { total: linked.length, cumplidos, pct: Math.round(cumplidos/linked.length*100) };
-}
 /* ---- Etiquetado de Área en ítems del Gantt (para el % de avance general por área) ---- */
 function openGanttAreaTagModal(projectId, taskKey){
   const project = findProject(projectId);
@@ -2991,49 +3425,8 @@ document.getElementById('ganttTagSaveBtn').addEventListener('click', ()=>{
   closeModal('overlayGanttAreaTag');
   renderGanttModal();
 });
-function ganttAvgForArea(project, areaKey){
-  const tags = project.ganttAreaTags || {};
-  const tasks = (project.gantt && project.gantt.tasks) || [];
-  const matched = tasks.filter(t=>{
-    const key = (t.edt? t.edt+' ':'') + t.name;
-    return (tags[key]||[]).includes(areaKey);
-  });
-  if(!matched.length) return null;
-  return Math.round(matched.reduce((s,t)=>s+t.pct,0)/matched.length);
-}
-function ganttAvgOverall(project){
-  const tags = project.ganttAreaTags || {};
-  const tasks = (project.gantt && project.gantt.tasks) || [];
-  const taggedKeys = new Set(Object.keys(tags).filter(k=>tags[k] && tags[k].length));
-  const matched = tasks.filter(t=>{
-    const key = (t.edt? t.edt+' ':'') + t.name;
-    return taggedKeys.has(key);
-  });
-  if(!matched.length) return null;
-  return Math.round(matched.reduce((s,t)=>s+t.pct,0)/matched.length);
-}
-/* ---- Avance propuesto (plan) del Gantt, según fechas de inicio/fin ---- */
-function ganttProposedPct(task){
-  if(!task.start || !task.end) return null;
-  const start = new Date(task.start).getTime();
-  const end = new Date(task.end).getTime();
-  const today = Date.now();
-  if(isNaN(start) || isNaN(end) || end<=start) return null;
-  if(today<=start) return 0;
-  if(today>=end) return 100;
-  return Math.round((today-start)/(end-start)*100);
-}
-function ganttProposedAvgForArea(project, areaKey){
-  const tags = project.ganttAreaTags || {};
-  const tasks = (project.gantt && project.gantt.tasks) || [];
-  const matched = tasks.filter(t=>{
-    const key = (t.edt? t.edt+' ':'') + t.name;
-    return (tags[key]||[]).includes(areaKey);
-  });
-  const withProp = matched.map(t=>ganttProposedPct(t)).filter(v=>v!==null);
-  if(!withProp.length) return null;
-  return Math.round(withProp.reduce((a,b)=>a+b,0)/withProp.length);
-}
+/* (cálculos del Gantt en gantt2.js) */
+function ganttProposedPct(task){ return gPlanned({start:String(task.start||'').slice(0,10), end:String(task.end||'').slice(0,10)}); }
 /* ---- % a tiempo (semana actual, en vivo) ---- */
 function getCurrentWeekRange(){
   const today = new Date();
@@ -3115,11 +3508,7 @@ function renderGanttModal(){
   const tree = buildGanttTree(g.tasks);
   wrapEl.innerHTML = tree.map(n=>renderGanttNode(project, n, 0)).join('');
 }
-function openGanttModal(projectId){
-  ganttModalProjectId = projectId;
-  renderGanttModal();
-  openModal('overlayGantt');
-}
+
 document.getElementById('ganttFileInput').addEventListener('change', async (e)=>{
   const file = e.target.files[0];
   if(!file) return;
@@ -3262,6 +3651,8 @@ dataDocRef.onSnapshot({ includeMetadataChanges: false }, (snap) => {
   // solo se escriben cuando alguien guarda un cambio (runMutation) o importa un respaldo.
   if (!snap.exists && snap.metadata.fromCache) { setSync('offline'); return; }
   DATA = snap.exists ? snap.data() : { projects: [] };
+  window.__lastServerData = JSON.parse(JSON.stringify(DATA));
+  window.__dbBytes = dataBytes(DATA);
   if (!Array.isArray(DATA.projects)) DATA.projects = [];
   firestoreReady = true;
   if(!__syncPending) setSync('ok');
@@ -3606,7 +3997,8 @@ async function generateProjectFullPPTX(projectId){
     }
 
     /* ---------- 5. Por cada área ---------- */
-    const mark = v => v===true? {text:'✓ Sí', options:{color:'178A4C', bold:true}} : v===false? {text:'✗ No', options:{color:'8B98A9'}} : {text:'N/A', options:{color:'B7C0CC'}};
+    const mark = v => { const x = docVal(v); if(x===null) return {text:'N/A', options:{color:'B7C0CC'}};
+      return {text: x>=100? '✓ 100%' : x+'%', options:{bold:true, color: x>=100? '178A4C' : x>0? '2563EB' : '8B98A9'}}; };
     areas.forEach(area=>{
       const acts = area.activities.map((a,i)=>({...a, status:computeStatus(a), localIndex:i+1}));
       const col = (area.color||'#1487c4').replace('#','').toUpperCase();
@@ -3626,8 +4018,9 @@ async function generateProjectFullPPTX(projectId){
       // Indicadores + gráficos
       s = newSlide();
       title(s, `${area.label} — Indicadores`, resp? 'Responsable: '+resp : '');
-      kpis(s, [['Actividades', acts.length, '132A43'], ['% Cumplimiento', g? g.pct+'%':'—', '1487C4'], ['Cumplidas', c('cumplido_tiempo')+c('cumplido_retraso'), '178A4C'],
-               ['En proceso', c('en_proceso'), '2563EB'], ['Por vencer', c('por_vencer'), 'C17D0E'], ['Vencidas', c('vencido'), 'C22B2B']], 1.55);
+      const stA = areaAttendance(project, area); const atA = stA.pctAsistencia;
+      kpis(s, [['Actividades', acts.length, '132A43'], ['% Cumplimiento', g? g.pct+'%':'—', '1487C4'], ['% Avance', (avgAvance(area.activities)??'—')+(area.activities.length?'%':''), '0891B2'],
+               ['En proceso', c('en_proceso'), '2563EB'], ['Vencidas', c('vencido'), 'C22B2B'], ['Asistencia a reuniones', atA!==null? atA+'%' : stA.registradas? `${stA.realizadas}/${stA.registradas} reun.` : '—', 'F59E0B']], 1.55);
       donut(s, acts, {x:0.4, y:2.55, w:4.3, h:2.65}, 'Distribución de estatus');
       s.addChart(pptx.ChartType.bar, [{name:'Actividades', labels:['A tiempo','Con retraso','En proceso','Por vencer','Vencidas'],
           values:[c('cumplido_tiempo'), c('cumplido_retraso'), c('en_proceso'), c('por_vencer'), c('vencido')]}],
@@ -3642,8 +4035,9 @@ async function generateProjectFullPPTX(projectId){
         const rows = acts.map(a=>[
           {text:String(a.localIndex), options:{align:'center', color:'8B98A9'}},
           {text: stripNum(a.desc) + (a.obs? '\nObs.: '+a.obs : '')},
-          {text:respLabel(a, project)}, {text:fmtDate(a.fechaCompromiso)}, {text:fmtDate(a.fechaLimite)}, {text:fmtDate(a.fechaCumplida)}, statusCell(a.status)]);
-        s.addTable([th(['N°','Actividad','Responsable','Inicio','Vence','Cumplida','Estatus']), ...rows], tblOpts([0.35,3.31,1.45,0.88,0.88,0.88,1.45]));
+          {text:respLabel(a, project)}, {text:fmtDate(a.fechaCompromiso)}, {text:fmtDate(a.fechaLimite)}, {text:fmtDate(a.fechaCumplida)},
+          (v=>({text:v+'%', options:{bold:true, align:'center', color: v>=100?'178A4C': v>=50?'2563EB': v>0?'C17D0E':'8B98A9'}}))(actAvance(a)), statusCell(a.status)]);
+        s.addTable([th(['N°','Actividad','Responsable','Inicio','Vence','Cumplida','Avance','Estatus']), ...rows], tblOpts([0.35,2.86,1.35,0.85,0.85,0.85,0.64,1.45]));
       } else {
         s.addText('Sin compromisos registrados en esta área.', {x:0.4, y:1.7, w:W-0.8, h:0.4, fontSize:12, color:'8B98A9', fontFace:FONT});
       }
@@ -3677,6 +4071,37 @@ async function generateProjectFullPPTX(projectId){
           {text:String(x.vencidos), options:{color:x.vencidos?'C22B2B':'2B2F3A', bold:!!x.vencidos}}, {text:String(x.porVencer)},
           {text:x.avance===null?'—':x.avance+'%', options:{bold:true, color: x.avance===null? '8B98A9' : x.avance>=80? '178A4C' : x.avance>=50? 'C17D0E' : 'C22B2B'}}])],
         tblOpts([3.6,1.3,1.3,1.6,1.4]));
+    }
+
+    /* ---------- 6b. Asistencia a reuniones semanales ---------- */
+    const attRows = areas.map(a=>({a, st:areaAttendance(project, a), n:areaMembers(project, a).length})).filter(x=> x.st.registradas);
+    if(attRows.length){
+      s = newSlide();
+      title(s, 'Asistencia a reuniones semanales', 'Reuniones de seguimiento por área y asistencia de sus integrantes');
+      s.addChart(pptx.ChartType.bar, [
+          {name:'% reuniones realizadas', labels:attRows.map(x=>x.a.label), values:attRows.map(x=>x.st.pctReuniones??0)},
+          {name:'% asistencia de integrantes', labels:attRows.map(x=>x.a.label), values:attRows.map(x=>x.st.pctAsistencia??0)}],
+        {x:0.4, y:1.55, w:4.6, h:3.65, barDir:'bar', barGrouping:'clustered', chartColors:['FCD34D','F59E0B'], showLegend:true, legendPos:'b', legendFontSize:8, valAxisMaxVal:100, valAxisMinVal:0, showValue:true, dataLabelFormatCode:'0"%"',
+         dataLabelFontSize:8, catAxisLabelFontSize:8, valAxisLabelFontSize:7, catAxisOrientation:'maxMin', valGridLine:{color:'EEF1F5', size:0.5}});
+      s.addTable([th(['Área','Integrantes','Reuniones realizadas','% Asistencia']), ...attRows.map(x=>[{text:x.a.label, options:{bold:true}}, {text:String(x.n)},
+          {text:`${x.st.realizadas} de ${x.st.registradas}`}, {text: x.st.pctAsistencia===null?'—':x.st.pctAsistencia+'%', options:{bold:true, color: x.st.pctAsistencia===null?'8B98A9' : x.st.pctAsistencia>=80?'178A4C': x.st.pctAsistencia>=50?'C17D0E':'C22B2B'}}])],
+        {...tblOpts([1.5,0.9,1.0,0.85]), x:5.2, w:4.25});
+    }
+
+    /* ---------- 6c. Capacitaciones ---------- */
+    const caps = (project.capacitaciones||[]).slice().sort((a,b)=> (a.fecha||'9').localeCompare(b.fecha||'9'));
+    if(caps.length){
+      const cs = capStats(project);
+      s = newSlide();
+      title(s, 'Programa de capacitaciones', `${cs.total} capacitación(es) programadas · ${cs.hh} horas-hombre`);
+      kpis(s, [['Programadas', cs.total, '132A43'], ['Realizadas', cs.realizadas, '178A4C'], ['% Cumplimiento', cs.cumplimiento===null?'—':cs.cumplimiento+'%', '0891B2'],
+               ['% Asistencia', cs.asistencia===null?'—':cs.asistencia+'%', '2563EB'], ['Eficacia', cs.eficacia===null?'—':cs.eficacia+'%', '7C3AED'], ['No ejecutadas', cs.vencidas, 'C22B2B']], 1.55);
+      const stc = {programada:['2563EB','E7EDFD'], proxima:['7C3AED','EFE9FE'], reprogramada:['C17D0E','FBF0DC'], vencida:['C22B2B','FBE6E6'], realizada:['178A4C','E4F6EC'], cancelada:['64748B','EEF2F6']};
+      s.addTable([th(['Fecha','Tema','Áreas','Expositor','Asistencia','Registros','Estado']), ...caps.map(c=>{ const st = capStatus(c), as = capAsis(c); return [
+          {text:fmtDate(c.fecha)}, {text:c.tema}, {text:(c.areas||[]).map(k=>(findArea(project,k)||{}).label).filter(Boolean).join(', ')||'—'}, {text:c.expositor||'—'},
+          {text: st.key==='realizada' && as.conv? `${as.a}/${as.conv} (${as.pct}%)` : (as.conv? as.conv+' conv.' : '—')}, {text:`${capRegCount(c)}/${CAP_REG.length}`},
+          {text:st.text, options:{bold:true, color:stc[st.key][0], fill:{color:stc[st.key][1]}}}]; })],
+        {...tblOpts([0.85,2.75,1.4,1.3,1.05,0.75,1.1]), y:2.55});
     }
 
     /* ---------- 7. Compromisos vencidos ---------- */
@@ -3720,6 +4145,1358 @@ async function generateProjectFullPPTX(projectId){
     showSaveError('No se pudo generar el informe: '+err.message);
   }
 }
+
+
+/* =====================================================================
+   V3 · Utilidades compartidas
+   ===================================================================== */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function jsq(s){ return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+const DAY_MS = 86400000;
+function isoOf(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function dParse(s){ if(!s) return null; const [y,m,d] = String(s).slice(0,10).split('-').map(Number); return new Date(y, m-1, d); }
+function dDiff(a, b){ return Math.round((dParse(b)-dParse(a))/DAY_MS); }
+function dAdd(s, n){ const d = dParse(s); d.setDate(d.getDate()+n); return isoOf(d); }
+function pctColor(v){ return v===null||v===undefined? '#cbd5e1' : v>=80? '#178a4c' : v>=50? '#c17d0e' : '#c22b2b'; }
+function personById(project, id){ return (project.people||[]).find(x=>x.id===id); }
+function personInitials(name){ return (name||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+const AVATAR_COLORS = ['#1487c4','#8b5cf6','#14b8a6','#f59e0b','#ec4899','#22c55e','#3b82f6','#ef4444','#0ea5e9','#a855f7'];
+function avatarColor(id){ let h=0; String(id||'').split('').forEach(c=> h=(h*31+c.charCodeAt(0))>>>0); return AVATAR_COLORS[h % AVATAR_COLORS.length]; }
+function avatar(person, cls){ if(!person) return ''; return `<span class="av ${cls||''}" style="--avc:${avatarColor(person.id)}" title="${esc(person.name)}">${esc(personInitials(person.name))}</span>`; }
+
+/* ---------- Valores de % para documentos (compatibles con los antiguos Sí/No) ---------- */
+function docVal(v){ if(v===undefined || v===null) return null; if(v===true) return 100; if(v===false) return 0; const n = Number(v); return isNaN(n)? null : Math.max(0, Math.min(100, Math.round(n))); }
+function docStats(list){
+  list = list || [];
+  const total = list.length;
+  const pct = key=>{
+    const vals = list.map(d=> docVal(d[key])).filter(v=> v!==null);
+    if(!vals.length) return 0;
+    return Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+  };
+  return {total, elaborado:pct('elaborado'), revisado:pct('revisado'), registros:pct('registros')};
+}
+function docCell(p, area, d, field){
+  const v = docVal(d[field]);
+  const click = `openPctPicker(event, {allowNA:true, value:${v===null?'null':v}, title:'${field==='elaborado'?'Elaborado / firmado':field==='revisado'?'Revisado con jefe':'Registros de uso'}'}, val=> setDocPct('${p.id}','${area.key}','${d.id}','${field}', val))`;
+  if(v===null) return `<button type="button" class="pct-chip na" onclick="${click}">N/A</button>`;
+  return `<button type="button" class="pct-chip" style="--pcv:${v}%;--pcc:${v>=100?'#178a4c':v>0?'#2563eb':'#94a3b8'}" onclick="${click}">
+    <span class="pc-bar"></span><span class="pc-txt">${v>=100?'✔ ':''}${v}%</span></button>`;
+}
+function setDocPct(projectId, areaKey, docId, field, val){
+  runMutation(fresh=>{
+    const p = findProject(projectId, fresh); if(!p) return;
+    const area = findArea(p, areaKey); if(!area) return;
+    const doc = area.docs.find(d=>d.id===docId); if(!doc) return;
+    doc[field] = val===null? null : val;
+  });
+}
+
+/* ---------- Avance de actividades ---------- */
+function actAvance(a){ if(a.fechaCumplida) return 100; const n = Number(a.avance); return isNaN(n)? 0 : Math.max(0, Math.min(100, Math.round(n))); }
+function avgAvance(acts){ if(!acts.length) return null; return Math.round(acts.reduce((s,a)=> s+actAvance(a), 0)/acts.length); }
+function setActAvance(projectId, areaKey, actId, val){
+  let markDoneToo = false;
+  const p0 = findProject(projectId); const a0 = p0 && findArea(p0, areaKey) && findArea(p0, areaKey).activities.find(x=>x.id===actId);
+  if(val===100 && a0 && !a0.fechaCumplida) markDoneToo = confirm('Avance al 100%. ¿Marcar también la actividad como CUMPLIDA con fecha de hoy?');
+  const hoy = todayISO();
+  runMutation(fresh=>{
+    const p = findProject(projectId, fresh); if(!p) return;
+    const area = findArea(p, areaKey); if(!area) return;
+    const a = area.activities.find(x=>x.id===actId); if(!a) return;
+    a.avance = val===null? 0 : val;
+    if(markDoneToo) a.fechaCumplida = hoy;
+    if(val!==null && val<100 && a.fechaCumplida && !markDoneToo && confirm('Esta actividad figura como cumplida. ¿Quitar la fecha de cumplimiento?')) a.fechaCumplida = '';
+  });
+}
+function avanceCell(p, areaKey, a){
+  const v = actAvance(a);
+  const col = v>=100? '#178a4c' : v>=50? '#2563eb' : v>0? '#c17d0e' : '#cbd5e1';
+  if(a.fechaCumplida) return `<div class="av-mini done" title="Cumplida"><span style="width:100%;background:${col}"></span></div>`;
+  return `<button type="button" class="av-mini" title="Clic para registrar el % de avance" onclick="openPctPicker(event,{value:${v}, title:'Avance de la actividad'}, val=> setActAvance('${p.id}','${areaKey}','${a.id}', val))">
+    <span style="width:${v}%;background:${col}"></span><b>${v}%</b></button>`;
+}
+
+/* =====================================================================
+   Selector flotante de % (un clic)
+   ===================================================================== */
+let __pickCb = null;
+function closeFloating(){ document.querySelectorAll('.floating-pop').forEach(el=> el.remove()); __pickCb = null; }
+function placeFloating(pop, anchor){
+  document.body.appendChild(pop);
+  const r = anchor.getBoundingClientRect(), pr = pop.getBoundingClientRect();
+  let top = r.bottom + 6, left = r.left + r.width/2 - pr.width/2;
+  if(top + pr.height > window.innerHeight - 10) top = r.top - pr.height - 6;
+  left = Math.max(10, Math.min(left, window.innerWidth - pr.width - 10));
+  pop.style.top = (top + window.scrollY) + 'px'; pop.style.left = (left + window.scrollX) + 'px';
+}
+function openPctPicker(ev, opts, cb){
+  ev.stopPropagation(); closeFloating();
+  __pickCb = cb;
+  const v = opts.value;
+  const pop = document.createElement('div');
+  pop.className = 'floating-pop pct-pop';
+  pop.innerHTML = `
+    <div class="fp-title">${esc(opts.title||'Avance')}</div>
+    <div class="pp-quick">${[0,25,50,75,100].map(n=>`<button class="${v===n?'on':''}" data-v="${n}">${n}%</button>`).join('')}</div>
+    <div class="pp-slider"><input type="range" min="0" max="100" step="5" value="${v===null?0:v}"><output>${v===null?0:v}%</output></div>
+    <div class="pp-foot">${opts.allowNA? `<button class="pp-na" data-v="na">No aplica</button>` : '<span></span>'}<button class="pp-ok">Aplicar</button></div>`;
+  const range = pop.querySelector('input'), out = pop.querySelector('output');
+  range.addEventListener('input', ()=> out.textContent = range.value+'%');
+  pop.addEventListener('click', e=>{
+    e.stopPropagation();
+    const b = e.target.closest('button'); if(!b) return;
+    let val;
+    if(b.classList.contains('pp-ok')) val = +range.value;
+    else if(b.dataset.v==='na') val = null;
+    else if(b.dataset.v!==undefined) val = +b.dataset.v;
+    else return;
+    const f = __pickCb; closeFloating(); if(f) f(val);
+  });
+  placeFloating(pop, ev.currentTarget || ev.target);
+}
+document.addEventListener('click', e=>{ if(!e.target.closest('.floating-pop')) closeFloating(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeFloating(); });
+window.addEventListener('scroll', ()=>{ const p = document.querySelector('.floating-pop.pct-pop'); if(p && !p.matches(':hover')) closeFloating(); }, {passive:true});
+
+/* ---------- Editor rápido de notas (un clic, sin abrir formularios) ---------- */
+function openNotePopover(ev, opts, cb){
+  ev.stopPropagation(); closeFloating();
+  __pickCb = cb;
+  const pop = document.createElement('div');
+  pop.className = 'floating-pop note-pop';
+  pop.innerHTML = `<div class="fp-title">${esc(opts.title||'Nota')}</div>
+    <textarea placeholder="${esc(opts.placeholder||'Escribe una nota…')}">${esc(opts.value||'')}</textarea>
+    <div class="pp-foot"><small>Ctrl + Enter para guardar</small><div><button class="pp-cancel">Cancelar</button><button class="pp-ok">Guardar</button></div></div>`;
+  const ta = pop.querySelector('textarea');
+  const save = ()=>{ const f = __pickCb; const v = ta.value.trim(); closeFloating(); if(f) f(v); };
+  pop.addEventListener('click', e=>{ e.stopPropagation(); if(e.target.closest('.pp-ok')) save(); if(e.target.closest('.pp-cancel')) closeFloating(); });
+  ta.addEventListener('keydown', e=>{ if(e.key==='Enter' && (e.ctrlKey||e.metaKey)) save(); });
+  placeFloating(pop, ev.currentTarget || ev.target);
+  setTimeout(()=>{ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 30);
+}
+function quickActObs(ev, projectId, areaKey, actId){
+  const a = findArea(findProject(projectId), areaKey).activities.find(x=>x.id===actId);
+  openNotePopover(ev, {title:'Observación de la actividad', value:a.obs||'', placeholder:'Ej. Pendiente de firma del gerente'}, val=>{
+    runMutation(fresh=>{ const p=findProject(projectId,fresh); const ar=p&&findArea(p,areaKey); const x=ar&&ar.activities.find(y=>y.id===actId); if(x) x.obs = val; });
+  });
+}
+function quickDocNote(ev, projectId, areaKey, docId){
+  const d = findArea(findProject(projectId), areaKey).docs.find(x=>x.id===docId);
+  openNotePopover(ev, {title:'Nota del documento', value:d.nota||'', placeholder:'Ej. En poder del Coordinador SIG'}, val=>{
+    runMutation(fresh=>{ const p=findProject(projectId,fresh); const ar=p&&findArea(p,areaKey); const x=ar&&ar.docs.find(y=>y.id===docId); if(x) x.nota = val; });
+  });
+}
+
+/* =====================================================================
+   NOTAS DEL ÁREA (bitácora rápida, siempre visible)
+   ===================================================================== */
+function lastAuthor(){ try{ return localStorage.getItem('olati.author')||''; }catch(e){ return ''; } }
+function setLastAuthor(v){ try{ localStorage.setItem('olati.author', v); }catch(e){} }
+function areaNotesCard(p, area){
+  const notas = (area.notas||[]).slice().sort((a,b)=> (b.pin?1:0)-(a.pin?1:0) || (b.fecha||'').localeCompare(a.fecha||''));
+  const showAll = !!(window.__notesAll||{})[p.id+area.key];
+  const list = showAll? notas : notas.slice(0,4);
+  return `<div class="notes-card">
+    <div class="nc-head"><h4>📝 Notas del área</h4><span class="nc-count">${notas.length}</span></div>
+    <form class="nc-add" onsubmit="event.preventDefault(); addAreaNote('${p.id}','${area.key}', this)">
+      <textarea name="t" rows="2" placeholder="Escribe una nota y presiona Enter… (acuerdos, pendientes, recordatorios)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault(); this.form.requestSubmit();}"></textarea>
+      <div class="nc-row"><input name="a" placeholder="Autor" value="${esc(lastAuthor())}"><button type="submit">Agregar nota</button></div>
+    </form>
+    <div class="nc-list">
+      ${list.length? list.map(n=>`
+        <div class="nc-item ${n.pin?'pinned':''}">
+          <div class="nc-meta"><b>${esc(n.autor||'—')}</b><span>${fmtDate((n.fecha||'').slice(0,10))}</span>
+            <div class="nc-act">
+              <button title="${n.pin?'Desfijar':'Fijar arriba'}" onclick="pinAreaNote('${p.id}','${area.key}','${n.id}')">📌</button>
+              <button title="Editar" onclick="editAreaNote(event,'${p.id}','${area.key}','${n.id}')">✎</button>
+              <button title="Eliminar" onclick="deleteAreaNote('${p.id}','${area.key}','${n.id}')">✕</button>
+            </div></div>
+          <div class="nc-text">${esc(n.texto).replace(/\n/g,'<br>')}</div>
+        </div>`).join('') : '<div class="nc-empty">Aún no hay notas. Úsalas para dejar acuerdos y pendientes del área.</div>'}
+      ${notas.length>4? `<button class="nc-more" onclick="(window.__notesAll=window.__notesAll||{})['${p.id}${area.key}']=${!showAll}; renderAll();">${showAll? 'Ver menos' : `Ver las ${notas.length} notas`}</button>` : ''}
+    </div>
+  </div>`;
+}
+function addAreaNote(projectId, areaKey, form){
+  const texto = form.t.value.trim(); if(!texto) return;
+  const autor = form.a.value.trim(); setLastAuthor(autor);
+  const nota = {id:uid(), fecha:new Date().toISOString(), autor, texto};
+  runMutation(fresh=>{ const p=findProject(projectId,fresh); const ar=p&&findArea(p,areaKey); if(!ar) return; if(!ar.notas) ar.notas=[]; ar.notas.push(nota); });
+}
+function editAreaNote(ev, projectId, areaKey, noteId){
+  const n = (findArea(findProject(projectId), areaKey).notas||[]).find(x=>x.id===noteId);
+  openNotePopover(ev, {title:'Editar nota', value:n.texto}, val=>{
+    if(!val) return;
+    runMutation(fresh=>{ const p=findProject(projectId,fresh); const ar=p&&findArea(p,areaKey); const x=ar&&(ar.notas||[]).find(y=>y.id===noteId); if(x) x.texto = val; });
+  });
+}
+function pinAreaNote(projectId, areaKey, noteId){
+  runMutation(fresh=>{ const p=findProject(projectId,fresh); const ar=p&&findArea(p,areaKey); const x=ar&&(ar.notas||[]).find(y=>y.id===noteId); if(x) x.pin = !x.pin; });
+}
+function deleteAreaNote(projectId, areaKey, noteId){
+  if(!confirm('¿Eliminar esta nota?')) return;
+  runMutation(fresh=>{ const p=findProject(projectId,fresh); const ar=p&&findArea(p,areaKey); if(ar) ar.notas = (ar.notas||[]).filter(y=>y.id!==noteId); });
+}
+
+/* =====================================================================
+   REUNIONES SEMANALES · ASISTENCIA POR PERSONA
+   area.reuniones = { 'YYYY-MM-DD' (lunes): {realizada, fecha, convocados:[ids], asistentes:[ids], notas} }
+   (area.asistencia antiguo {semana:true/false} se sigue leyendo y se mantiene sincronizado)
+   ===================================================================== */
+function areaMembers(p, area){
+  const ids = new Set();
+  (p.people||[]).forEach(x=>{ if((x.areas||[]).includes(area.key)) ids.add(x.id); });
+  if(area.responsableId) ids.add(area.responsableId);
+  if(area.responsable2Id) ids.add(area.responsable2Id);
+  return (p.people||[]).filter(x=> ids.has(x.id));
+}
+function meetingRec(area, wk){
+  const r = (area.reuniones||{})[wk];
+  if(r) return {...r, legacy:false};
+  const old = (area.asistencia||{})[wk];
+  if(old===undefined) return null;
+  return {realizada: !!old, convocados:[], asistentes:[], legacy:true};
+}
+function weekLabel(wk){ return `${fmtDate(wk)} – ${fmtDate(dAdd(wk,5))}`; }
+function weeksBack(n, fromWk){ const cur = fromWk || getCurrentWeekRange().start; const out=[]; for(let i=n-1;i>=0;i--) out.push(dAdd(cur, -7*i)); return out; }
+function recPct(r){ if(!r || !r.realizada || r.legacy) return null; const c = (r.convocados||[]).length; if(!c) return null; return Math.round((r.asistentes||[]).filter(id=> r.convocados.includes(id)).length / c * 100); }
+function areaAttendance(p, area){
+  const recs = Object.keys({...(area.asistencia||{}), ...(area.reuniones||{})}).sort().map(wk=>({wk, r:meetingRec(area, wk)}));
+  const registradas = recs.length, realizadas = recs.filter(x=>x.r.realizada).length;
+  let conv = 0, asis = 0;
+  const per = {};
+  recs.forEach(({r})=>{
+    if(!r.realizada || r.legacy) return;
+    (r.convocados||[]).forEach(id=>{ conv++; if(!per[id]) per[id]={c:0,a:0}; per[id].c++; if((r.asistentes||[]).includes(id)){ asis++; per[id].a++; } });
+  });
+  const porPersona = Object.keys(per).map(id=>({person: personById(p,id) || {id, name:'(persona eliminada)'}, c:per[id].c, a:per[id].a, pct: Math.round(per[id].a/per[id].c*100)}))
+    .sort((a,b)=> b.pct-a.pct || a.person.name.localeCompare(b.person.name));
+  return { registradas, realizadas, pctReuniones: registradas? Math.round(realizadas/registradas*100) : null,
+           pctAsistencia: conv? Math.round(asis/conv*100) : null, porPersona };
+}
+function personAttendance(p, personId){
+  let c=0, a=0;
+  p.areas.forEach(area=> Object.values(area.reuniones||{}).forEach(r=>{ if(r.realizada && (r.convocados||[]).includes(personId)){ c++; if((r.asistentes||[]).includes(personId)) a++; } }));
+  return c? {c, a, pct:Math.round(a/c*100)} : null;
+}
+window.__meetWk = window.__meetWk || {};
+function meetWeek(p, area){ return window.__meetWk[p.id+area.key] || getCurrentWeekRange().start; }
+function shiftMeetWeek(projectId, areaKey, n){
+  const p = findProject(projectId), area = findArea(p, areaKey);
+  let wk = dAdd(meetWeek(p, area), 7*n);
+  if(wk > getCurrentWeekRange().start) wk = getCurrentWeekRange().start;
+  window.__meetWk[projectId+areaKey] = wk; renderAll();
+}
+function meetingCard(p, area){
+  const wk = meetWeek(p, area);
+  const isCurrent = wk === getCurrentWeekRange().start;
+  const r = meetingRec(area, wk);
+  const st = areaAttendance(p, area);
+  const members = areaMembers(p, area);
+  const heat = weeksBack(12).map(w=>{
+    const rr = meetingRec(area, w); const v = recPct(rr);
+    const cls = !rr? 'none' : !rr.realizada? 'no' : v===null? 'yes' : '';
+    const bg = (rr && rr.realizada && v!==null)? `style="--hc:${pctColor(v)}"` : '';
+    const tip = `Semana ${weekLabel(w)}: ${!rr? 'sin registro' : !rr.realizada? 'no hubo reunión' : v===null? 'reunión realizada' : v+'% de asistencia'}`;
+    return `<button class="hm-cell ${cls} ${w===wk?'sel':''}" ${bg} title="${tip}" onclick="openMeetingModal('${p.id}','${area.key}','${w}')">${rr && rr.realizada && v!==null? v : rr? (rr.realizada?'✓':'✕') : ''}</button>`;
+  }).join('');
+  let statusHtml;
+  if(!r) statusHtml = `<span class="mt-status pend">Sin registrar</span>`;
+  else if(!r.realizada) statusHtml = `<span class="mt-status no">No se realizó</span>`;
+  else statusHtml = `<span class="mt-status ok">Realizada${r.legacy? '' : ` · ${(r.asistentes||[]).length}/${(r.convocados||[]).length} asistentes`}</span>`;
+  const who = r && r.realizada && !r.legacy ? `<div class="mt-who">
+      ${(r.convocados||[]).map(id=>{ const pe = personById(p,id); if(!pe) return ''; const ok=(r.asistentes||[]).includes(id); return `<span class="mt-person ${ok?'ok':'no'}">${avatar(pe,'sm')}<span>${esc(pe.name.split(' ')[0])}</span></span>`; }).join('')}
+    </div>` : '';
+  const ring = st.pctAsistencia;
+  return `<div class="meet-card">
+    <div class="mt-top">
+      <div>
+        <h4>👥 Reunión semanal del área</h4>
+        <div class="mt-week">
+          <button class="mt-nav" onclick="shiftMeetWeek('${p.id}','${area.key}',-1)" title="Semana anterior">‹</button>
+          <span>${isCurrent? '<b>Esta semana</b> · ' : ''}${weekLabel(wk)}</span>
+          <button class="mt-nav" onclick="shiftMeetWeek('${p.id}','${area.key}',1)" ${isCurrent?'disabled':''} title="Semana siguiente">›</button>
+        </div>
+        ${statusHtml}
+      </div>
+      <div class="mt-ring" style="--v:${ring||0};--rc:${pctColor(ring)}" title="% de asistencia acumulado del área">
+        <div><b>${ring===null?'—':ring+'%'}</b><small>asistencia</small></div>
+      </div>
+    </div>
+    <button class="mt-big ${r? 'done':''}" onclick="openMeetingModal('${p.id}','${area.key}','${wk}')">
+      <span class="mb-ico">${r? '✎' : '✓'}</span>
+      <span><b>${r? 'Editar asistencia' : 'Registrar asistencia'}</b><small>${members.length? `${members.length} persona(s) vinculadas a esta área` : 'Vincula personas al área para tomar asistencia'}</small></span>
+    </button>
+    ${who}
+    <div class="mt-sub">Últimas 12 semanas <small>(clic en una semana para registrarla o corregirla)</small></div>
+    <div class="hm-row">${heat}</div>
+    <div class="mt-stats">
+      <span><b>${st.realizadas}</b>/${st.registradas} reuniones realizadas</span>
+      ${st.porPersona.length? `<button class="mt-link" onclick="(window.__meetPer=window.__meetPer||{})['${p.id}${area.key}']=!(window.__meetPer||{})['${p.id}${area.key}']; renderAll();">${(window.__meetPer||{})[p.id+area.key]? 'Ocultar' : 'Ver'} asistencia por persona</button>` : ''}
+    </div>
+    ${(window.__meetPer||{})[p.id+area.key] && st.porPersona.length? `<div class="mt-people">${st.porPersona.map(x=>`
+      <div class="mp-row">${avatar(x.person,'sm')}<span class="mp-name">${esc(x.person.name)}</span>
+        <div class="mp-bar"><span style="width:${x.pct}%;background:${pctColor(x.pct)}"></span></div><b style="color:${pctColor(x.pct)}">${x.pct}%</b><small>${x.a}/${x.c}</small></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+/* ---------- Modal de asistencia ---------- */
+let meetCtx = {projectId:null, areaKey:null, wk:null};
+function openMeetingModal(projectId, areaKey, wk){
+  meetCtx = {projectId, areaKey, wk};
+  const p = findProject(projectId), area = findArea(p, areaKey);
+  const r = meetingRec(area, wk);
+  const members = areaMembers(p, area);
+  const convocados = r && !r.legacy && (r.convocados||[]).length ? r.convocados : members.map(x=>x.id);
+  const asistentes = r && !r.legacy ? (r.asistentes||[]) : (r && r.realizada ? convocados : []);
+  document.getElementById('mtTitle').textContent = `Reunión semanal · ${area.label}`;
+  document.getElementById('mtWeek').textContent = `Semana del ${weekLabel(wk)}`;
+  document.getElementById('mtRealizada').value = r? (r.realizada?'si':'no') : 'si';
+  document.getElementById('mtFecha').value = (r && r.fecha) || (wk===getCurrentWeekRange().start ? todayISO() : wk);
+  document.getElementById('mtNotas').value = (r && r.notas) || '';
+  const others = (p.people||[]).filter(x=> !convocados.includes(x.id));
+  document.getElementById('mtAddPerson').innerHTML = `<option value="">+ Agregar a otra persona…</option>` + others.map(x=>`<option value="${x.id}">${esc(x.name)}${x.role? ' · '+esc(x.role):''}</option>`).join('');
+  window.__mtList = convocados.map(id=>({id, asistio: asistentes.includes(id)}));
+  renderMeetingList();
+  syncMeetRealizada();
+  document.getElementById('mtDeleteBtn').style.display = r? 'inline-block' : 'none';
+  openModal('overlayMeeting');
+}
+function renderMeetingList(){
+  const p = findProject(meetCtx.projectId);
+  const list = window.__mtList || [];
+  const wrap = document.getElementById('mtList');
+  if(!list.length){
+    wrap.innerHTML = `<div class="mt-empty">No hay personas vinculadas a esta área.<br><small>Agrega personas con el selector de abajo, o vincúlalas desde <b>Personas</b> o <b>Editar área</b>.</small></div>`;
+  } else {
+    wrap.innerHTML = list.map((x,i)=>{ const pe = personById(p, x.id) || {id:x.id, name:'(persona eliminada)'}; return `
+      <div class="mt-li ${x.asistio?'on':''}" onclick="window.__mtList[${i}].asistio=!window.__mtList[${i}].asistio; renderMeetingList();">
+        ${avatar(pe)}<div class="mt-li-t"><b>${esc(pe.name)}</b><small>${esc(pe.role||'')}${pe.team==='olati'?' · OLATI':''}</small></div>
+        <span class="switch ${x.asistio?'on':''}"><i></i></span><span class="mt-li-s">${x.asistio?'Asistió':'Faltó'}</span>
+        <button class="mt-li-x" title="Quitar de la lista" onclick="event.stopPropagation(); window.__mtList.splice(${i},1); renderMeetingList();">✕</button>
+      </div>`; }).join('');
+  }
+  const a = list.filter(x=>x.asistio).length;
+  document.getElementById('mtCount').innerHTML = list.length? `<b>${a}</b> de ${list.length} asistieron · <b style="color:${pctColor(Math.round(a/list.length*100))}">${Math.round(a/list.length*100)}%</b>` : '';
+}
+function syncMeetRealizada(){
+  const on = document.getElementById('mtRealizada').value==='si';
+  document.getElementById('mtPeopleBlock').style.display = on? 'block':'none';
+}
+function meetAll(v){ (window.__mtList||[]).forEach(x=> x.asistio=v); renderMeetingList(); }
+function saveMeeting(){
+  const {projectId, areaKey, wk} = meetCtx;
+  const realizada = document.getElementById('mtRealizada').value==='si';
+  const list = window.__mtList || [];
+  const rec = {
+    realizada,
+    fecha: document.getElementById('mtFecha').value || '',
+    convocados: realizada? list.map(x=>x.id) : [],
+    asistentes: realizada? list.filter(x=>x.asistio).map(x=>x.id) : [],
+    notas: document.getElementById('mtNotas').value.trim(),
+    actualizado: new Date().toISOString()
+  };
+  runMutation(fresh=>{
+    const p=findProject(projectId,fresh); const ar=p&&findArea(p,areaKey); if(!ar) return;
+    if(!ar.reuniones) ar.reuniones = {};
+    ar.reuniones[wk] = rec;
+    if(!ar.asistencia) ar.asistencia = {};
+    ar.asistencia[wk] = realizada;
+  });
+  closeModal('overlayMeeting');
+}
+function deleteMeeting(){
+  const {projectId, areaKey, wk} = meetCtx;
+  if(!confirm('¿Borrar el registro de esta semana?')) return;
+  runMutation(fresh=>{
+    const p=findProject(projectId,fresh); const ar=p&&findArea(p,areaKey); if(!ar) return;
+    if(ar.reuniones) delete ar.reuniones[wk];
+    if(ar.asistencia) delete ar.asistencia[wk];
+  });
+  closeModal('overlayMeeting');
+}
+
+/* ---------- Cuadro de asistencia de todas las áreas (Panel del proyecto) ---------- */
+function attendanceMatrix(p){
+  const areas = p.areas.filter(a=> a.key!=='OLATI_INTERNO');
+  if(!areas.length) return '';
+  const wks = weeksBack(10);
+  const rows = areas.map(a=>{
+    const st = areaAttendance(p, a);
+    const cells = wks.map(w=>{
+      const r = meetingRec(a, w); const v = recPct(r);
+      if(!r) return `<td><button class="am-cell none" title="${weekLabel(w)}: sin registro" onclick="openMeetingModal('${p.id}','${a.key}','${w}')"></button></td>`;
+      if(!r.realizada) return `<td><button class="am-cell no" title="${weekLabel(w)}: no hubo reunión" onclick="openMeetingModal('${p.id}','${a.key}','${w}')">✕</button></td>`;
+      return `<td><button class="am-cell" style="--hc:${v===null?'#178a4c':pctColor(v)}" title="${weekLabel(w)}: ${v===null?'realizada':v+'% asistencia'}" onclick="openMeetingModal('${p.id}','${a.key}','${w}')">${v===null?'✓':v}</button></td>`;
+    }).join('');
+    return `<tr><th><span class="am-dot" style="background:${a.color}"></span><a href="javascript:void(0)" onclick="goTo('${p.id}','${a.key}')">${esc(a.label)}</a><small>${areaMembers(p,a).length} pers.</small></th>${cells}
+      <td class="am-tot"><b style="color:${pctColor(st.pctAsistencia)}" title="${st.pctAsistencia===null? 'Aún no hay asistencia registrada por persona' : 'Asistencia de los integrantes'}">${st.pctAsistencia===null?'—':st.pctAsistencia+'%'}</b></td>
+      <td class="am-tot"><span>${st.realizadas}/${st.registradas}</span></td></tr>`;
+  }).join('');
+  return `<div class="docs-section att-matrix">
+    <div class="section-head"><h3 class="section-title">Asistencia a reuniones semanales por área</h3>
+      <div class="am-legend"><span><i style="background:#178a4c"></i>≥80%</span><span><i style="background:#c17d0e"></i>50–79%</span><span><i style="background:#c22b2b"></i>&lt;50%</span><span><i class="x"></i>No hubo reunión</span><span><i class="n"></i>Sin registro</span></div></div>
+    <div class="am-wrap"><table class="am-table">
+      <thead><tr><th>Área</th>${wks.map(w=>`<th title="${weekLabel(w)}">${fmtDate(w).slice(0,5)}</th>`).join('')}<th title="Asistencia de los integrantes (registrada por persona)">% asist.</th><th title="Reuniones realizadas / semanas registradas">Reuniones</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <div class="charts-row single"><div class="chart-card"><h4>Reuniones realizadas y asistencia por área</h4><canvas id="chart-${p.id}-att"></canvas></div></div>
+  </div>`;
+}
+function drawAttendanceChart(p){
+  const areas = p.areas.filter(a=> a.key!=='OLATI_INTERNO');
+  const data = areas.map(a=>({a, st: areaAttendance(p, a)})).filter(x=> x.st.registradas);
+  const cv = document.getElementById(`chart-${p.id}-att`);
+  if(!cv) return;
+  if(!data.length){ cv.parentElement.innerHTML = '<h4>Reuniones realizadas y asistencia por área</h4><div class="nc-empty">Aún no hay reuniones registradas. Regístralas desde cada área con el botón <b>Registrar asistencia</b>.</div>'; return; }
+  mkChart(`chart-${p.id}-att`, 'bar', {labels:data.map(x=>x.a.label), datasets:[
+      {label:'% reuniones realizadas', data:data.map(x=>x.st.pctReuniones??0), backgroundColor:'#fcd34d'},
+      {label:'% asistencia de integrantes', data:data.map(x=>x.st.pctAsistencia??0), backgroundColor:data.map(x=>x.a.color)}]},
+    {scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}}, x:{grid:{display:false}}},
+     plugins:{legend:{display:true, position:'top', labels:{usePointStyle:true, pointStyle:'circle', boxWidth:8}}, datalabels:{display:true, anchor:'end', align:'end', color:'#334155', font:{weight:'700',size:10},
+       formatter:(v,ctx)=>{ const x = data[ctx.dataIndex].st; const raw = ctx.datasetIndex? x.pctAsistencia : x.pctReuniones; return raw===null? '' : v+'%'; }}}});
+}
+
+
+/* =====================================================================
+   VISTA DE ÁREA (V3): reunión semanal + notas arriba, documentos y actividades con % de avance
+   ===================================================================== */
+function renderAreaView(p, area){
+  const __scrollY = window.scrollY;
+  const el = document.getElementById(`view-${p.id}-${area.key}`);
+  if(!el) return;
+  const ds = docStats(area.docs);
+  const acts = area.activities.map((a,i)=>({...a, status: computeStatus(a), localIndex:i+1}));
+  const total = acts.length;
+  const enProceso = acts.filter(a=> a.status.key==='en_proceso').length;
+  const porVencer = acts.filter(a=> a.status.key==='por_vencer').length;
+  const vencidos = acts.filter(a=> a.status.key==='vencido').length;
+  const atrasos = acts.filter(a=>a.status.key==='cumplido_retraso').map(a=>a.status.dias);
+  const atrasoProm = atrasos.length? Math.round(atrasos.reduce((s,d)=>s+d,0)/atrasos.length):0;
+  const aTiempo = acts.filter(a=>a.status.key==='cumplido_tiempo').length;
+  const conRetraso = acts.filter(a=>a.status.key==='cumplido_retraso').length;
+  const scopeId = `${p.id}-${area.key}`;
+  const filtered = applyFilter(acts, scopeId);
+  const avProm = avgAvance(area.activities);
+  const members = areaMembers(p, area);
+  const docsOpen = isSectionOpen(p.id+'-'+area.key+'-docs');
+  const tblOpen = isSectionOpen(scopeId+'-tbl');
+
+  el.innerHTML = `
+    <div class="view-head">
+      <div>
+        <h3 class="vh">${esc(area.label)}</h3>
+        <p>Responsable del área: <b>${personName(p, area.responsableId) || area.responsable || '— sin asignar'}${area.responsable2Id? ' y ' + personName(p, area.responsable2Id) : ''}</b></p>
+        <div class="members-row">${members.length? members.map(m=>avatar(m)).join('') + `<span>${members.length} integrante(s)</span>` : '<span class="muted">Sin integrantes vinculados</span>'}
+          <button class="link-btn" onclick="openAreaEditModal('${p.id}','${area.key}')">Gestionar integrantes</button></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="add-btn ghost" onclick="openAreaEditModal('${p.id}','${area.key}')">✎ Editar área</button>
+        <button class="add-btn ghost" onclick="deleteArea('${p.id}','${area.key}')">Eliminar área</button>
+      </div>
+    </div>
+
+    <div class="area-top">
+      ${meetingCard(p, area)}
+      ${areaNotesCard(p, area)}
+    </div>
+
+    <div class="docs-section">
+      <div class="section-head" data-scope-tbl="${scopeId}">
+        <h3 class="section-title" style="cursor:pointer;" onclick="toggleSection('${scopeId}-tbl')"><span style="display:inline-block;width:14px;">${tblOpen?'▾':'▸'}</span> Seguimiento de actividades</h3>
+        <button class="add-btn" onclick="openActivityModal('${p.id}','${area.key}', null)">+ Nueva actividad</button>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi proc" title="De todas las actividades de esta área cuya fecha ya pasó, cuántas ya se cumplieron"><div class="kpi-label">% de cumplimiento acumulado</div><div class="kpi-val">${(()=>{const afp=cumplidoPctGeneral(area.activities); return afp? afp.pct+'%' : '—';})()}</div></div>
+        <div class="kpi ok" title="De las actividades que vencían esta semana, cuántas ya se cumplieron"><div class="kpi-label">% cumplimiento semanal</div><div class="kpi-val">${(()=>{const wr=getCurrentWeekRange(); const wp=cumplidoPctForActs(area.activities, wr.start, wr.end); return wp? wp.pct+'%' : '—';})()}</div></div>
+        <div class="kpi c5" title="Promedio del % de avance registrado en cada actividad (las cumplidas cuentan 100%)"><div class="kpi-label">% Avance de actividades</div><div class="kpi-val">${avProm===null?'—':avProm+'%'}</div></div>
+        <div class="kpi proc" title="Promedio del Gantt en las tareas de esta área"><div class="kpi-label">% Avance del Gantt</div><div class="kpi-val">${(()=>{const g=ganttAvgForArea(p, area.key); return g!==null? g+'%' : '—';})()}</div></div>
+        <div class="kpi neutral"><div class="kpi-label">Total de actividades</div><div class="kpi-val">${total}</div></div>
+        <div class="kpi proc clickable" onclick="setFilter('${scopeId}','en_proceso')"><div class="kpi-label">En proceso</div><div class="kpi-val">${enProceso}</div></div>
+        <div class="kpi bad clickable" onclick="setFilter('${scopeId}','vencido')"><div class="kpi-label">Vencidas</div><div class="kpi-val">${vencidos}</div></div>
+        <div class="kpi warn clickable" onclick="setFilter('${scopeId}','por_vencer')"><div class="kpi-label">Por vencer (≤5 días)</div><div class="kpi-val">${porVencer}</div></div>
+        <div class="kpi neutral"><div class="kpi-label">Días de atraso prom.</div><div class="kpi-val">${atrasoProm}d</div></div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-card"><h4>Distribución de estatus</h4><canvas id="chart-${p.id}-${area.key}-status"></canvas></div>
+        <div class="chart-card"><h4>Cumplimiento (a tiempo vs. con retraso)</h4><canvas id="chart-${p.id}-${area.key}-cump"></canvas></div>
+      </div>
+      ${tblOpen ? `
+      ${filterBar(scopeId)}
+      <table class="acts-table">
+        <thead><tr><th>Actividad</th><th>Responsable</th><th>Inicio</th><th>Vence</th><th>Cumplida</th><th style="width:120px;">Avance</th><th>Estatus</th><th class="actions-col"></th></tr></thead>
+        <tbody>
+        ${filtered.length? filtered.map(a=>`
+          <tr>
+            <td>${numDesc(a.desc, a.localIndex)}
+              <div class="inline-note ${a.obs?'has':''}" onclick="quickActObs(event,'${p.id}','${area.key}','${a.id}')" title="Clic para ${a.obs?'editar':'agregar'} una observación">💬 ${a.obs? esc(a.obs) : '<span>Agregar observación</span>'}</div></td>
+            <td>${respLabel(a, p)}</td><td>${fmtDate(a.fechaCompromiso)}</td><td>${fmtDate(a.fechaLimite)}</td><td>${fmtDate(a.fechaCumplida)}</td>
+            <td>${avanceCell(p, area.key, a)}</td>
+            <td><span class="status-pill ${a.status.key}">${a.status.text}</span></td>
+            <td class="actions-col"><div class="row-actions">
+              ${!a.fechaCumplida?`<button class="done" title="Marcar como cumplida" onclick="markDone('${p.id}','${area.key}','${a.id}')">✓</button>`:''}
+              <button title="Editar" onclick="openActivityModal('${p.id}','${area.key}','${a.id}')">✎</button>
+              <button class="del" title="Eliminar" onclick="deleteActivity('${p.id}','${area.key}','${a.id}')">✕</button>
+            </div></td>
+          </tr>`).join('') : `<tr class="empty-row"><td colspan="8">Sin actividades con este estatus.</td></tr>`}
+        </tbody>
+      </table>` : `<button class="open-table" onclick="toggleSection('${scopeId}-tbl')">Ver las ${total} actividades ▾</button>`}
+    </div>
+
+    <div class="docs-section">
+      <div class="section-head">
+        <h3 class="section-title" style="cursor:pointer;" onclick="toggleSection('${p.id}-${area.key}-docs')"><span style="display:inline-block;width:14px;">${docsOpen?'▾':'▸'}</span> Avance documental (acumulado)</h3>
+        <button class="add-btn" onclick="openDocModal('${p.id}','${area.key}', null)">+ Agregar documento</button>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi neutral"><div class="kpi-label">Total documentos</div><div class="kpi-val">${ds.total}</div></div>
+        <div class="kpi ok"><div class="kpi-label">% Elaborado / Firmado</div><div class="kpi-val">${ds.elaborado}%</div></div>
+        <div class="kpi proc"><div class="kpi-label">% Revisado con jefe</div><div class="kpi-val">${ds.revisado}%</div></div>
+        <div class="kpi warn"><div class="kpi-label">% Con registros de uso</div><div class="kpi-val">${ds.registros}%</div></div>
+      </div>
+      ${docsOpen ? `
+      <p class="hint-line">Haz clic en cualquier porcentaje para actualizarlo (0%, 25%, 50%, 75%, 100% o un valor exacto).</p>
+      <table class="docs-table">
+        <thead><tr><th>Código</th><th>Documento</th><th>Tipo</th><th>Elaborado/Firmado</th><th>Revisado c/ Jefe</th><th>Registros de Uso</th><th class="actions-col"></th></tr></thead>
+        <tbody>
+        ${area.docs.length? area.docs.map(d=>`
+          <tr>
+            <td class="mono-cell">${esc(d.code)}</td>
+            <td>${esc(d.name)}
+              <div class="inline-note ${d.nota?'has':''}" onclick="quickDocNote(event,'${p.id}','${area.key}','${d.id}')">💬 ${d.nota? esc(d.nota) : '<span>Agregar nota</span>'}</div></td>
+            <td>${esc(d.tipo)}</td>
+            <td>${docCell(p, area, d, 'elaborado')}</td>
+            <td>${docCell(p, area, d, 'revisado')}</td>
+            <td>${docCell(p, area, d, 'registros')}</td>
+            <td class="actions-col"><div class="row-actions"><button title="Editar" onclick="openDocModal('${p.id}','${area.key}','${d.id}')">✎</button></div></td>
+          </tr>`).join('') : `<tr class="empty-row"><td colspan="7">Sin documentos registrados todavía.</td></tr>`}
+        </tbody>
+      </table>` : (area.docs.length? `<button class="open-table" onclick="toggleSection('${p.id}-${area.key}-docs')">Ver los ${area.docs.length} documentos ▾</button>` : '')}
+    </div>
+  `;
+
+  const nz2 = nonZeroSlices(
+    ['Cumplido a tiempo','Cumplido con retraso','En proceso','Por vencer','Vencido'],
+    [aTiempo, conRetraso, enProceso, porVencer, vencidos],
+    ['#178a4c','#7d8f1f','#2563eb','#c17d0e','#c22b2b']
+  );
+  mkChart(`chart-${p.id}-${area.key}-status`, 'doughnut', {labels: nz2.labels, datasets:[{data: nz2.values, backgroundColor: nz2.colors}]});
+  mkChart(`chart-${p.id}-${area.key}-cump`, 'bar', {labels:['A tiempo','Con retraso','Vencidos'], datasets:[{data:[aTiempo, conRetraso, vencidos], backgroundColor:['#178a4c','#7d8f1f','#c22b2b']}]});
+  requestAnimationFrame(()=> window.scrollTo(window.scrollX, __scrollY));
+}
+
+
+/* =====================================================================
+   CAPACITACIONES · programa, seguimiento, asistencia, registros y comentarios
+   project.capacitaciones = [{ id, tema, objetivo, areas[], expositor, expositorId, modalidad, fecha, hora, duracion,
+     lugar, estado ('programada'|'realizada'|'reprogramada'|'cancelada'), fechaRealizada, convocados[], asistentes[],
+     externos, eficacia, registros:{lista,evaluacion,material,fotos,certificados}, evidencia, comentarios:[{id,fecha,autor,texto}] }]
+   ===================================================================== */
+const CAP_REG = [['lista','Lista de asistencia'],['evaluacion','Evaluación'],['material','Material / presentación'],['fotos','Fotos / evidencias'],['certificados','Certificados']];
+const CAP_ST = {programada:['Programada','#2563eb','#e7edfd'], proxima:['Próxima','#7c3aed','#efe9fe'], reprogramada:['Reprogramada','#c17d0e','#fbf0dc'],
+                vencida:['No ejecutada','#c22b2b','#fbe6e6'], realizada:['Realizada','#178a4c','#e4f6ec'], cancelada:['Cancelada','#64748b','#eef2f6']};
+function capStatus(c){
+  const hoy = todayISO();
+  if(c.estado==='cancelada') return {key:'cancelada', text:'Cancelada'};
+  if(c.estado==='realizada') return {key:'realizada', text:'Realizada'};
+  if(!c.fecha) return {key:'programada', text:'Sin fecha'};
+  if(c.fecha < hoy) return {key:'vencida', text:'No ejecutada'};
+  const d = dDiff(hoy, c.fecha);
+  if(d<=7) return {key:'proxima', text: d===0? 'Hoy' : d===1? 'Mañana' : `En ${d} días`};
+  if(c.estado==='reprogramada') return {key:'reprogramada', text:'Reprogramada'};
+  return {key:'programada', text:'Programada'};
+}
+function capPill(st){ const [, col, bg] = CAP_ST[st.key]; return `<span class="cap-pill" style="--c:${col};--b:${bg}">${st.text}</span>`; }
+function capRegCount(c){ const r = c.registros||{}; return CAP_REG.filter(([k])=> r[k]).length; }
+function capAsis(c){ const conv = (c.convocados||[]).length; const a = (c.asistentes||[]).filter(id=> (c.convocados||[]).includes(id)).length; return {conv, a, pct: conv? Math.round(a/conv*100) : null, total: a + (Number(c.externos)||0)}; }
+function capStats(p){
+  const list = (p.capacitaciones||[]).filter(c=> c.estado!=='cancelada');
+  const st = list.map(c=>({c, s:capStatus(c)}));
+  const realizadas = st.filter(x=>x.s.key==='realizada');
+  const vencidas = st.filter(x=>x.s.key==='vencida');
+  const evaluables = realizadas.length + vencidas.length;
+  const asisVals = realizadas.map(x=>capAsis(x.c).pct).filter(v=>v!==null);
+  const hh = realizadas.reduce((s,x)=> s + (Number(x.c.duracion)||0) * capAsis(x.c).total, 0);
+  const efic = realizadas.map(x=> Number(x.c.eficacia)).filter(v=> !isNaN(v) && v>0);
+  return {
+    total:list.length, realizadas:realizadas.length, vencidas:vencidas.length,
+    proximas: st.filter(x=>x.s.key==='proxima').length,
+    pendientes: st.filter(x=>['programada','proxima','reprogramada'].includes(x.s.key)).length,
+    cumplimiento: evaluables? Math.round(realizadas.length/evaluables*100) : null,
+    asistencia: asisVals.length? Math.round(asisVals.reduce((a,b)=>a+b,0)/asisVals.length) : null,
+    hh: Math.round(hh*10)/10,
+    eficacia: efic.length? Math.round(efic.reduce((a,b)=>a+b,0)/efic.length) : null,
+    sinRegistros: realizadas.filter(x=> capRegCount(x.c) < CAP_REG.length).length
+  };
+}
+window.__capFilter = window.__capFilter || 'todas';
+function renderCapacView(p){
+  const el = document.getElementById(`view-${p.id}-__capac`);
+  if(!el) return;
+  const all = (p.capacitaciones||[]).slice().sort((a,b)=> (a.fecha||'9999').localeCompare(b.fecha||'9999'));
+  const s = capStats(p);
+  const f = window.__capFilter;
+  const withSt = all.map(c=>({c, st:capStatus(c)}));
+  const shown = withSt.filter(({st})=> f==='todas' || (f==='pendientes'? ['programada','proxima','reprogramada'].includes(st.key) : st.key===f));
+  const proximas = withSt.filter(x=> ['proxima','programada','reprogramada'].includes(x.st.key)).slice(0,3);
+  const pills = [['todas','Todas',all.length],['pendientes','Por realizar',s.pendientes],['realizada','Realizadas',s.realizadas],['vencida','No ejecutadas',s.vencidas],['cancelada','Canceladas',all.filter(c=>c.estado==='cancelada').length]];
+  const areaChip = k=>{ const a = findArea(p,k); return a? `<span class="chip" style="--cc:${a.color}">${esc(a.label)}</span>` : ''; };
+
+  el.innerHTML = `
+    <div class="view-head">
+      <div><h3 class="vh">Capacitaciones</h3><p>Programa de capacitación del proyecto: programación, asistencia, registros, evaluación de eficacia y comentarios.</p></div>
+      <button class="add-btn" onclick="openCapModal('${p.id}', null)">+ Programar capacitación</button>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi neutral"><div class="kpi-label">Programadas</div><div class="kpi-val">${s.total}</div></div>
+      <div class="kpi ok"><div class="kpi-label">Realizadas</div><div class="kpi-val">${s.realizadas}</div></div>
+      <div class="kpi c5" title="Realizadas / (realizadas + no ejecutadas a la fecha)"><div class="kpi-label">% Cumplimiento del programa</div><div class="kpi-val">${s.cumplimiento===null?'—':s.cumplimiento+'%'}</div></div>
+      <div class="kpi proc" title="Promedio de asistentes / convocados en las capacitaciones realizadas"><div class="kpi-label">% Asistencia promedio</div><div class="kpi-val">${s.asistencia===null?'—':s.asistencia+'%'}</div></div>
+      <div class="kpi c1" title="Suma de duración × asistentes"><div class="kpi-label">Horas-hombre</div><div class="kpi-val">${s.hh}</div></div>
+      <div class="kpi c4"><div class="kpi-label">Eficacia promedio</div><div class="kpi-val">${s.eficacia===null?'—':s.eficacia+'%'}</div></div>
+      <div class="kpi warn clickable" onclick="window.__capFilter='pendientes'; renderAll();"><div class="kpi-label">Próximos 7 días</div><div class="kpi-val">${s.proximas}</div></div>
+      <div class="kpi bad clickable" onclick="window.__capFilter='vencida'; renderAll();"><div class="kpi-label">No ejecutadas</div><div class="kpi-val">${s.vencidas}</div></div>
+    </div>
+
+    ${all.length? `<div class="cap-top">
+      <div class="chart-card"><h4>Programadas vs. realizadas por mes</h4><canvas id="chart-${p.id}-cap-mes"></canvas></div>
+      <div class="cap-next">
+        <h4>Próximas capacitaciones</h4>
+        ${proximas.length? proximas.map(({c,st})=>{ const d = dParse(c.fecha); return `
+          <button class="cn-item" onclick="openCapModal('${p.id}','${c.id}')">
+            <div class="cn-date"><b>${d? d.getDate() : '—'}</b><small>${d? MONTH_NAMES[d.getMonth()].slice(0,3) : ''}</small></div>
+            <div class="cn-body"><b>${esc(c.tema)}</b><small>${c.hora? esc(c.hora)+' · ' : ''}${esc(c.modalidad||'')}${c.expositor? ' · '+esc(c.expositor):''}</small>${capPill(st)}</div>
+          </button>`; }).join('') : '<div class="nc-empty">No hay capacitaciones pendientes.</div>'}
+        ${s.sinRegistros? `<div class="cap-alert">⚠ ${s.sinRegistros} capacitación(es) realizada(s) con registros incompletos.</div>` : ''}
+      </div>
+    </div>` : ''}
+
+    <div class="pf-toolbar"><div class="filter-bar">${pills.map(([k,l,n])=>`<button class="filter-pill ${f===k?'active':''}" onclick="window.__capFilter='${k}'; renderAll();">${l} <span class="fp-n">${n}</span></button>`).join('')}</div></div>
+    ${all.length? `
+    <div class="cap-list">
+      ${shown.length? shown.map(({c,st})=>{ const as = capAsis(c); const rc = capRegCount(c); return `
+        <div class="cap-row" onclick="openCapModal('${p.id}','${c.id}')" style="--sc:${CAP_ST[st.key][1]}">
+          <div class="cr-date"><b>${c.fecha? fmtDate(c.fecha) : 'Sin fecha'}</b><small>${esc(c.hora||'')}${c.duracion? ' · '+esc(c.duracion)+' h' : ''}</small></div>
+          <div class="cr-main"><b>${esc(c.tema)}</b>
+            <div class="cr-meta">${(c.areas||[]).map(areaChip).join('')}${c.expositor? `<span class="cr-exp">🎤 ${esc(c.expositor)}</span>`:''}${c.modalidad? `<span class="cr-exp">${c.modalidad==='Virtual'?'💻':'🏢'} ${esc(c.modalidad)}</span>`:''}</div></div>
+          <div class="cr-asis" title="Asistentes / convocados">${as.conv? `<div class="mp-bar"><span style="width:${st.key==='realizada'?as.pct:0}%;background:${pctColor(as.pct)}"></span></div><small>${st.key==='realizada'? `${as.a}/${as.conv} · ${as.pct}%` : `${as.conv} convocados`}</small>` : '<small class="muted">Sin convocados</small>'}</div>
+          <div class="cr-reg" title="Registros completos">${CAP_REG.map(([k,l])=>`<i class="${(c.registros||{})[k]?'on':''}" title="${l}"></i>`).join('')}<small>${rc}/${CAP_REG.length}</small></div>
+          <div class="cr-com" title="Comentarios">💬 ${(c.comentarios||[]).length}</div>
+          ${capPill(st)}
+          <div class="cr-act" onclick="event.stopPropagation()">
+            ${st.key!=='realizada' && st.key!=='cancelada'? `<button class="cr-done" title="Marcar como realizada" onclick="openCapModal('${p.id}','${c.id}','asistencia', true)">✓ Realizada</button>` : ''}
+          </div>
+        </div>`; }).join('') : '<div class="pf-empty">No hay capacitaciones con este filtro.</div>'}
+    </div>` : `
+    <div class="empty-big">
+      <div class="eb-ico">🎓</div>
+      <h4>Aún no hay capacitaciones programadas</h4>
+      <p>Programa la primera capacitación del proyecto: tema, fecha, áreas y personas convocadas. Luego podrás registrar la asistencia, los registros y la eficacia.</p>
+      <button class="add-btn" onclick="openCapModal('${p.id}', null)">+ Programar capacitación</button>
+    </div>`}
+  `;
+  if(all.length) drawCapChart(p);
+}
+function drawCapChart(p){
+  const list = (p.capacitaciones||[]).filter(c=> c.fecha && c.estado!=='cancelada');
+  const months = Array.from(new Set(list.map(c=> c.fecha.slice(0,7)))).sort();
+  if(!months.length) return;
+  const lab = months.map(m=>{ const [y,mm]=m.split('-'); return MONTH_NAMES[+mm-1].slice(0,3)+' '+y.slice(2); });
+  mkChart(`chart-${p.id}-cap-mes`, 'bar', {labels:lab, datasets:[
+    {label:'Programadas', data: months.map(m=> list.filter(c=>c.fecha.startsWith(m)).length), backgroundColor:'#c7d7f5'},
+    {label:'Realizadas', data: months.map(m=> list.filter(c=>c.fecha.startsWith(m) && c.estado==='realizada').length), backgroundColor:'#178a4c'}]},
+    {scales:{y:{beginAtZero:true, ticks:{precision:0}}, x:{grid:{display:false}}}});
+}
+
+/* ---------- Modal de capacitación (pestañas) ---------- */
+let capCtx = {projectId:null, capId:null, draft:null, tab:'datos'};
+function openCapModal(projectId, capId, tab, markDone){
+  const p = findProject(projectId);
+  const c = capId? (p.capacitaciones||[]).find(x=>x.id===capId) : null;
+  const draft = c? JSON.parse(JSON.stringify(c)) : {id:uid(), tema:'', objetivo:'', areas:[], expositor:'', modalidad:'Presencial', fecha:'', hora:'', duracion:'', lugar:'', estado:'programada', fechaRealizada:'', convocados:[], asistentes:[], externos:0, eficacia:'', registros:{}, evidencia:'', comentarios:[]};
+  if(markDone){ draft.estado = 'realizada'; if(!draft.fechaRealizada) draft.fechaRealizada = draft.fecha && draft.fecha<=todayISO()? draft.fecha : todayISO(); }
+  capCtx = {projectId, capId, draft, tab: tab||'datos', isNew: !c};
+  document.getElementById('capTitle').textContent = c? 'Capacitación' : 'Programar capacitación';
+  document.getElementById('capDeleteBtn').style.display = c? 'inline-block' : 'none';
+  renderCapModal();
+  openModal('overlayCap');
+}
+function capCollect(){
+  const d = capCtx.draft; const v = id=> { const e = document.getElementById(id); return e? e.value : undefined; };
+  if(capCtx.tab==='datos'){
+    ['tema','objetivo','expositor','modalidad','fecha','hora','duracion','lugar','estado','fechaRealizada'].forEach(k=>{ const x = v('cap_'+k); if(x!==undefined) d[k] = typeof x==='string'? x.trim() : x; });
+    d.areas = Array.from(document.querySelectorAll('.cap-area:checked')).map(e=>e.value);
+  }
+  if(capCtx.tab==='asistencia'){
+    const ex = v('cap_externos'); if(ex!==undefined) d.externos = Math.max(0, parseInt(ex,10)||0);
+    const ef = v('cap_eficacia'); if(ef!==undefined) d.eficacia = ef===''? '' : Math.max(0, Math.min(100, Number(ef)));
+  }
+  if(capCtx.tab==='registros'){
+    d.registros = {}; CAP_REG.forEach(([k])=>{ const e = document.getElementById('cap_r_'+k); if(e && e.checked) d.registros[k] = true; });
+    const ev = v('cap_evidencia'); if(ev!==undefined) d.evidencia = ev.trim();
+  }
+}
+function capTab(t){ capCollect(); capCtx.tab = t; renderCapModal(); }
+function renderCapModal(){
+  const p = findProject(capCtx.projectId); const d = capCtx.draft; const t = capCtx.tab;
+  const tabs = [['datos','📋 Datos'],['asistencia',`👥 Participantes${(d.convocados||[]).length? ' ('+d.convocados.length+')':''}`],['registros',`🗂 Registros (${capRegCount(d)}/${CAP_REG.length})`],['comentarios',`💬 Comentarios (${(d.comentarios||[]).length})`]];
+  document.getElementById('capTabs').innerHTML = tabs.map(([k,l])=>`<button class="${t===k?'on':''}" onclick="capTab('${k}')">${l}</button>`).join('');
+  const body = document.getElementById('capBody');
+  const realArea = p.areas.filter(a=>a.key!=='OLATI_INTERNO');
+  if(t==='datos'){
+    body.innerHTML = `
+      <div class="field"><label>Tema de la capacitación *</label><input id="cap_tema" value="${esc(d.tema)}" placeholder="Ej. Identificación de peligros y evaluación de riesgos (IPERC)"></div>
+      <div class="field"><label>Objetivo / contenido</label><textarea id="cap_objetivo" rows="2" placeholder="Qué se espera lograr">${esc(d.objetivo)}</textarea></div>
+      <div class="field"><label>Áreas a las que va dirigida</label><div class="chip-checks">${realArea.map(a=>`<label class="cc" style="--cc:${a.color}"><input type="checkbox" class="cap-area" value="${a.key}" ${(d.areas||[]).includes(a.key)?'checked':''}><span>${esc(a.label)}</span></label>`).join('') || '<small class="muted">El proyecto aún no tiene áreas.</small>'}</div></div>
+      <div class="field-row">
+        <div class="field"><label>Expositor / facilitador</label><input id="cap_expositor" list="capExpList" value="${esc(d.expositor)}" placeholder="Nombre"><datalist id="capExpList">${(p.people||[]).map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist></div>
+        <div class="field"><label>Modalidad</label><select id="cap_modalidad">${['Presencial','Virtual','Mixta'].map(m=>`<option ${d.modalidad===m?'selected':''}>${m}</option>`).join('')}</select></div>
+      </div>
+      <div class="field-row3">
+        <div class="field"><label>Fecha programada</label><input type="date" id="cap_fecha" value="${esc(d.fecha)}"></div>
+        <div class="field"><label>Hora</label><input type="time" id="cap_hora" value="${esc(d.hora)}"></div>
+        <div class="field"><label>Duración (horas)</label><input type="number" min="0" step="0.5" id="cap_duracion" value="${esc(d.duracion)}"></div>
+      </div>
+      <div class="field"><label>Lugar o enlace</label><input id="cap_lugar" value="${esc(d.lugar)}" placeholder="Ej. Sala de reuniones / enlace de Teams o Meet"></div>
+      <div class="field-row">
+        <div class="field"><label>Estado</label><select id="cap_estado">${[['programada','Programada'],['reprogramada','Reprogramada'],['realizada','Realizada'],['cancelada','Cancelada']].map(([k,l])=>`<option value="${k}" ${d.estado===k?'selected':''}>${l}</option>`).join('')}</select></div>
+        <div class="field"><label>Fecha en que se realizó</label><input type="date" id="cap_fechaRealizada" value="${esc(d.fechaRealizada)}"></div>
+      </div>`;
+  }
+  if(t==='asistencia'){
+    const people = p.people||[];
+    const inAreas = people.filter(x=> (x.areas||[]).some(k=> (d.areas||[]).includes(k)) || (d.areas||[]).some(k=>{ const a=findArea(p,k); return a && (a.responsableId===x.id || a.responsable2Id===x.id); }));
+    const done = d.estado==='realizada';
+    const as = capAsis(d);
+    body.innerHTML = `
+      <div class="cap-conv-bar">
+        <button class="add-btn ghost sm" onclick="capConvAreas()">Convocar a las personas de las áreas seleccionadas (${inAreas.length})</button>
+        <button class="add-btn ghost sm" onclick="capConvAll(true)">Convocar a todos</button>
+        ${done? `<button class="add-btn ghost sm" onclick="capAllAttended()">Todos asistieron</button>` : ''}
+      </div>
+      ${!done? `<div class="cap-info">Marca a las personas <b>convocadas</b>. Cuando la capacitación se realice, cambia el estado a <b>Realizada</b> y marca quiénes <b>asistieron</b>.</div>` : `<div class="cap-info ok">Capacitación realizada: marca quiénes asistieron. <b>${as.a}/${as.conv}</b> asistentes${as.conv? ` · <b>${as.pct}%</b>`:''}</div>`}
+      <div class="cap-people">
+        ${people.length? people.map(x=>{ const conv = (d.convocados||[]).includes(x.id); const asis = (d.asistentes||[]).includes(x.id); return `
+          <div class="cp-row ${conv?'conv':''}">
+            ${avatar(x)}<div class="mt-li-t"><b>${esc(x.name)}</b><small>${esc(x.role||'')}${x.team==='olati'?' · OLATI':''}</small></div>
+            <label class="cp-tg"><input type="checkbox" ${conv?'checked':''} onchange="capToggle('convocados','${x.id}', this.checked)"> Convocado</label>
+            ${done? `<label class="cp-tg asis ${conv?'':'dis'}"><input type="checkbox" ${asis?'checked':''} ${conv?'':'disabled'} onchange="capToggle('asistentes','${x.id}', this.checked)"> Asistió</label>` : ''}
+          </div>`; }).join('') : '<div class="mt-empty">Primero registra personas en <b>Personas</b>.</div>'}
+      </div>
+      <div class="field-row" style="margin-top:12px;">
+        <div class="field"><label>Asistentes externos / no registrados</label><input type="number" min="0" id="cap_externos" value="${esc(d.externos||0)}"></div>
+        <div class="field"><label>Eficacia / nota de evaluación (%)</label><input type="number" min="0" max="100" id="cap_eficacia" value="${esc(d.eficacia)}" placeholder="Ej. 85"></div>
+      </div>`;
+  }
+  if(t==='registros'){
+    body.innerHTML = `
+      <div class="cap-info">Control de los registros que respaldan la capacitación (útil para auditorías).</div>
+      <div class="cap-regs">${CAP_REG.map(([k,l])=>`<label class="reg-item ${(d.registros||{})[k]?'on':''}"><input type="checkbox" id="cap_r_${k}" ${(d.registros||{})[k]?'checked':''} onchange="this.parentElement.classList.toggle('on', this.checked)"><span class="ri-box">✓</span><span>${l}</span></label>`).join('')}</div>
+      <div class="field" style="margin-top:14px;"><label>Enlace a las evidencias (Drive, OneDrive, SharePoint…)</label><input id="cap_evidencia" value="${esc(d.evidencia)}" placeholder="https://…">
+      ${d.evidencia && /^https?:\/\//.test(d.evidencia)? `<a class="ev-link" href="${esc(d.evidencia)}" target="_blank" rel="noopener">Abrir evidencias ↗</a>` : ''}</div>`;
+  }
+  if(t==='comentarios'){
+    const coms = (d.comentarios||[]).slice().sort((a,b)=> (b.fecha||'').localeCompare(a.fecha||''));
+    body.innerHTML = `
+      <div class="nc-add">
+        <textarea id="cap_com" rows="3" placeholder="Escribe un comentario: acuerdos, observaciones, temas pendientes…"></textarea>
+        <div class="nc-row"><input id="cap_com_autor" placeholder="Autor" value="${esc(lastAuthor())}"><button type="button" onclick="capAddComment()">Agregar comentario</button></div>
+      </div>
+      <div class="nc-list">${coms.length? coms.map(cm=>`
+        <div class="nc-item"><div class="nc-meta"><b>${esc(cm.autor||'—')}</b><span>${fmtDate((cm.fecha||'').slice(0,10))} ${(cm.fecha||'').slice(11,16)}</span>
+          <div class="nc-act"><button title="Eliminar" onclick="capDelComment('${cm.id}')">✕</button></div></div>
+          <div class="nc-text">${esc(cm.texto).replace(/\n/g,'<br>')}</div></div>`).join('') : '<div class="nc-empty">Sin comentarios todavía.</div>'}</div>
+      ${capCtx.isNew? '<div class="cap-info">Los comentarios se guardan al presionar <b>Guardar</b>.</div>' : ''}`;
+  }
+}
+function capToggle(list, id, on){
+  const d = capCtx.draft; d[list] = d[list]||[];
+  if(on && !d[list].includes(id)) d[list].push(id);
+  if(!on) d[list] = d[list].filter(x=>x!==id);
+  if(list==='convocados' && !on) d.asistentes = (d.asistentes||[]).filter(x=>x!==id);
+  capCollect(); renderCapModal();
+}
+function capConvAreas(){
+  capCollect();
+  const p = findProject(capCtx.projectId); const d = capCtx.draft;
+  (p.people||[]).forEach(x=>{
+    const inA = (x.areas||[]).some(k=> (d.areas||[]).includes(k)) || (d.areas||[]).some(k=>{ const a=findArea(p,k); return a && (a.responsableId===x.id || a.responsable2Id===x.id); });
+    if(inA && !(d.convocados||[]).includes(x.id)) (d.convocados = d.convocados||[]).push(x.id);
+  });
+  if(!(d.areas||[]).length) alert('Primero elige las áreas en la pestaña "Datos".');
+  renderCapModal();
+}
+function capConvAll(){ capCollect(); const p = findProject(capCtx.projectId); capCtx.draft.convocados = (p.people||[]).map(x=>x.id); renderCapModal(); }
+function capAllAttended(){ capCollect(); capCtx.draft.asistentes = [...(capCtx.draft.convocados||[])]; renderCapModal(); }
+function capAddComment(){
+  const texto = document.getElementById('cap_com').value.trim(); if(!texto) return;
+  const autor = document.getElementById('cap_com_autor').value.trim(); setLastAuthor(autor);
+  const cm = {id:uid(), fecha:new Date().toISOString(), autor, texto};
+  capCtx.draft.comentarios = [...(capCtx.draft.comentarios||[]), cm];
+  if(!capCtx.isNew){
+    const {projectId, capId} = capCtx;
+    runMutation(fresh=>{ const p=findProject(projectId,fresh); const c=p&&(p.capacitaciones||[]).find(x=>x.id===capId); if(c){ c.comentarios = [...(c.comentarios||[]), cm]; } });
+  }
+  renderCapModal();
+}
+function capDelComment(id){
+  if(!confirm('¿Eliminar este comentario?')) return;
+  capCtx.draft.comentarios = (capCtx.draft.comentarios||[]).filter(x=>x.id!==id);
+  if(!capCtx.isNew){
+    const {projectId, capId} = capCtx;
+    runMutation(fresh=>{ const p=findProject(projectId,fresh); const c=p&&(p.capacitaciones||[]).find(x=>x.id===capId); if(c) c.comentarios = (c.comentarios||[]).filter(x=>x.id!==id); });
+  }
+  renderCapModal();
+}
+function saveCap(){
+  capCollect();
+  const d = capCtx.draft;
+  if(!d.tema){ capCtx.tab='datos'; renderCapModal(); alert('Escribe el tema de la capacitación.'); return; }
+  if(d.estado==='realizada' && !d.fechaRealizada) d.fechaRealizada = d.fecha || todayISO();
+  const {projectId, capId} = capCtx;
+  const payload = JSON.parse(JSON.stringify(d));
+  delete payload.comentarios;
+  runMutation(fresh=>{
+    const p = findProject(projectId, fresh); if(!p) return;
+    if(!p.capacitaciones) p.capacitaciones = [];
+    const idx = p.capacitaciones.findIndex(x=>x.id===payload.id);
+    if(idx>-1) p.capacitaciones[idx] = {...p.capacitaciones[idx], ...payload};
+    else p.capacitaciones.push({...payload, comentarios: d.comentarios||[]});
+  });
+  closeModal('overlayCap');
+}
+function deleteCap(){
+  if(!confirm('¿Eliminar esta capacitación y todos sus registros?')) return;
+  const {projectId, capId} = capCtx;
+  runMutation(fresh=>{ const p = findProject(projectId, fresh); if(p) p.capacitaciones = (p.capacitaciones||[]).filter(x=>x.id!==capId); });
+  closeModal('overlayCap');
+}
+
+
+/* =====================================================================
+   CRONOGRAMA (GANTT) V3 · editor visual
+   project.gantt = { updatedAt, source, tasks:[{ id, name, level(1..4), edt, start, end, pct, milestone, areas[], resp, deps[], notes, predecessors(legacy) }] }
+   El orden del arreglo = orden visual (árbol aplanado). Las fases (tareas con hijas) se calculan solas.
+   ===================================================================== */
+function gTasks(p){
+  const ts = (p.gantt && p.gantt.tasks) || [];
+  // fechas de MS Project vienen con hora ("2026-06-01T08:00:00"): se usan solo como fecha
+  ts.forEach(t=>{ if(t.start && t.start.length>10) t.start = t.start.slice(0,10); if(t.end && t.end.length>10) t.end = t.end.slice(0,10); });
+  return ts;
+}
+function gHasKids(tasks, i){ return !!(tasks[i+1] && tasks[i+1].level > tasks[i].level); }
+function gBlockEnd(tasks, i){ let j=i+1; while(j<tasks.length && tasks[j].level > tasks[i].level) j++; return j; }
+function gDur(t){ if(!t.start || !t.end) return 1; return Math.max(1, dDiff(t.start, t.end)+1); }
+function gKey(t){ return (t.edt? t.edt+' ' : '') + t.name; }
+function gPlanned(t){
+  if(!t.start || !t.end) return null;
+  const hoy = todayISO();
+  if(hoy < t.start) return 0;
+  if(hoy >= t.end) return 100;
+  return Math.round((dDiff(t.start, hoy)+1) / gDur(t) * 100);
+}
+/* Áreas efectivas: las de la tarea + las heredadas de sus fases */
+function gLeafInfo(p){
+  const tasks = gTasks(p); const tags = p.ganttAreaTags || {};
+  const stack = []; const out = [];
+  tasks.forEach((t,i)=>{
+    while(stack.length && stack[stack.length-1].level >= t.level) stack.pop();
+    const own = Array.isArray(t.areas)? t.areas : (tags[gKey(t)]||[]);
+    const eff = new Set([...own, ...(stack.length? stack[stack.length-1].eff : [])]);
+    stack.push({level:t.level, eff:[...eff]});
+    if(!gHasKids(tasks, i)) out.push({t, eff, dur:gDur(t)});
+  });
+  return out;
+}
+function gWeighted(list, fn){ const v = list.map(x=>({v:fn(x.t), w:x.dur})).filter(x=> x.v!==null && x.v!==undefined); const W = v.reduce((s,x)=>s+x.w,0); return W? Math.round(v.reduce((s,x)=>s+x.v*x.w,0)/W) : null; }
+function ganttAvgForArea(project, areaKey){ return gWeighted(gLeafInfo(project).filter(x=>x.eff.has(areaKey)), t=> Number(t.pct)||0); }
+function ganttProposedAvgForArea(project, areaKey){ return gWeighted(gLeafInfo(project).filter(x=>x.eff.has(areaKey)), gPlanned); }
+function ganttAvgOverall(project){
+  const leaves = gLeafInfo(project); if(!leaves.length) return null;
+  const tagged = leaves.filter(x=> x.eff.size);
+  return gWeighted(tagged.length? tagged : leaves, t=> Number(t.pct)||0);
+}
+function ganttPlannedOverall(project){ const l = gLeafInfo(project); return l.length? gWeighted(l, gPlanned) : null; }
+function gLinkedActs(p, t){ const key = gKey(t); return allActivitiesFlat(p).filter(a=> a.ganttTaskId? a.ganttTaskId===t.id : (a.ganttPhase && a.ganttPhase.trim()===key.trim())); }
+function ganttCrossCheck(project, taskKey){
+  const t = gTasks(project).find(x=> gKey(x)===taskKey) ; if(!t) return null;
+  const linked = gLinkedActs(project, t); if(!linked.length) return null;
+  const done = linked.filter(a=> !!a.fechaCumplida).length;
+  return {total:linked.length, cumplidos:done, pct:Math.round(done/linked.length*100)};
+}
+
+/* Se ejecuta dentro de cada guardado del Gantt: migra datos antiguos, renumera EDT y calcula fases */
+function normalizeGantt(p){
+  if(!p.gantt || !Array.isArray(p.gantt.tasks)) return;
+  const tasks = p.gantt.tasks; const tags = p.ganttAreaTags || {};
+  tasks.forEach(t=>{
+    if(!t.id) t.id = 'g'+uid();
+    if(!Array.isArray(t.areas)) t.areas = tags[gKey(t)] ? [...tags[gKey(t)]] : [];
+    if(t.start) t.start = String(t.start).slice(0,10);
+    if(t.end) t.end = String(t.end).slice(0,10);
+    t.level = Math.max(1, Math.min(6, parseInt(t.level,10)||1));
+    t.pct = Math.max(0, Math.min(100, Math.round(Number(t.pct)||0)));
+  });
+  // vínculos antiguos actividad → fase (por texto) pasan a usar el id de la tarea
+  const byKey = {}; tasks.forEach(t=> byKey[gKey(t).trim()] = t.id);
+  p.areas.forEach(a=> a.activities.forEach(x=>{ if(x.ganttPhase && !x.ganttTaskId && byKey[x.ganttPhase.trim()]) x.ganttTaskId = byKey[x.ganttPhase.trim()]; }));
+  // niveles consecutivos
+  for(let i=0;i<tasks.length;i++){ const prev = i? tasks[i-1].level : 0; if(tasks[i].level > prev+1) tasks[i].level = prev+1; }
+  // EDT
+  const cnt = [];
+  tasks.forEach(t=>{ cnt.length = t.level; cnt[t.level-1] = (cnt[t.level-1]||0)+1; for(let k=0;k<t.level-1;k++) if(!cnt[k]) cnt[k]=1; t.edt = cnt.slice(0,t.level).join('.'); });
+  // fases: fechas y % calculados desde sus tareas
+  for(let i=tasks.length-1;i>=0;i--){
+    if(!gHasKids(tasks,i)) continue;
+    const kids = []; const end = gBlockEnd(tasks,i);
+    for(let j=i+1;j<end;j++) if(tasks[j].level===tasks[i].level+1) kids.push(tasks[j]);
+    const st = kids.map(k=>k.start).filter(Boolean).sort(), en = kids.map(k=>k.end).filter(Boolean).sort();
+    if(st.length) tasks[i].start = st[0];
+    if(en.length) tasks[i].end = en[en.length-1];
+    const W = kids.reduce((s,k)=>s+gDur(k),0);
+    tasks[i].pct = W? Math.round(kids.reduce((s,k)=> s+(Number(k.pct)||0)*gDur(k),0)/W) : 0;
+    tasks[i].milestone = false;
+  }
+  p.gantt.updatedAt = new Date().toISOString();
+}
+function ganttMutate(projectId, fn){
+  return runMutation(fresh=>{
+    const p = findProject(projectId, fresh); if(!p) return;
+    if(!p.gantt) p.gantt = {updatedAt:new Date().toISOString(), source:'manual', tasks:[]};
+    if(!Array.isArray(p.gantt.tasks)) p.gantt.tasks = [];
+    fn(p, p.gantt.tasks);
+    normalizeGantt(p);
+  });
+}
+
+/* ---------- Vista ---------- */
+window.__gz = window.__gz || 'semanas';
+window.__gCollapsed = window.__gCollapsed || {};
+const G_PXD = {dias:30, semanas:13, meses:4};
+function gLeftW(){ return window.innerWidth<=760? 300 : 600; }
+function renderGanttView(p){
+  const el = document.getElementById(`view-${p.id}-__gantt`);
+  if(!el) return;
+  const tasks = gTasks(p);
+  if(!tasks.length){
+    el.innerHTML = `
+      <div class="view-head"><div><h3 class="vh">Cronograma del proyecto</h3><p>Planifica las fases y tareas del servicio, asígnalas a cada área y registra su avance.</p></div></div>
+      <div class="g-start">
+        <h4>¿Cómo quieres empezar?</h4>
+        <div class="gs-opts">
+          <button class="gs-opt rec" onclick="ganttUseTemplate('${p.id}')"><span class="gs-ico">✨</span><b>Usar plantilla ISO</b><small>Crea automáticamente las 6 fases típicas de una implementación (diagnóstico → certificación) repartidas entre la fecha de inicio y fin del proyecto. Luego solo ajustas.</small><em>Recomendado</em></button>
+          <button class="gs-opt" onclick="openGanttTaskModal('${p.id}', null, {tipo:'fase'})"><span class="gs-ico">✏️</span><b>Empezar desde cero</b><small>Crea tu primera fase y agrega tareas e hitos con un clic.</small></button>
+          <label class="gs-opt"><span class="gs-ico">📥</span><b>Importar de MS Project</b><small>Sube el archivo .xml (en MS Project: Archivo → Guardar como → XML).</small><input type="file" accept=".xml" style="display:none" onchange="ganttImportFile('${p.id}', this)"></label>
+        </div>
+      </div>`;
+    return;
+  }
+  const zoom = window.__gz, pxd = G_PXD[zoom];
+  const hoy = todayISO();
+  const starts = tasks.map(t=>t.start).filter(Boolean).concat([p.fechaInicio, hoy].filter(Boolean)).sort();
+  const ends = tasks.map(t=>t.end).filter(Boolean).concat([p.fechaLimite, hoy].filter(Boolean)).sort();
+  let min = starts[0], max = ends[ends.length-1];
+  min = zoom==='meses'? min.slice(0,8)+'01' : dAdd(min, -((dParse(min).getDay()+6)%7) - 7);
+  max = dAdd(max, zoom==='meses'? 45 : 21);
+  const days = dDiff(min, max)+1, W = days*pxd;
+  const X = iso => dDiff(min, iso)*pxd;
+
+  // encabezado de tiempo
+  let top = '', bottom = '', lines = '';
+  const d0 = dParse(min);
+  let cur = new Date(d0.getFullYear(), d0.getMonth(), 1);
+  while(isoOf(cur) <= max){
+    const ms = isoOf(cur) < min ? min : isoOf(cur);
+    const next = new Date(cur.getFullYear(), cur.getMonth()+1, 1);
+    const me = isoOf(next) > max ? dAdd(max,1) : isoOf(next);
+    const x = X(ms), w = dDiff(ms, me)*pxd;
+    top += `<div class="gh-m" style="left:${x}px;width:${w}px">${zoom==='meses'? cur.getFullYear() === new Date(next-1).getFullYear() && cur.getMonth()===0 || isoOf(cur)<=min ? cur.getFullYear() : '' : MONTH_NAMES[cur.getMonth()]+' '+cur.getFullYear()}</div>`;
+    if(zoom==='meses') bottom += `<div class="gh-u" style="left:${x}px;width:${w}px">${MONTH_NAMES[cur.getMonth()].slice(0,3)}</div>`;
+    lines += `<div class="gl m" style="left:${x}px"></div>`;
+    cur = next;
+  }
+  if(zoom==='meses'){ top = ''; let y = d0.getFullYear(); while(true){ const ys = `${y}-01-01` < min ? min : `${y}-01-01`; if(ys > max) break; const ye = `${y+1}-01-01` > max ? dAdd(max,1) : `${y+1}-01-01`; top += `<div class="gh-m" style="left:${X(ys)}px;width:${dDiff(ys,ye)*pxd}px">${y}</div>`; y++; } }
+  if(zoom==='semanas'){ for(let d=min; d<=max; d=dAdd(d,7)){ bottom += `<div class="gh-u" style="left:${X(d)}px;width:${7*pxd}px">${dParse(d).getDate()}</div>`; lines += `<div class="gl" style="left:${X(d)}px"></div>`; } }
+  if(zoom==='dias'){ for(let d=min; d<=max; d=dAdd(d,1)){ const wd = dParse(d).getDay(); bottom += `<div class="gh-u ${wd===0||wd===6?'we':''}" style="left:${X(d)}px;width:${pxd}px">${dParse(d).getDate()}<small>${'DLMMJVS'[wd]}</small></div>`; if(wd===0||wd===6) lines += `<div class="gl we" style="left:${X(d)}px;width:${pxd}px"></div>`; else lines += `<div class="gl" style="left:${X(d)}px"></div>`; } }
+  const todayLine = (hoy>=min && hoy<=max)? `<div class="g-today" style="left:${X(hoy)+pxd/2}px"><span>Hoy</span></div>` : '';
+  const projEnd = (p.fechaLimite && p.fechaLimite>=min && p.fechaLimite<=max)? `<div class="g-pend" style="left:${X(p.fechaLimite)+pxd}px" title="Fecha límite del proyecto: ${fmtDate(p.fechaLimite)}"><span>Fin del proyecto</span></div>` : '';
+
+  // filas visibles
+  const rows = []; let hideUntil = -1;
+  tasks.forEach((t,i)=>{
+    if(i < hideUntil) return;
+    rows.push(i);
+    if(gHasKids(tasks,i) && window.__gCollapsed[t.id]) hideUntil = gBlockEnd(tasks,i);
+  });
+  const real = ganttAvgOverall(p), plan = ganttPlannedOverall(p);
+  const leaves = gLeafInfo(p);
+  const late = leaves.filter(x=> !x.t.milestone && (Number(x.t.pct)||0) < 100 && gPlanned(x.t)!==null && gPlanned(x.t) - (Number(x.t.pct)||0) >= 15);
+  const hitos = tasks.filter(t=> t.milestone && t.end && t.end>=hoy && dDiff(hoy,t.end)<=30 && (Number(t.pct)||0)<100);
+  const dev = (real!==null && plan!==null)? real-plan : null;
+
+  const rowHtml = rows.map(i=>{
+    const t = tasks[i]; const kids = gHasKids(tasks,i);
+    const pct = Number(t.pct)||0; const pl = gPlanned(t);
+    const isLate = !kids && !t.milestone && pct<100 && pl!==null && pl-pct>=15;
+    const areaObjs = (t.areas||[]).map(k=> findArea(p,k)).filter(Boolean);
+    const col = areaObjs[0]? areaObjs[0].color : '#1487c4';
+    const resp = t.resp? personById(p, t.resp) : null;
+    const links = gLinkedActs(p, t).length;
+    let bar = '';
+    if(t.start && t.end){
+      const x = X(t.start), w = Math.max(pxd, gDur(t)*pxd);
+      const tip = `${t.name}\n${fmtDate(t.start)} → ${fmtDate(t.end)} (${gDur(t)} días)\nAvance real: ${pct}%${pl!==null? ' · planificado hoy: '+pl+'%':''}${(t.predecessors||[]).length? '\nDepende de: '+t.predecessors.join(', '):''}`;
+      if(t.milestone){
+        bar = `<div class="gt-bar ms ${pct>=100?'done':''}" style="left:${X(t.end)+pxd/2-9}px" title="${esc(tip)}" onpointerdown="gBarDown(event,'${p.id}','${t.id}','move')"><i></i><span class="gt-lbl out">${esc(t.name)}</span></div>`;
+      } else if(kids){
+        bar = `<div class="gt-bar ph" style="left:${x}px;width:${w}px;--bc:${col}" title="${esc(tip)}" onpointerdown="gBarDown(event,'${p.id}','${t.id}','move')"><span class="gt-fill" style="width:${pct}%"></span><span class="gt-lbl out" style="left:${w+8}px">${pct}%</span></div>`;
+      } else {
+        const inside = w > 54;
+        bar = `<div class="gt-bar tk ${pct>=100?'done':''} ${isLate?'late':''}" style="left:${x}px;width:${w}px;--bc:${col}" title="${esc(tip)}" onpointerdown="gBarDown(event,'${p.id}','${t.id}','move')">
+          <span class="gt-fill" style="width:${pct}%"></span>
+          <span class="gt-h l" onpointerdown="gBarDown(event,'${p.id}','${t.id}','l')"></span><span class="gt-h r" onpointerdown="gBarDown(event,'${p.id}','${t.id}','r')"></span>
+          <span class="gt-lbl ${inside?'':'out'}" ${inside?'':`style="left:${w+8}px"`}>${inside? pct+'%' : esc(t.name)+' · '+pct+'%'}</span>
+          ${pl!==null && pl>0 && pl<100 && !t.milestone? `<span class="gt-plan" style="left:${pl}%" title="Avance planificado a hoy: ${pl}%"></span>` : ''}</div>`;
+      }
+    }
+    return `<div class="gt-row lv${Math.min(t.level,4)} ${kids?'is-ph':''} ${isLate?'is-late':''}">
+      <div class="gt-left">
+        <span class="gc wbs">${t.edt||''}</span>
+        <span class="gc name" style="padding-left:${(t.level-1)*16+4}px">
+          ${kids? `<button class="g-car" onclick="gToggle('${t.id}')">${window.__gCollapsed[t.id]?'▸':'▾'}</button>` : `<span class="g-car sp">${t.milestone?'◆':'•'}</span>`}
+          <span class="g-nm" onclick="openGanttTaskModal('${p.id}','${t.id}')" title="${esc(t.name)}">${esc(t.name)}</span>
+          ${links? `<span class="g-link" title="${links} actividad(es) vinculada(s)">🔗${links}</span>` : ''}
+          ${isLate? '<span class="g-late" title="Atrasada respecto al plan">Atrasada</span>' : ''}
+          <span class="g-acts">
+            ${t.level<4 && !t.milestone? `<button title="Agregar tarea dentro" onclick="openGanttTaskModal('${p.id}', null, {parent:'${t.id}'})">＋</button>` : ''}
+            <button title="Subir" onclick="gMove('${p.id}','${t.id}',-1)">↑</button><button title="Bajar" onclick="gMove('${p.id}','${t.id}',1)">↓</button>
+            <button title="Eliminar" onclick="gDelete('${p.id}','${t.id}')">🗑</button>
+          </span>
+        </span>
+        <span class="gc areas">${areaObjs.slice(0,3).map(a=>`<i style="background:${a.color}" title="${esc(a.label)}"></i>`).join('')}${areaObjs.length>3?`<small>+${areaObjs.length-3}</small>`:''}</span>
+        <span class="gc resp">${resp? avatar(resp,'sm') : ''}</span>
+        <span class="gc dt">${t.start? fmtDate(t.start).slice(0,6)+fmtDate(t.start).slice(8) : '—'}</span>
+        <span class="gc dt">${t.end? fmtDate(t.end).slice(0,6)+fmtDate(t.end).slice(8) : '—'}</span>
+        <span class="gc pct">${kids? `<b>${pct}%</b>` : `<button class="g-pct" style="--pv:${pct}%" onclick="openPctPicker(event,{value:${pct}, title:'Avance de la tarea'}, v=> gSetPct('${p.id}','${t.id}', v))"><span>${pct}%</span></button>`}</span>
+      </div>
+      <div class="gt-right" style="width:${W}px">${bar}</div>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="view-head">
+      <div><h3 class="vh">Cronograma del proyecto</h3><p>Arrastra las barras para mover fechas, estira sus bordes para cambiar la duración y haz clic en una tarea para editarla.</p></div>
+      <div class="g-addbtns">
+        <button class="add-btn" onclick="openGanttTaskModal('${p.id}', null, {tipo:'fase'})">＋ Fase</button>
+        <button class="add-btn ghost" onclick="openGanttTaskModal('${p.id}', null, {tipo:'tarea'})">＋ Tarea</button>
+        <button class="add-btn ghost" onclick="openGanttTaskModal('${p.id}', null, {tipo:'hito'})">◆ Hito</button>
+      </div>
+    </div>
+    <div class="g-stats">
+      <div class="gst"><span>Avance real</span><b style="color:${pctColor(real)}">${real===null?'—':real+'%'}</b><div class="mp-bar"><span style="width:${real||0}%;background:${pctColor(real)}"></span></div></div>
+      <div class="gst"><span>Avance planificado a hoy</span><b>${plan===null?'—':plan+'%'}</b><div class="mp-bar"><span style="width:${plan||0}%;background:#94a3b8"></span></div></div>
+      <div class="gst"><span>Desviación</span><b style="color:${dev===null?'#64748b':dev>=0?'#178a4c':dev>=-10?'#c17d0e':'#c22b2b'}">${dev===null?'—':(dev>0?'+':'')+dev+' pts'}</b><small>${dev===null?'':dev>=0?'Al día o adelantado':'Por debajo del plan'}</small></div>
+      <div class="gst"><span>Tareas atrasadas</span><b style="color:${late.length?'#c22b2b':'#178a4c'}">${late.length}</b><small>${leaves.length} tareas en total</small></div>
+      <div class="gst"><span>Hitos próximos (30 días)</span><b style="color:#7c3aed">${hitos.length}</b><small>${hitos.slice(0,2).map(h=>esc(h.name)+' · '+fmtDate(h.end)).join('<br>')}</small></div>
+    </div>
+    <div class="g-toolbar">
+      <div class="seg">${[['dias','Días'],['semanas','Semanas'],['meses','Meses']].map(([k,l])=>`<button class="${zoom===k?'on':''}" onclick="window.__gz='${k}'; renderAll(); setTimeout(()=>gScrollToday('${p.id}'),30);">${l}</button>`).join('')}</div>
+      <button class="tb-btn" onclick="gScrollToday('${p.id}')">📍 Hoy</button>
+      <button class="tb-btn" onclick="gCollapseAll('${p.id}', true)">Contraer fases</button>
+      <button class="tb-btn" onclick="gCollapseAll('${p.id}', false)">Expandir todo</button>
+      <span class="spacer"></span>
+      <div class="g-legend"><span><i class="lg-tk"></i>Tarea</span><span><i class="lg-ph"></i>Fase</span><span><i class="lg-ms"></i>Hito</span><span><i class="lg-pl"></i>Plan a hoy</span><span><i class="lg-late"></i>Atrasada</span></div>
+      <div class="tb-menu">
+        <button class="tb-btn" onclick="this.parentElement.classList.toggle('open'); event.stopPropagation();">⋯ Más opciones</button>
+        <div class="tb-drop" onclick="this.parentElement.classList.remove('open')">
+          <label>📥 Importar de MS Project (.xml)<input type="file" accept=".xml" style="display:none" onchange="ganttImportFile('${p.id}', this)"></label>
+          <button onclick="ganttExportCSV('${p.id}')">📊 Exportar a Excel (.csv)</button>
+          <button onclick="ganttUseTemplate('${p.id}')">✨ Agregar fases de plantilla ISO</button>
+          <button class="danger" onclick="ganttClear('${p.id}')">🗑 Borrar todo el cronograma</button>
+        </div>
+      </div>
+    </div>
+    <div class="gt-scroll" id="gtScroll-${p.id}">
+      <div class="gt-canvas" style="width:${gLeftW()+W}px">
+        <div class="gt-head">
+          <div class="gt-left gh"><span class="gc wbs">EDT</span><span class="gc name">Fase / tarea</span><span class="gc areas">Áreas</span><span class="gc resp">Resp.</span><span class="gc dt">Inicio</span><span class="gc dt">Fin</span><span class="gc pct">Avance</span></div>
+          <div class="gt-right gh" style="width:${W}px"><div class="gh-top">${top}</div><div class="gh-bot">${bottom}</div></div>
+        </div>
+        <div class="gt-body">
+          <div class="gt-lines" style="left:${gLeftW()}px;width:${W}px">${lines}${todayLine}${projEnd}</div>
+          ${rowHtml}
+          <div class="gt-row add-row"><div class="gt-left"><button class="g-addrow" onclick="openGanttTaskModal('${p.id}', null, {tipo:'tarea'})">＋ Agregar tarea</button></div><div class="gt-right" style="width:${W}px"></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint-line">💡 Las fases calculan solas sus fechas y su % a partir de las tareas que contienen. Las áreas que asignes a una fase se aplican a todas sus tareas, y alimentan el "% Avance del Gantt" de cada área.</p>
+  `;
+  window.__gGeom = {projectId:p.id, min, pxd};
+  if(!window.__gScrolled || window.__gScrolled!==p.id+zoom){ window.__gScrolled = p.id+zoom; setTimeout(()=> gScrollToday(p.id), 30); }
+}
+function gScrollToday(projectId){
+  const sc = document.getElementById('gtScroll-'+projectId); const g = window.__gGeom; if(!sc || !g) return;
+  sc.scrollTo({left: Math.max(0, dDiff(g.min, todayISO())*g.pxd - 220), behavior:'smooth'});
+}
+function gToggle(id){ window.__gCollapsed[id] = !window.__gCollapsed[id]; renderAll(); }
+function gCollapseAll(projectId, on){ const tasks = gTasks(findProject(projectId)); window.__gCollapsed = {}; if(on) tasks.forEach((t,i)=>{ if(gHasKids(tasks,i)) window.__gCollapsed[t.id] = true; }); renderAll(); }
+document.addEventListener('click', ()=> document.querySelectorAll('.tb-menu.open').forEach(m=>m.classList.remove('open')));
+
+/* ---------- Arrastrar barras ---------- */
+function gBarDown(ev, projectId, taskId, mode){
+  if(ev.button!==0) return;
+  ev.stopPropagation(); ev.preventDefault();
+  const bar = ev.target.closest('.gt-bar'); const g = window.__gGeom; if(!bar || !g) return;
+  const p = findProject(projectId); const tasks = gTasks(p); const i = tasks.findIndex(t=>t.id===taskId); const t = tasks[i];
+  const isPh = gHasKids(tasks, i);
+  if(isPh && mode!=='move') return;
+  const x0 = ev.clientX, L = bar.offsetLeft, Wd = bar.offsetWidth;
+  let dd = 0, moved = false;
+  const tip = document.createElement('div'); tip.className = 'g-dragtip'; document.body.appendChild(tip);
+  bar.setPointerCapture && bar.setPointerCapture(ev.pointerId);
+  const label = ()=>{
+    const s = mode==='r'? t.start : dAdd(t.start, dd), e = mode==='l'? t.end : dAdd(t.end, dd);
+    if(t.milestone) return `◆ ${fmtDate(dAdd(t.end,dd))}`;
+    return `${fmtDate(s)} → ${fmtDate(e)} · ${Math.max(1,dDiff(s,e)+1)} días`;
+  };
+  const move = e=>{
+    const dx = e.clientX - x0; if(Math.abs(dx)>3) moved = true; if(!moved) return;
+    dd = Math.round(dx / g.pxd);
+    if(mode==='move') bar.style.left = (L + dd*g.pxd)+'px';
+    if(mode==='r'){ dd = Math.max(dd, -(gDur(t)-1)); bar.style.width = Math.max(g.pxd, Wd + dd*g.pxd)+'px'; }
+    if(mode==='l'){ dd = Math.min(dd, gDur(t)-1); bar.style.left = (L + dd*g.pxd)+'px'; bar.style.width = Math.max(g.pxd, Wd - dd*g.pxd)+'px'; }
+    bar.classList.add('dragging');
+    tip.textContent = label(); tip.style.left = (e.clientX+14)+'px'; tip.style.top = (e.clientY-34)+'px'; tip.style.display = 'block';
+  };
+  const up = ()=>{
+    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); tip.remove();
+    if(!moved){ openGanttTaskModal(projectId, taskId); return; }
+    if(!dd){ renderAll(); return; }
+    ganttMutate(projectId, (pp, ts)=>{
+      const k = ts.findIndex(x=>x.id===taskId); if(k<0) return; const tk = ts[k];
+      if(mode==='move'){
+        const end = gBlockEnd(ts, k);
+        for(let j=k;j<end;j++){ if(ts[j].start) ts[j].start = dAdd(ts[j].start, dd); if(ts[j].end) ts[j].end = dAdd(ts[j].end, dd); }
+      }
+      if(mode==='r') tk.end = dAdd(tk.end, dd);
+      if(mode==='l') tk.start = dAdd(tk.start, dd);
+    });
+  };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+}
+
+/* ---------- Operaciones ---------- */
+function gSetPct(projectId, taskId, v){ ganttMutate(projectId, (p, ts)=>{ const t = ts.find(x=>x.id===taskId); if(t) t.pct = v===null? 0 : v; }); }
+function gMove(projectId, taskId, dir){
+  ganttMutate(projectId, (p, ts)=>{
+    const i = ts.findIndex(x=>x.id===taskId); if(i<0) return;
+    const lvl = ts[i].level, end = gBlockEnd(ts, i);
+    if(dir<0){
+      let j = i-1; while(j>=0 && ts[j].level > lvl) j--;
+      if(j<0 || ts[j].level !== lvl) return;
+      const block = ts.splice(i, end-i); ts.splice(j, 0, ...block);
+    } else {
+      if(end>=ts.length || ts[end].level !== lvl) return;
+      const nEnd = gBlockEnd(ts, end);
+      const next = ts.splice(end, nEnd-end); ts.splice(i, 0, ...next);
+    }
+  });
+}
+function gDelete(projectId, taskId){
+  const p = findProject(projectId); const ts = gTasks(p); const i = ts.findIndex(x=>x.id===taskId);
+  const n = gBlockEnd(ts, i) - i;
+  if(!confirm(n>1? `¿Eliminar "${ts[i].name}" y las ${n-1} tarea(s) que contiene?` : `¿Eliminar "${ts[i].name}"?`)) return;
+  ganttMutate(projectId, (pp, t)=>{ const k = t.findIndex(x=>x.id===taskId); if(k>-1) t.splice(k, gBlockEnd(t,k)-k); });
+}
+function ganttClear(projectId){
+  if(!confirm('¿Borrar TODO el cronograma de este proyecto?')) return;
+  if(!confirm('Esta acción no se puede deshacer. ¿Seguro?')) return;
+  runMutation(fresh=>{ const p = findProject(projectId, fresh); if(p){ p.gantt = {updatedAt:new Date().toISOString(), source:'manual', tasks:[]}; } });
+}
+
+/* ---------- Plantilla ISO ---------- */
+function ganttUseTemplate(projectId){
+  const p = findProject(projectId);
+  if(gTasks(p).length && !confirm('Se agregarán las fases de la plantilla al final del cronograma actual. ¿Continuar?')) return;
+  let s = p.fechaInicio || todayISO();
+  let e = p.fechaLimite && p.fechaLimite > s ? p.fechaLimite : dAdd(s, 180);
+  const total = dDiff(s, e)+1;
+  const PH = [
+    ['Diagnóstico inicial', .10, ['Reunión de inicio (kick-off)', 'Diagnóstico de brechas', '◆ Informe de diagnóstico']],
+    ['Planificación del sistema', .12, ['Contexto de la organización y partes interesadas', 'Política y objetivos', 'Riesgos, oportunidades y requisitos legales', '◆ Planificación aprobada']],
+    ['Documentación', .20, ['Elaboración de procedimientos', 'Formatos y registros', 'Revisión y aprobación de documentos', '◆ Documentación aprobada']],
+    ['Implementación', .25, ['Capacitación y sensibilización', 'Implementación de controles operacionales', 'Seguimiento de registros']],
+    ['Verificación', .15, ['Auditoría interna', 'Acciones correctivas', 'Revisión por la dirección', '◆ Sistema listo para certificar']],
+    ['Certificación', .18, ['Selección del organismo certificador', 'Auditoría de certificación etapa 1', 'Auditoría de certificación etapa 2', '◆ Certificación obtenida']]
+  ];
+  const out = []; let cursor = s;
+  PH.forEach(([name, frac, items], pi)=>{
+    const len = pi===PH.length-1 ? Math.max(1, dDiff(cursor, e)+1) : Math.max(items.length, Math.round(total*frac));
+    const pe = dAdd(cursor, len-1);
+    out.push({id:'g'+uid(), name, level:1, start:cursor, end:pe, pct:0, areas:[]});
+    const work = items.filter(x=>!x.startsWith('◆')); const per = Math.max(1, Math.floor(len / work.length));
+    let c = cursor;
+    items.forEach((it, k)=>{
+      if(it.startsWith('◆')){ out.push({id:'g'+uid(), name:it.slice(2), level:2, start:pe, end:pe, pct:0, milestone:true, areas:[]}); return; }
+      const isLast = work.indexOf(it)===work.length-1;
+      const te = isLast? pe : dAdd(c, per-1);
+      out.push({id:'g'+uid(), name:it, level:2, start:c, end:te, pct:0, areas:[]});
+      c = dAdd(te, 1);
+    });
+    cursor = dAdd(pe, 1);
+  });
+  ganttMutate(projectId, (pp, ts)=>{ ts.push(...out); });
+  showToast('Plantilla creada: ajusta las fechas arrastrando las barras');
+}
+
+/* ---------- Importar / exportar ---------- */
+async function ganttImportFile(projectId, input){
+  const file = input.files[0]; input.value = '';
+  if(!file) return;
+  try{
+    const tasks = parseGanttXML(await file.text());
+    if(!tasks.length){ alert('No se encontraron tareas en ese archivo.'); return; }
+    const p = findProject(projectId);
+    if(gTasks(p).length && !confirm(`Se reemplazará el cronograma actual por las ${tasks.length} tareas del archivo. Las áreas asignadas se conservan cuando la tarea tiene el mismo EDT y nombre. ¿Continuar?`)) return;
+    await runMutation(fresh=>{
+      const pp = findProject(projectId, fresh); if(!pp) return;
+      const old = (pp.gantt && pp.gantt.tasks) || []; const tags = pp.ganttAreaTags || {};
+      const oldByKey = {}; old.forEach(t=> oldByKey[gKey(t)] = t);
+      const idMap = {};
+      tasks.forEach(t=>{
+        t.id = 'g'+uid();
+        const o = oldByKey[gKey(t)];
+        t.areas = o? (Array.isArray(o.areas)? [...o.areas] : (tags[gKey(t)]||[])) : (tags[gKey(t)]||[]);
+        if(o){ t.resp = o.resp||''; t.notes = o.notes||''; idMap[o.id] = t.id; }
+      });
+      pp.areas.forEach(a=> a.activities.forEach(x=>{ if(x.ganttTaskId) x.ganttTaskId = idMap[x.ganttTaskId] || ''; }));
+      pp.gantt = {updatedAt:new Date().toISOString(), source:'msproject', tasks};
+      normalizeGantt(pp);
+    });
+    showToast(`${tasks.length} tareas importadas`);
+  }catch(err){ alert('No se pudo leer el archivo: '+err.message+'\nEn MS Project usa Archivo → Guardar como → XML.'); }
+}
+function ganttExportCSV(projectId){
+  const p = findProject(projectId); const ts = gTasks(p);
+  const q = v=> `"${String(v==null?'':v).replace(/"/g,'""')}"`;
+  const rows = [['EDT','Tarea','Tipo','Áreas','Responsable','Inicio','Fin','Duración (días)','% Avance real','% Planificado a hoy','Notas']];
+  ts.forEach((t,i)=> rows.push([t.edt, '   '.repeat(t.level-1)+t.name, gHasKids(ts,i)?'Fase':t.milestone?'Hito':'Tarea',
+    (t.areas||[]).map(k=>(findArea(p,k)||{}).label).filter(Boolean).join(', '), t.resp? (personById(p,t.resp)||{}).name||'' : '',
+    fmtDate(t.start), fmtDate(t.end), gDur(t), t.pct, gPlanned(t)??'', t.notes||'']));
+  const csv = '﻿' + rows.map(r=> r.map(q).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = `Cronograma_${(p.empresa||'proyecto').replace(/[^\w\-]+/g,'_')}_${todayISO()}.csv`; a.click();
+  setTimeout(()=> URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------- Modal de tarea ---------- */
+let gtCtx = {projectId:null, taskId:null};
+function openGanttTaskModal(projectId, taskId, opts){
+  opts = opts || {};
+  const p = findProject(projectId); const ts = gTasks(p);
+  const i = taskId? ts.findIndex(x=>x.id===taskId) : -1; const t = i>-1? ts[i] : null;
+  const kids = t? gHasKids(ts, i) : false;
+  gtCtx = {projectId, taskId, kids};
+  let parentId = '';
+  if(t){ for(let j=i-1;j>=0;j--) if(ts[j].level < t.level){ parentId = ts[j].id; break; } }
+  else if(opts.parent) parentId = opts.parent;
+  else if(opts.tipo!=='fase'){ for(let j=ts.length-1;j>=0;j--) if(ts[j].level===1){ parentId = ts[j].id; break; } }
+  const tipo = t? (kids? 'fase' : t.milestone? 'hito' : (t.level===1? 'fase' : 'tarea')) : (opts.tipo || 'tarea');
+  const parentTask = ts.find(x=>x.id===parentId);
+  const defStart = t? t.start : (parentTask && parentTask.end && opts.parent? parentTask.start : (ts.length? (ts.filter(x=>x.end).map(x=>x.end).sort().pop()||todayISO()) : (p.fechaInicio||todayISO())));
+  document.getElementById('gtTitle').textContent = t? 'Editar '+(tipo==='fase'?'fase':tipo==='hito'?'hito':'tarea') : 'Nueva '+(tipo==='fase'?'fase':tipo==='hito'?'hito':'tarea');
+  document.querySelectorAll('#gtTipo button').forEach(b=> b.classList.toggle('on', b.dataset.t===tipo));
+  document.getElementById('gtName').value = t? t.name : '';
+  // padre: cualquier tarea que no sea ella misma ni su descendiente
+  const excl = new Set(); if(t){ for(let j=i;j<gBlockEnd(ts,i);j++) excl.add(ts[j].id); }
+  document.getElementById('gtParent').innerHTML = `<option value="">— Nivel principal (fase) —</option>` + ts.filter(x=> !excl.has(x.id) && x.level<4 && !x.milestone).map(x=>`<option value="${x.id}" ${x.id===parentId?'selected':''}>${'  '.repeat(x.level-1)}${x.edt} ${esc(x.name)}</option>`).join('');
+  const areas = p.areas.filter(a=>a.key!=='OLATI_INTERNO');
+  document.getElementById('gtAreas').innerHTML = areas.map(a=>`<label class="cc" style="--cc:${a.color}"><input type="checkbox" class="gt-area" value="${a.key}" ${t && (t.areas||[]).includes(a.key)?'checked':''}><span>${esc(a.label)}</span></label>`).join('') || '<small class="muted">El proyecto no tiene áreas todavía.</small>';
+  document.getElementById('gtResp').innerHTML = `<option value="">— Sin responsable —</option>` + (p.people||[]).map(x=>`<option value="${x.id}" ${t && t.resp===x.id?'selected':''}>${esc(x.name)}</option>`).join('');
+  document.getElementById('gtStart').value = t? (t.start||'') : defStart;
+  document.getElementById('gtEnd').value = t? (t.end||'') : (tipo==='hito'? defStart : dAdd(defStart, 6));
+  document.getElementById('gtPct').value = t? (Number(t.pct)||0) : 0;
+  document.getElementById('gtNotes').value = t? (t.notes||'') : '';
+  document.getElementById('gtDeps').innerHTML = `<option value="">— Ninguna —</option>` + ts.filter(x=> !excl.has(x.id)).map(x=>`<option value="${x.id}" ${t && (t.deps||[]).includes(x.id)?'selected':''}>${x.edt} ${esc(x.name)}</option>`).join('');
+  const linked = t? gLinkedActs(p, t) : [];
+  document.getElementById('gtLinked').innerHTML = linked.length? `<b>🔗 ${linked.length} actividad(es) vinculada(s):</b> ${linked.slice(0,6).map(a=>esc(stripNum(a.desc))+(a.fechaCumplida?' ✓':'')).join(' · ')}${linked.length>6?' …':''}` : '';
+  document.getElementById('gtLinked').style.display = linked.length? 'block':'none';
+  document.getElementById('gtDeleteBtn').style.display = t? 'inline-block':'none';
+  gtSyncTipo(tipo);
+  gtSyncDur();
+  openModal('overlayGTask');
+  setTimeout(()=> document.getElementById('gtName').focus(), 60);
+}
+function gtSetTipo(tipo){ document.querySelectorAll('#gtTipo button').forEach(b=> b.classList.toggle('on', b.dataset.t===tipo)); gtSyncTipo(tipo); }
+function gtSyncTipo(tipo){
+  const kids = gtCtx.kids;
+  document.getElementById('gtParentField').style.display = tipo==='fase'? 'none' : 'block';
+  document.getElementById('gtEndField').style.display = tipo==='hito'? 'none' : 'block';
+  document.getElementById('gtDurField').style.display = tipo==='hito'? 'none' : 'block';
+  document.getElementById('gtStartLbl').textContent = tipo==='hito'? 'Fecha del hito' : 'Inicio';
+  const auto = kids;
+  document.getElementById('gtPctWrap').classList.toggle('auto', auto);
+  document.getElementById('gtPctAuto').style.display = auto? 'block':'none';
+  ['gtStart','gtEnd','gtDur'].forEach(id=> document.getElementById(id).disabled = auto);
+  document.getElementById('gtDatesAuto').style.display = auto? 'block':'none';
+  gtPctOut();
+}
+function gtQuick(v){ if(gtCtx.kids) return; document.getElementById('gtPct').value = v; gtPctOut(); }
+function gtPctOut(){ document.getElementById('gtPctVal').textContent = document.getElementById('gtPct').value+'%'; }
+function gtSyncDur(){ const s = document.getElementById('gtStart').value, e = document.getElementById('gtEnd').value; document.getElementById('gtDur').value = (s&&e)? Math.max(1, dDiff(s,e)+1) : ''; }
+function gtDurChanged(){ const s = document.getElementById('gtStart').value, n = parseInt(document.getElementById('gtDur').value,10); if(s && n>0) document.getElementById('gtEnd').value = dAdd(s, n-1); }
+function gtStartChanged(){
+  const tipo = document.querySelector('#gtTipo button.on').dataset.t;
+  const n = parseInt(document.getElementById('gtDur').value,10);
+  const s = document.getElementById('gtStart').value;
+  if(tipo!=='hito' && s && n>0) document.getElementById('gtEnd').value = dAdd(s, n-1);
+}
+function saveGanttTask(){
+  const {projectId, taskId} = gtCtx;
+  const tipo = document.querySelector('#gtTipo button.on').dataset.t;
+  const name = document.getElementById('gtName').value.trim();
+  if(!name){ alert('Escribe un nombre.'); return; }
+  let start = document.getElementById('gtStart').value, end = tipo==='hito'? start : document.getElementById('gtEnd').value;
+  if(!start){ alert('Indica la fecha de inicio.'); return; }
+  if(!end || end < start) end = start;
+  const parentId = tipo==='fase'? '' : document.getElementById('gtParent').value;
+  const dep = document.getElementById('gtDeps').value;
+  const data = { name, milestone: tipo==='hito', areas: Array.from(document.querySelectorAll('.gt-area:checked')).map(e=>e.value),
+    resp: document.getElementById('gtResp').value, notes: document.getElementById('gtNotes').value.trim(),
+    pct: +document.getElementById('gtPct').value, deps: dep? [dep] : [] };
+  if(!gtCtx.kids){ data.start = start; data.end = end; }
+  // dependencia: si empieza antes de que termine la tarea de la que depende, ofrecer moverla
+  const p0 = findProject(projectId); const depT = dep && gTasks(p0).find(x=>x.id===dep);
+  if(depT && depT.end && data.start && data.start <= depT.end && !gtCtx.kids){
+    if(confirm(`"${name}" empieza antes de que termine "${depT.name}" (${fmtDate(depT.end)}).\n¿Mover "${name}" para que empiece justo después?`)){
+      const dur = dDiff(data.start, data.end); data.start = dAdd(depT.end, 1); data.end = dAdd(data.start, dur);
+    }
+  }
+  const newId = 'g'+uid();
+  ganttMutate(projectId, (p, ts)=>{
+    let i = taskId? ts.findIndex(x=>x.id===taskId) : -1;
+    let block;
+    if(i>-1){ Object.assign(ts[i], data); block = ts.splice(i, gBlockEnd(ts,i)-i); }
+    else block = [{id:newId, level:1, ...data}];
+    const oldLvl = block[0].level;
+    let insertAt, newLvl;
+    const pi = parentId? ts.findIndex(x=>x.id===parentId) : -1;
+    if(pi>-1){ newLvl = ts[pi].level+1; insertAt = gBlockEnd(ts, pi); }
+    else { newLvl = 1; insertAt = (i>-1 && !parentId && oldLvl===1)? i : ts.length; }
+    if(i>-1 && pi>-1){
+      // si ya estaba dentro del mismo padre, conservar su posición
+      let j = i-1; let curParent = null; for(; j>=0; j--) if(ts[j] && ts[j].level < oldLvl){ curParent = ts[j].id; break; }
+      if(curParent===parentId && oldLvl===newLvl) insertAt = i;
+    }
+    block.forEach(b=> b.level = Math.min(6, b.level - oldLvl + newLvl));
+    ts.splice(insertAt, 0, ...block);
+  });
+  closeModal('overlayGTask');
+}
+function deleteGanttTask(){ closeModal('overlayGTask'); gDelete(gtCtx.projectId, gtCtx.taskId); }
+
+/* Compatibilidad: el botón antiguo "Gantt" abre la nueva vista */
+function openGanttModal(projectId){ goTo(projectId, '__gantt'); }
 
 </script>
 </body>
