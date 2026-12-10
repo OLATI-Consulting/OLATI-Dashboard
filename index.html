@@ -1109,6 +1109,99 @@
     .area-top{grid-template-columns:1fr 1fr;}
   }
 
+  /* =================================================================
+     V4 · Lista maestra de documentos
+     ================================================================= */
+  a.add-btn{text-decoration:none;}
+  .lm-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+  .lm-bar .seg button{padding:8px 14px;font-size:13px;}
+  .lm-src{font-size:12px;color:var(--text-mute);}
+  .lm-none{text-align:center;padding:40px 20px;background:#fff;border:1px dashed var(--border);border-radius:18px;}
+  .lm-none h4{margin:0 0 6px;font-size:18px;color:var(--navy);}
+  .lm-none p{max-width:520px;margin:0 auto 16px;color:var(--text-soft);font-size:13.5px;line-height:1.5;}
+  .lm-none.small{padding:26px;}
+
+  .lm-procs{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;margin:4px 0 20px;}
+  .lm-proc{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--border);border-top:4px solid var(--pc);
+    background:#fff;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .15s var(--ease), box-shadow .15s, border-color .15s;font:inherit;}
+  .lm-proc:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .lm-proc.on{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 25%,transparent);background:color-mix(in srgb,var(--pc) 5%,#fff);}
+  .lp-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+  .lp-top b{font-size:13.5px;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .lp-top span{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:var(--pc);}
+  .lp-area{font-size:11px;color:var(--text-soft);}
+  .lp-area i{color:var(--text-mute);}
+  .lp-stack{display:flex;height:7px;border-radius:5px;overflow:hidden;gap:1px;background:#eef2f7;}
+  .lp-stack i{display:block;min-width:3px;}
+  .lp-foot{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:600;}
+  .lp-old{color:#b45309;}
+
+  .lm-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .lm-filters .pf-search{min-width:260px;}
+  .lm-filters select{padding:9px 10px;border:1px solid var(--border);border-radius:10px;font:inherit;font-size:12.5px;background:#fff;color:var(--text);}
+  .lm-filters .spacer{flex:1;}
+  .lm-count{font-size:12px;color:var(--text-soft);font-weight:600;}
+  .lm-table-wrap{overflow-x:auto;border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:10px;}
+  .lm-table{box-shadow:none;min-width:1040px;}
+  .lm-table td{padding:9px 12px;font-size:12.8px;vertical-align:middle;}
+  .lm-table thead th{padding:10px 12px;white-space:nowrap;}
+  .lm-name{font-weight:500;color:var(--text);}
+  .lm-c{text-align:center;}
+  .lm-table td.mono-cell{white-space:nowrap;}
+  .lm-check{align-items:flex-start !important;line-height:1.45;font-size:13px !important;} .lm-check input{margin-top:2px;flex:none;}
+  .lm-tipo{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;white-space:nowrap;
+    background:color-mix(in srgb,var(--tc) 13%,#fff);color:color-mix(in srgb,var(--tc) 80%,#000);}
+  .lm-pr{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-soft);white-space:nowrap;}
+  .lm-pr::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc);}
+  .lm-date{white-space:nowrap;}
+  .lm-date small{display:block;font-size:10.5px;color:var(--text-mute);}
+  .lm-date.old{color:#b45309;font-weight:600;}
+  .lm-date.old small{color:#d97706;}
+  .lm-resp{font-size:12px;color:var(--text-soft);max-width:170px;}
+  .lm-est{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;color:var(--c);background:var(--b);white-space:nowrap;}
+  .lm-est::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .lm-yes{color:#15803d;font-weight:700;} .lm-no{color:#cbd5e1;}
+  .lm-seg{font-size:11px;font-weight:700;color:#6d28d9;background:#f5f3ff;padding:3px 8px;border-radius:10px;white-space:nowrap;}
+  .lm-follow{border:1px dashed #a78bfa;background:#fff;color:#7c3aed;font-weight:600;font-size:11.5px;padding:4px 9px;border-radius:9px;cursor:pointer;white-space:nowrap;opacity:.65;transition:all .15s;}
+  tr:hover .lm-follow{opacity:1;}
+  .lm-follow:hover{background:#7c3aed;color:#fff;border-style:solid;}
+  .lm-chip{display:inline-flex;align-items:center;gap:4px;margin:0 0 12px;padding:7px 12px;border-radius:20px;border:1px solid #bae6fd;background:#f0f9ff;color:#0c4a6e;font-size:12.5px;cursor:pointer;transition:all .15s;}
+  .lm-chip:hover{background:#e0f2fe;transform:translateX(2px);}
+
+  /* Asistente de importación */
+  .lm-steps{display:flex;align-items:center;gap:8px;margin:10px 0 18px;flex-wrap:wrap;}
+  .lm-steps span{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--text-mute);}
+  .lm-steps span b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#eef2f6;color:var(--text-soft);font-size:12px;}
+  .lm-steps span.on{color:var(--navy);} .lm-steps span.on b{background:var(--brand);color:#fff;box-shadow:0 0 0 4px rgba(20,135,196,.15);}
+  .lm-steps span.done b{background:#22c55e;color:#fff;}
+  .lm-steps i{flex:0 0 28px;height:2px;background:#e2e8f0;}
+  .lm-drop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:34px 20px;border:2px dashed #93c5fd;border-radius:18px;background:linear-gradient(160deg,#eff6ff,#fff);cursor:pointer;margin-bottom:12px;transition:all .15s;}
+  .lm-drop:hover{border-color:var(--brand);background:#e0f2fe;}
+  .lm-drop input{display:none;}
+  .ld-ico{font-size:40px;} .lm-drop b{font-size:15px;color:var(--navy);} .lm-drop small{max-width:520px;color:var(--text-soft);font-size:12.5px;line-height:1.45;}
+  .ld-busy{display:none;font-weight:700;color:var(--brand-2);}
+  .lm-drop.busy .ld-busy{display:block;animation:pulse 1s infinite;}
+  .lm-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px;}
+  .lm-sum div{background:#f8fafc;border:1px solid var(--border-2);border-radius:12px;padding:10px;text-align:center;}
+  .lm-sum b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;color:var(--navy);}
+  .lm-sum span{font-size:11px;color:var(--text-soft);}
+  .lm-label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin:6px 0 8px;}
+  .lm-map{border:1px solid var(--border);border-radius:14px;overflow:hidden;max-height:360px;overflow-y:auto;}
+  .lm-mh, .lm-mr{display:grid;grid-template-columns:1.1fr 50px 1.5fr 1.3fr 74px;gap:10px;align-items:center;padding:8px 12px;}
+  .lm-mh{background:#f8fafc;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-soft);position:sticky;top:0;z-index:1;}
+  .lm-mh span:last-child{grid-column:span 2;}
+  .lm-mr{border-top:1px solid var(--border-2);font-size:13px;}
+  .lm-mr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .lm-mr select, .lm-mr input{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:9px;font:inherit;font-size:12.5px;background:#fff;}
+  .lm-mr.nueva{background:#f0fdf4;} .lm-mr.no{background:#f8fafc;color:var(--text-mute);}
+  .lm-n{font-weight:700;color:var(--brand-2);text-align:center;}
+  .lm-ren{font-size:10.5px;font-weight:700;color:#b45309;} .lm-new{font-size:10.5px;font-weight:700;color:#15803d;}
+  .lm-map.compact .lm-mr{grid-template-columns:1fr 1.3fr;}
+  .lm-done{text-align:center;padding:24px;} .lm-done h4{margin:0 0 6px;font-size:18px;color:var(--navy);} .lm-done p{color:var(--text-soft);font-size:13.5px;}
+  .lm-danger{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
+  .anim .view.active .lm-proc{animation:rise .4s var(--ease) both;}
+  @media (max-width:760px){ .lm-sum{grid-template-columns:repeat(3,1fr);} .lm-mh{display:none;} .lm-mr{grid-template-columns:1fr 40px;} .lm-mr select, .lm-mr input{grid-column:1/-1;} }
+
 </style>
 </head>
 <body>
@@ -1476,6 +1569,34 @@
   </div>
 </div>
 
+<!-- Modal: Importar lista maestra -->
+<div class="overlay" id="overlayLM">
+  <div class="modal" style="max-width:860px;">
+    <h3>Importar lista maestra de documentos</h3>
+    <div class="lm-steps" id="lmSteps"></div>
+    <div id="lmBody"></div>
+    <div class="modal-actions" id="lmFoot"></div>
+  </div>
+</div>
+<!-- Modal: Configurar lista maestra -->
+<div class="overlay" id="overlayLMS">
+  <div class="modal" style="max-width:620px;">
+    <h3>Configurar lista maestra</h3>
+    <div class="sub">Link al archivo completo del cliente, alerta de antigüedad y vínculo de cada proceso con las áreas del dashboard.</div>
+    <div id="lmsBody"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('overlayLMS')">Cancelar</button><button class="btn-save" onclick="saveLMSettings()">Guardar</button></div>
+  </div>
+</div>
+<!-- Modal: Documento de la lista maestra -->
+<div class="overlay" id="overlayLMDoc">
+  <div class="modal" style="max-width:560px;">
+    <h3 id="lmdTitle">Documento</h3>
+    <div id="lmdBody" style="margin-top:12px;"></div>
+    <div class="modal-actions"><button class="btn-delete-inline" id="lmdDelete" style="margin-right:auto;" onclick="deleteLMDoc()">Quitar</button>
+      <button class="btn-cancel" onclick="closeModal('overlayLMDoc')">Cancelar</button><button class="btn-save" onclick="saveLMDoc()">Guardar</button></div>
+  </div>
+</div>
+
 <div id="customReportPrintRoot" style="display:none;"></div>
 
 <footer class="report-note">
@@ -1741,6 +1862,7 @@ const ICONS = {
   search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
   updown:'<svg viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>',
   clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4M8 7h7M8 11h5"/></svg>',
   cap:'<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>',
   check:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 13l3 3 5-6"/></svg>'
 };
@@ -1851,7 +1973,8 @@ function renderSidebar(){
     sideGroup('proj', 'Seguimiento', true, `
       ${item('general','Panel del proyecto')}
       <button class="side-item ${currentAreaKey==='__gantt'?'active':''}" data-area="__gantt" style="--ac:#f59e0b" title="Cronograma (Gantt)"><span class="si-ico">${ICONS.gantt}</span><span class="si-txt">Cronograma (Gantt)</span>${(()=>{ const n = gLeafInfo(p).filter(x=> !x.t.milestone && (Number(x.t.pct)||0)<100 && gPlanned(x.t)!==null && gPlanned(x.t)-(Number(x.t.pct)||0)>=15).length; return n? `<span class="si-badge warn" title="${n} tarea(s) atrasada(s)">${n}</span>` : ''; })()}</button>
-      <button class="side-item ${currentAreaKey==='__capac'?'active':''}" data-area="__capac" style="--ac:#22c55e" title="Capacitaciones"><span class="si-ico">${ICONS.cap}</span><span class="si-txt">Capacitaciones</span>${(()=>{ const s = capStats(p); return s.proximas? `<span class="si-badge info" title="${s.proximas} en los próximos 7 días">${s.proximas}</span>` : ''; })()}</button>`) +
+      <button class="side-item ${currentAreaKey==='__capac'?'active':''}" data-area="__capac" style="--ac:#22c55e" title="Capacitaciones"><span class="si-ico">${ICONS.cap}</span><span class="si-txt">Capacitaciones</span>${(()=>{ const s = capStats(p); return s.proximas? `<span class="si-badge info" title="${s.proximas} en los próximos 7 días">${s.proximas}</span>` : ''; })()}</button>
+      <button class="side-item ${currentAreaKey==='__lm'?'active':''}" data-area="__lm" style="--ac:#0ea5e9" title="Lista maestra de documentos"><span class="si-ico">${ICONS.book}</span><span class="si-txt">Lista maestra</span>${(()=>{ const n = lmList(p,'internos').length + lmList(p,'externos').length; return n? `<span class="si-count">${n}</span>` : ''; })()}</button>`) +
     sideGroup('areas', 'Áreas', true, `
       ${p.areas.map(a=> item(a.key, a.label, a.color, areaVencidas(a))).join('')}
       <button class="side-item add" id="sideAddArea"><span class="si-ico">${ICONS.plus}</span><span class="si-txt">Agregar área</span></button>`) +
@@ -1890,7 +2013,7 @@ function renderTopbar(){
   const crumb = document.getElementById('crumb');
   if(currentView==='portfolio' || !p){ crumb.innerHTML = '<b>Panel de proyectos</b>'; return; }
   const area = currentAreaKey==='general' ? null : findArea(p, currentAreaKey);
-  const lbl = currentAreaKey==='__gantt'? 'Cronograma (Gantt)' : currentAreaKey==='__capac'? 'Capacitaciones' : area? area.label : 'Panel del proyecto';
+  const lbl = currentAreaKey==='__gantt'? 'Cronograma (Gantt)' : currentAreaKey==='__capac'? 'Capacitaciones' : currentAreaKey==='__lm'? 'Lista maestra' : area? area.label : 'Panel del proyecto';
   crumb.innerHTML = `<a href="javascript:void(0)" onclick="goHome()">Proyectos</a>${ICONS.chev}<span>${p.empresa||'(sin nombre)'}</span>${ICONS.chev}<b>${esc(lbl)}</b>`;
 }
 /* Compatibilidad: el código antiguo llamaba renderProjectTabs() */
@@ -2020,7 +2143,7 @@ function wireProjectWrap(p){
 function renderProjectContent(p){
   const viewsEl = document.getElementById(`views-${p.id}`);
   let activeArea = p.id===currentProjectId ? currentAreaKey : 'general';
-  const SPECIAL = ['__gantt','__capac'];
+  const SPECIAL = ['__gantt','__capac','__lm'];
   if(activeArea!=='general' && !SPECIAL.includes(activeArea) && !findArea(p, activeArea)) activeArea = 'general';
   const all = isPrinting();   // al imprimir se necesitan todas las vistas
 
@@ -2029,13 +2152,14 @@ function renderProjectContent(p){
     viewsHtml += `<div class="view ${activeArea===a.key?'active':''}" id="view-${p.id}-${a.key}"></div>`;
   });
   viewsHtml += `<div class="view ${activeArea==='__capac'?'active':''}" id="view-${p.id}-__capac"></div>`;
-  if(!all) viewsHtml += `<div class="view ${activeArea==='__gantt'?'active':''}" id="view-${p.id}-__gantt"></div>`;
+  if(!all) viewsHtml += `<div class="view ${activeArea==='__gantt'?'active':''}" id="view-${p.id}-__gantt"></div><div class="view ${activeArea==='__lm'?'active':''}" id="view-${p.id}-__lm"></div>`;
   viewsEl.innerHTML = viewsHtml;
 
   if(all || activeArea==='general') renderPanelGeneral(p);
   p.areas.forEach(a=>{ if(all || activeArea===a.key) renderAreaView(p, a); });
   if((all && (p.capacitaciones||[]).length) || activeArea==='__capac') renderCapacView(p);
   if(!all && activeArea==='__gantt') renderGanttView(p);
+  if(!all && activeArea==='__lm') renderLMView(p);
 }
 
 /* ================= PANEL GENERAL (por proyecto) ================= */
@@ -3830,7 +3954,7 @@ function wirePortfolio(){
     labels: rows.map(r=> r.p.empresa||'(sin nombre)'),
     datasets:[{label:'% cumplimiento', data: rows.map(r=> r.s.pct??0), backgroundColor: rows.map(r=> r.p.color||'#1487c4'), borderRadius:6, maxBarThickness:22}]
   }, {indexAxis:'y', maintainAspectRatio:false, scales:{x:{min:0,max:100,ticks:{callback:v=>v+'%'}}, y:{grid:{display:false}}},
-      plugins:{legend:{display:false}, datalabels:{display:true, anchor:'end', align:'end', color:'#334155', font:{weight:'700',size:11}, formatter:v=>v+'%'}}});
+      plugins:{legend:{display:false}, datalabels:{display:true, anchor:'end', align:ctx=> ctx.dataset.data[ctx.dataIndex]>85? 'start':'end', color:ctx=> ctx.dataset.data[ctx.dataIndex]>85? '#fff':'#334155', font:{weight:'700',size:11}, formatter:v=>v+'%'}}});
   const est = ['activo','pausado','cerrado'].map(k=> vivos.filter(p=>(p.estado||'activo')===k).length);
   const archived = DATA.projects.filter(p=>p.archivado).length;
   const nz = nonZeroSlices(['Activos','Pausados','Cerrados','Archivados'], [...est, archived], ['#22c55e','#f59e0b','#64748b','#a78bfa']);
@@ -3980,6 +4104,22 @@ async function generateProjectFullPPTX(projectId){
       s.addTable([th(['Área','Responsable','Total','Cumplidas','En proceso','Por vencer','Vencidas','% Cumpl.','% Doc. revisado']), ...rows],
         tblOpts([1.6,2.0,0.6,0.8,0.8,0.8,0.75,0.8,1.05]));
     }
+
+    /* ---------- 3b. Lista maestra (resumen) ---------- */
+    ['internos','externos'].forEach(tl=>{
+      const lmDocs = lmList(project, tl); if(!lmDocs.length) return;
+      const ls = lmStats(project, lmDocs);
+      s = newSlide();
+      title(s, `Lista maestra · documentos ${tl}`, `${ls.total} documentos registrados en la lista maestra del cliente`);
+      kpis(s, [['Documentos', ls.total, '132A43'], ['% Vigentes', ls.pctVig===null?'—':ls.pctVig+'%', '178A4C'], ['No vigentes', ls.noVig, 'C22B2B'],
+               ['No actualizados', ls.noAct, 'C17D0E'], [`Sin actualizar > ${lmAnios(project)} años`, ls.viejos, 'D97706'], ['Formatos c/ registros', ls.pctReg===null?'—':ls.pctReg+'%', '0891B2']], 1.55);
+      const procs = Array.from(new Set(lmDocs.map(d=>d.p)));
+      s.addTable([th(['Proceso','Área del dashboard','Documentos','Procedimientos','Formatos','% Vigentes','Sin actualizar']), ...procs.map(pr=>{
+          const ds = lmDocs.filter(d=>d.p===pr); const st = lmStats(project, ds); const a = lmAreaOf(project, pr);
+          return [{text:pr, options:{bold:true}}, {text:a? a.label : '—'}, {text:String(ds.length)}, {text:String(ds.filter(d=>d.t==='Procedimiento').length)}, {text:String(ds.filter(d=>d.t==='Formato').length)},
+            {text: st.pctVig+'%', options:{bold:true, color: st.pctVig>=90?'178A4C': st.pctVig>=70?'C17D0E':'C22B2B'}}, {text:String(st.viejos), options:{color: st.viejos? 'B45309':'2B2F3A'}}]; })],
+        {...tblOpts([1.9,1.9,1.0,1.1,0.9,0.95,1.05]), y:2.55});
+    });
 
     /* ---------- 4. Avance documental ---------- */
     const conDocs = areas.filter(a=> (a.docs||[]).length);
@@ -4648,6 +4788,7 @@ function renderAreaView(p, area){
         <h3 class="section-title" style="cursor:pointer;" onclick="toggleSection('${p.id}-${area.key}-docs')"><span style="display:inline-block;width:14px;">${docsOpen?'▾':'▸'}</span> Avance documental (acumulado)</h3>
         <button class="add-btn" onclick="openDocModal('${p.id}','${area.key}', null)">+ Agregar documento</button>
       </div>
+      ${lmAreaChip(p, area)}
       <div class="kpi-row">
         <div class="kpi neutral"><div class="kpi-label">Total documentos</div><div class="kpi-val">${ds.total}</div></div>
         <div class="kpi ok"><div class="kpi-label">% Elaborado / Firmado</div><div class="kpi-val">${ds.elaborado}%</div></div>
@@ -5497,6 +5638,597 @@ function deleteGanttTask(){ closeModal('overlayGTask'); gDelete(gtCtx.projectId,
 
 /* Compatibilidad: el botón antiguo "Gantt" abre la nueva vista */
 function openGanttModal(projectId){ goTo(projectId, '__gantt'); }
+
+
+/* =====================================================================
+   LISTA MAESTRA DE DOCUMENTOS (resumen) · internos y externos
+   project.listaMaestra = {
+     link, noTiene, revAnios,
+     procMap: { 'Nombre del proceso en la lista': areaKey },
+     internos: { archivo, fecha, docs:[{c,n,v,f,t,p,r,e,g}] },
+     externos: { ... }
+   }
+   c=código n=nombre v=versión f=fecha actualización (ISO) t=tipo p=proceso r=responsable
+   e=estado (V vigente · NV no vigente · NA no actualizado · '' sin estado) g=formato con registros en uso
+   El detalle completo se queda en el Excel del cliente (link a la lista maestra general).
+   ===================================================================== */
+
+/* ---------- Lector de Excel (.xlsx) sin librerías externas ---------- */
+async function readXlsx(file){
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  let eocd = -1;
+  for(let i=buf.length-22; i>=Math.max(0, buf.length-65558); i--){ if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; } }
+  if(eocd<0) throw new Error('El archivo no es un Excel (.xlsx) válido. Si es .xls antiguo, ábrelo en Excel y guárdalo como .xlsx.');
+  const count = dv.getUint16(eocd+10,true); let p = dv.getUint32(eocd+16,true);
+  const td = new TextDecoder(); const entries = {};
+  for(let i=0;i<count;i++){
+    const method = dv.getUint16(p+10,true), csize = dv.getUint32(p+20,true), nlen = dv.getUint16(p+28,true), elen = dv.getUint16(p+30,true), clen = dv.getUint16(p+32,true), lho = dv.getUint32(p+42,true);
+    entries[td.decode(buf.subarray(p+46, p+46+nlen))] = {method, csize, lho};
+    p += 46+nlen+elen+clen;
+  }
+  const read = async name=>{
+    const e = entries[name]; if(!e) return null;
+    const start = e.lho + 30 + dv.getUint16(e.lho+26,true) + dv.getUint16(e.lho+28,true);
+    const data = buf.subarray(start, start+e.csize);
+    if(e.method===0) return td.decode(data);
+    const out = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+    return td.decode(out);
+  };
+  const xml = s=> new DOMParser().parseFromString(s, 'application/xml');
+  const ss = [];
+  const sst = await read('xl/sharedStrings.xml');
+  if(sst) Array.from(xml(sst).getElementsByTagName('si')).forEach(si=> ss.push(Array.from(si.getElementsByTagName('t')).map(t=>t.textContent).join('')));
+  const wb = xml(await read('xl/workbook.xml'));
+  const rels = xml(await read('xl/_rels/workbook.xml.rels'));
+  const relMap = {}; Array.from(rels.getElementsByTagName('Relationship')).forEach(r=> relMap[r.getAttribute('Id')] = r.getAttribute('Target'));
+  const sheets = [];
+  for(const s of Array.from(wb.getElementsByTagName('sheet'))){
+    const rid = s.getAttribute('r:id') || s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    let target = relMap[rid] || ''; target = target.replace(/^\/?xl\//,'').replace(/^\//,'');
+    const sx = await read('xl/'+target); if(!sx) continue;
+    const rows = [];
+    Array.from(xml(sx).getElementsByTagName('row')).forEach(row=>{
+      const r = []; let maxc = -1;
+      Array.from(row.getElementsByTagName('c')).forEach(c=>{
+        const ref = c.getAttribute('r')||''; const letters = ref.replace(/\d+/g,'');
+        let ci = 0; for(const ch of letters) ci = ci*26 + (ch.charCodeAt(0)-64); ci -= 1;
+        const t = c.getAttribute('t'); const vEl = c.getElementsByTagName('v')[0];
+        let v = null;
+        if(t==='s') v = vEl? ss[+vEl.textContent] : null;
+        else if(t==='inlineStr'){ v = Array.from(c.getElementsByTagName('t')).map(x=>x.textContent).join(''); }
+        else if(t==='str' || t==='e') v = vEl? vEl.textContent : null;
+        else if(t==='b') v = vEl? vEl.textContent==='1' : null;
+        else v = vEl? Number(vEl.textContent) : null;
+        if(ci>=0){ r[ci] = v; maxc = Math.max(maxc, ci); }
+      });
+      rows[(+row.getAttribute('r')||rows.length+1)-1] = r;
+    });
+    sheets.push({name: s.getAttribute('name'), rows});
+  }
+  return sheets;
+}
+
+/* ---------- Interpretación de la lista maestra ---------- */
+function lmNorm(s){ return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim(); }
+const LM_TIPO_SECC = {manual:'Manual', politica:'Política', objetivo:'Objetivo', procedimiento:'Procedimiento', mapa:'Mapa', plan:'Plan', programa:'Programa',
+  ficha:'Ficha de proceso', 'perfil':'Perfil de puesto', instructivo:'Instructivo', formato:'Formato', registro:'Registro', cartilla:'Cartilla', acta:'Acta',
+  reglamento:'Reglamento', tabla:'Tabla', organigrama:'Organigrama', codigo:'Código', matriz:'Matriz', norma:'Norma', ley:'Ley', decreto:'Decreto', guia:'Guía', especificacion:'Especificación', catalogo:'Catálogo'};
+function lmTipoFrom(s){
+  const n = lmNorm(s).replace(/[^a-z ]/g,'').trim(); if(!n) return '';
+  for(const k of Object.keys(LM_TIPO_SECC)) if(n===k || n===k+'s' || n===k+'es' || n.startsWith(k)) return LM_TIPO_SECC[k];
+  return '';
+}
+function lmTipoNorm(v, code){
+  const t = lmTipoFrom(v); if(t) return t;
+  if(v && String(v).trim()) return String(v).trim().replace(/^./, c=>c.toUpperCase());
+  const m = String(code||'').toUpperCase().match(/-([A-Z]{1,3})-?\d/);
+  const byLetter = {M:'Manual', PO:'Política', OB:'Objetivo', P:'Procedimiento', MP:'Mapa', PL:'Plan', PG:'Programa', FP:'Ficha de proceso', I:'Instructivo', F:'Formato', R:'Registro', C:'Cartilla', A:'Acta', RG:'Reglamento', T:'Tabla', MT:'Matriz'};
+  return (m && byLetter[m[1]]) || 'Otro';
+}
+function lmEstado(v){
+  const n = lmNorm(v);
+  if(!n) return '';
+  if(n.startsWith('no vigente') || n==='obsoleto' || n==='anulado') return 'NV';
+  if(n.startsWith('no actualizado') || n.includes('desactualizado') || n.includes('en revision')) return 'NA';
+  if(n.startsWith('vigente') || n==='aprobado' || n==='activo') return 'V';
+  return '';
+}
+function lmDate(v, dmyHint){
+  if(v===null || v===undefined || v==='') return '';
+  if(typeof v==='number' && v>20000 && v<80000){ const d = new Date(Date.UTC(1899,11,30) + Math.round(v)*86400000); return d.toISOString().slice(0,10); }
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+  if(m){ let a=+m[1], b=+m[2], y=+m[3]; if(y<100) y+=2000; let d, mo;
+    if(a>12){ d=a; mo=b; } else if(b>12){ mo=a; d=b; } else if(dmyHint==='mdy'){ mo=a; d=b; } else { d=a; mo=b; }
+    if(mo>=1 && mo<=12 && d>=1 && d<=31) return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+  return '';
+}
+const LM_HDR = {codigo:/^codigo$/, nombre:/descripcion|nombre del documento|^documento$|titulo/, version:/^version|^ver\b|revision/, fecha:/fecha/, origen:/origen/, tipo:/tipo de documento|^tipo$/,
+  responsable:/responsable/, estado:/^estado|situacion/};
+function lmParseSheet(sheet){
+  const rows = sheet.rows; let hi = -1, cols = null;
+  for(let i=0;i<Math.min(rows.length, 40);i++){
+    const r = rows[i]||[]; const n = r.map(lmNorm);
+    if(n.some(x=> x==='codigo') && n.some(x=> LM_HDR.nombre.test(x))){
+      hi = i; cols = {};
+      n.forEach((x,ci)=>{ for(const k of Object.keys(LM_HDR)){ if(cols[k]===undefined && LM_HDR[k].test(x)) cols[k] = ci; } });
+      break;
+    }
+  }
+  if(hi<0) return null;
+  const title = rows.slice(0, hi).flat().filter(v=> typeof v==='string').join(' ');
+  const items = []; let section = '', proc = '', tipoSec = '';
+  const strDates = [];
+  for(let i=hi+1;i<rows.length;i++){
+    const r = rows[i]; if(!r) continue;
+    const code = String(r[cols.codigo]??'').trim(), name = String(r[cols.nombre]??'').trim();
+    const filled = r.filter(v=> v!==null && v!==undefined && String(v).trim()!=='');
+    if(!filled.length) continue;
+    const isCode = /^[A-Za-zÑñ]{1,8}[\-_ ]?[A-Za-z]{0,4}[\-_ ]?\d/.test(code) && code.length<=24;
+    if(!isCode){
+      // fila de sección: tipo de documento (FORMATOS) o proceso (CONTROL DE CALIDAD)
+      const txt = filled.filter(v=> typeof v==='string' && !/^\d+(\.\d+)?$/.test(v.trim())).map(v=>String(v).trim())[0];
+      if(txt && filled.length<=3){
+        const t = lmTipoFrom(txt);
+        if(t){ tipoSec = t; } else if(!/^c[oó]digo$/i.test(txt)){ proc = txt; }
+      }
+      continue;
+    }
+    if(!name) continue;
+    const f = r[cols.fecha]; if(typeof f==='string') strDates.push(f);
+    items.push({c:code.replace(/\s+/g,''), n:name.replace(/\s+/g,' '), v: String(r[cols.version]??'').trim(), fRaw:f,
+      tRaw: cols.tipo!==undefined? r[cols.tipo] : '', tipoSec, procSec: proc, r: String(r[cols.responsable]??'').trim().replace(/\s+/g,' '),
+      eRaw: cols.estado!==undefined? r[cols.estado] : '', o: lmNorm(cols.origen!==undefined? r[cols.origen] : '')});
+  }
+  let hint = 'dmy';
+  for(const s of strDates){ const m = String(s).match(/^(\d{1,2})[\/\-.](\d{1,2})/); if(m){ if(+m[2]>12){ hint='mdy'; break; } if(+m[1]>12){ hint='dmy'; break; } } }
+  items.forEach(it=> it.f = lmDate(it.fRaw, hint));
+  return {name: sheet.name, title, items};
+}
+function lmBuild(sheets){
+  const parsed = sheets.map(lmParseSheet).filter(x=> x && x.items.length);
+  if(!parsed.length) return {docs:[], procesos:[], tipoLista:'internos', hojas:0, nota:'No se encontraron documentos. Revisa que el archivo tenga la fila de encabezados (Código, Descripción del documento, …) y documentos debajo.'};
+  // ¿hay una hoja consolidada que repite a las demás? se descarta para no duplicar
+  let use = parsed;
+  if(parsed.length>=3){
+    const codeSets = parsed.map(s=> new Set(s.items.map(i=>i.c)));
+    const cons = parsed.findIndex((s,i)=>{ const others = new Set(); codeSets.forEach((cs,j)=>{ if(j!==i) cs.forEach(c=>others.add(c)); }); let inn=0; others.forEach(c=>{ if(codeSets[i].has(c)) inn++; }); return others.size && inn/others.size>=0.8; });
+    if(cons>-1) use = parsed.filter((_,i)=> i!==cons);
+  }
+  const multi = use.length>1;
+  const title = parsed.map(s=>s.title).join(' ');
+  const tipoLista = /extern/i.test(title)? 'externos' : /intern/i.test(title)? 'internos' :
+    (use.flatMap(s=>s.items).filter(i=> i.o.startsWith('extern')).length > use.flatMap(s=>s.items).length/2 ? 'externos' : 'internos');
+  const prefProc = {};
+  const byCode = new Map();
+  use.forEach(s=> s.items.forEach(it=>{
+    const proc = multi? s.name.trim() : (it.procSec || (it.c.split(/[-_ ]/)[0]||'General').toUpperCase());
+    const t = lmTipoNorm(it.tRaw || it.tipoSec, it.c);
+    const isReg = t==='Registro' || it.tipoSec==='Registro';
+    const key = it.c.toUpperCase();
+    const prev = byCode.get(key);
+    if(prev){
+      // un formato listado otra vez en "REGISTROS" = formato con registros en uso
+      if(isReg){ prev.g = true; return; }
+      if(prev.t==='Registro' && !isReg){ const g = true; Object.assign(prev, {n:it.n, v:it.v, f:it.f, t, r:it.r||prev.r, e:lmEstado(it.eRaw)||prev.e, g}); return; }
+      return;
+    }
+    byCode.set(key, {c:it.c, n:it.n, v:it.v, f:it.f, t, p:proc, r:it.r, e:lmEstado(it.eRaw), g:false});
+  }));
+  const docs = Array.from(byCode.values());
+  const procesos = Array.from(new Set(docs.map(d=>d.p)));
+  return {docs, procesos, tipoLista, hojas:use.length, descartada: parsed.length!==use.length};
+}
+
+/* ---------- Utilidades de la vista ---------- */
+const LM_TIPO_COL = {'Manual':'#0e7490','Política':'#7c3aed','Objetivo':'#9333ea','Procedimiento':'#2563eb','Mapa':'#0891b2','Plan':'#0d9488','Programa':'#059669',
+  'Ficha de proceso':'#4f46e5','Perfil de puesto':'#6366f1','Instructivo':'#0284c7','Formato':'#f59e0b','Registro':'#ea580c','Cartilla':'#db2777','Acta':'#a855f7',
+  'Reglamento':'#be123c','Tabla':'#64748b','Organigrama':'#475569','Código':'#334155','Matriz':'#16a34a','Norma':'#1d4ed8','Ley':'#b91c1c','Decreto':'#c2410c','Guía':'#0f766e','Otro':'#94a3b8'};
+function lmTipoColor(t){ if(LM_TIPO_COL[t]) return LM_TIPO_COL[t]; let h=0; for(const c of String(t)) h=(h*31+c.charCodeAt(0))>>>0; return AVATAR_COLORS[h%AVATAR_COLORS.length]; }
+const LM_EST = {V:['Vigente','#15803d','#dcfce7'], NV:['No vigente','#b91c1c','#fee2e2'], NA:['No actualizado','#b45309','#fef3c7'], '':['Sin estado','#64748b','#f1f5f9']};
+function lmData(p){ return p.listaMaestra || {}; }
+function lmList(p, tipo){ return ((lmData(p)[tipo]||{}).docs)||[]; }
+function lmAnios(p){ return Number(lmData(p).revAnios)||2; }
+function lmViejo(p, d){ if(!d.f || d.e==='NV') return false; return dDiff(d.f, todayISO()) > lmAnios(p)*365; }
+function lmAreaOf(p, proc){ const k = (lmData(p).procMap||{})[proc]; return k? findArea(p, k) : null; }
+function lmTracked(p){ const s = new Set(); p.areas.forEach(a=> (a.docs||[]).forEach(d=> d.code && s.add(String(d.code).trim().toUpperCase()))); return s; }
+function lmStats(p, docs){
+  const tr = lmTracked(p);
+  const n = docs.length, v = docs.filter(d=>d.e==='V').length;
+  const forms = docs.filter(d=> d.t==='Formato');
+  return { total:n, vigentes:v, pctVig: n? Math.round(v/n*100) : null, noVig: docs.filter(d=>d.e==='NV').length, noAct: docs.filter(d=>d.e==='NA').length,
+    viejos: docs.filter(d=> lmViejo(p,d)).length, forms: forms.length, formsReg: forms.filter(d=>d.g).length,
+    pctReg: forms.length? Math.round(forms.filter(d=>d.g).length/forms.length*100) : null, seguidos: docs.filter(d=> tr.has(d.c.toUpperCase())).length };
+}
+function lmYears(iso){ if(!iso) return ''; const d = dDiff(iso, todayISO()); if(d<60) return 'reciente'; if(d<365) return `hace ${Math.round(d/30)} meses`; const y = Math.floor(d/365.25); return `hace ${y} año${y>1?'s':''}`; }
+
+/* ---------- Vista "Lista maestra" ---------- */
+window.__lm = window.__lm || {tipo:'internos', proc:'', tipoDoc:'', est:'', q:'', lim:60};
+function lmSet(k, v){ window.__lm[k] = v; if(k!=='lim') window.__lm.lim = 60; renderAll(); }
+function renderLMView(p){
+  const el = document.getElementById(`view-${p.id}-__lm`); if(!el) return;
+  const L = lmData(p); const st = window.__lm;
+  const nI = lmList(p,'internos').length, nE = lmList(p,'externos').length;
+  if(!nI && !nE && st.tipo==='externos' && false) st.tipo='internos';
+  const head = `
+    <div class="view-head">
+      <div><h3 class="vh">Lista maestra de documentos</h3>
+        <p>Resumen de la documentación del cliente por proceso. El detalle completo se mantiene en su lista maestra original.</p></div>
+      <div class="g-addbtns">
+        <button class="add-btn" onclick="openLMImport('${p.id}')">📥 Importar / actualizar Excel</button>
+        ${L.link? `<a class="add-btn ghost" href="${esc(L.link)}" target="_blank" rel="noopener">📂 Abrir lista maestra completa ↗</a>` : ''}
+        <button class="add-btn ghost" onclick="openLMSettings('${p.id}')">⚙ Configurar</button>
+      </div>
+    </div>`;
+  if(!nI && !nE){
+    el.innerHTML = head + (L.noTiene? `
+      <div class="lm-none"><div class="eb-ico">📄</div><h4>Este cliente no cuenta con lista maestra</h4>
+        <p>El seguimiento documental se hace desde el <b>Avance documental</b> de cada área. Si más adelante el cliente elabora su lista maestra, puedes importarla aquí.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="add-btn" onclick="openLMImport('${p.id}')">📥 Importar lista maestra</button>
+        <button class="add-btn ghost" onclick="lmSetNoTiene('${p.id}', false)">Quitar esta marca</button></div></div>` : `
+      <div class="g-start"><h4>¿El cliente tiene lista maestra de documentos?</h4>
+        <div class="gs-opts">
+          <button class="gs-opt rec" onclick="openLMImport('${p.id}')"><span class="gs-ico">📥</span><b>Sí, importar su Excel</b><small>Sube la lista maestra (formato SIG-F-001 u otro con columnas Código, Descripción, Versión, Fecha, Tipo, Responsable, Estado). Se detectan solos los procesos, tipos y estados.</small><em>Recomendado</em></button>
+          <button class="gs-opt" onclick="openLMDoc('${p.id}', null)"><span class="gs-ico">✏️</span><b>Registrar documentos a mano</b><small>Útil si la lista es corta o el cliente recién la está armando.</small></button>
+          <button class="gs-opt" onclick="lmSetNoTiene('${p.id}', true)"><span class="gs-ico">🚫</span><b>No tiene lista maestra</b><small>Se deja registrado. El seguimiento sigue en el Avance documental de cada área.</small></button>
+        </div></div>`);
+    return;
+  }
+  const all = lmList(p, st.tipo);
+  const s = lmStats(p, all);
+  const tr = lmTracked(p);
+  const procs = Array.from(new Set(all.map(d=>d.p)));
+  const tipos = Array.from(new Set(all.map(d=>d.t))).sort((a,b)=> all.filter(d=>d.t===b).length - all.filter(d=>d.t===a).length);
+  const q = lmNorm(st.q);
+  const f = all.filter(d=> (!st.proc || d.p===st.proc) && (!st.tipoDoc || d.t===st.tipoDoc) &&
+    (!st.est || (st.est==='viejo'? lmViejo(p,d) : st.est==='reg'? (d.t==='Formato' && !d.g) : st.est==='seg'? tr.has(d.c.toUpperCase()) : d.e===st.est)) &&
+    (!q || lmNorm(d.c+' '+d.n+' '+d.r).includes(q)));
+  const src = (L[st.tipo]||{});
+  const procCard = pr=>{
+    const ds = all.filter(d=>d.p===pr); const a = lmAreaOf(p, pr); const col = a? a.color : '#94a3b8';
+    const sv = ds.filter(d=>d.e==='V').length; const old = ds.filter(d=> lmViejo(p,d)).length;
+    const bt = {}; ds.forEach(d=> bt[d.t]=(bt[d.t]||0)+1);
+    const seg = Object.entries(bt).sort((x,y)=>y[1]-x[1]);
+    return `<button class="lm-proc ${st.proc===pr?'on':''}" style="--pc:${col}" onclick="lmSet('proc', ${st.proc===pr? "''" : `'${jsq(pr)}'`})">
+      <div class="lp-top"><b>${esc(pr)}</b><span>${ds.length}</span></div>
+      <div class="lp-area">${a? `→ Área: ${esc(a.label)}` : '<i>Sin vincular a un área</i>'}</div>
+      <div class="lp-stack">${seg.map(([t,n])=>`<i style="flex:${n};background:${lmTipoColor(t)}" title="${esc(t)}: ${n}"></i>`).join('')}</div>
+      <div class="lp-foot"><span style="color:${pctColor(ds.length? Math.round(sv/ds.length*100):null)}">● ${ds.length? Math.round(sv/ds.length*100):0}% vigente</span>${old? `<span class="lp-old">⏳ ${old} por revisar</span>`:''}</div>
+    </button>`;
+  };
+  const rows = f.slice(0, st.lim).map(d=>{
+    const a = lmAreaOf(p, d.p); const [el1, ec, eb] = LM_EST[d.e||''];
+    const old = lmViejo(p, d); const seg = tr.has(d.c.toUpperCase());
+    return `<tr>
+      <td class="mono-cell">${esc(d.c)}</td>
+      <td><b class="lm-name">${esc(d.n)}</b></td>
+      <td><span class="lm-tipo" style="--tc:${lmTipoColor(d.t)}">${esc(d.t)}</span></td>
+      <td><span class="lm-pr" style="--pc:${a? a.color : '#94a3b8'}">${esc(d.p)}</span></td>
+      <td class="lm-c">${esc(d.v||'—')}</td>
+      <td class="lm-date ${old?'old':''}" title="${old? 'Sin actualizar hace más de '+lmAnios(p)+' año(s)' : ''}">${d.f? fmtDate(d.f) : '—'}<small>${d.f? lmYears(d.f) : ''}${old?' ⏳':''}</small></td>
+      <td class="lm-resp">${esc(d.r||'—')}</td>
+      <td><span class="lm-est" style="--c:${ec};--b:${eb}">${el1}</span></td>
+      <td class="lm-c">${d.t==='Formato'? (d.g? '<span class="lm-yes" title="Tiene registros en uso">✓</span>' : '<span class="lm-no" title="Sin registros en uso">—</span>') : ''}</td>
+      <td class="lm-c">${seg? '<span class="lm-seg" title="Está en el Avance documental del área">✓ En seguimiento</span>' :
+        (a? `<button class="lm-follow" title="Agregar al Avance documental de ${esc(a.label)}" onclick="lmFollow('${p.id}','${st.tipo}','${jsq(d.c)}')">＋ Seguir</button>` : '')}</td>
+      <td class="actions-col"><div class="row-actions"><button title="Editar" onclick="openLMDoc('${p.id}','${jsq(d.c)}')">✎</button></div></td>
+    </tr>`;
+  }).join('');
+
+  el.innerHTML = head + `
+    <div class="lm-bar">
+      <div class="seg">
+        <button class="${st.tipo==='internos'?'on':''}" onclick="window.__lm.proc=''; lmSet('tipo','internos')">📁 Documentos internos <span class="fp-n">${nI}</span></button>
+        <button class="${st.tipo==='externos'?'on':''}" onclick="window.__lm.proc=''; lmSet('tipo','externos')">🌐 Documentos externos <span class="fp-n">${nE}</span></button>
+      </div>
+      <span class="lm-src">${src.archivo? `Fuente: <b>${esc(src.archivo)}</b> · importada el ${fmtDate((src.fecha||'').slice(0,10))}` : ''}</span>
+    </div>
+    ${!all.length? `<div class="lm-none small"><p>No hay documentos ${st.tipo} registrados.</p><button class="add-btn" onclick="openLMImport('${p.id}','${st.tipo}')">📥 Importar lista de documentos ${st.tipo}</button></div>` : `
+    <div class="kpi-row">
+      <div class="kpi neutral clickable" onclick="window.__lm.est=''; lmSet('proc','')"><div class="kpi-label">Documentos</div><div class="kpi-val">${s.total}</div></div>
+      <div class="kpi ok clickable" onclick="lmSet('est','V')"><div class="kpi-label">% Vigentes</div><div class="kpi-val">${s.pctVig===null?'—':s.pctVig+'%'}</div></div>
+      <div class="kpi bad clickable" onclick="lmSet('est','NV')"><div class="kpi-label">No vigentes</div><div class="kpi-val">${s.noVig}</div></div>
+      <div class="kpi warn clickable" onclick="lmSet('est','NA')"><div class="kpi-label">No actualizados</div><div class="kpi-val">${s.noAct}</div></div>
+      <div class="kpi c2 clickable" onclick="lmSet('est','viejo')" title="Fecha de actualización con más de ${lmAnios(p)} año(s)"><div class="kpi-label">Sin actualizar &gt; ${lmAnios(p)} año${lmAnios(p)>1?'s':''}</div><div class="kpi-val">${s.viejos}</div></div>
+      ${s.forms? `<div class="kpi c5 clickable" onclick="lmSet('est','reg')" title="Formatos que figuran con registros en uso"><div class="kpi-label">Formatos con registros</div><div class="kpi-val">${s.pctReg}%</div></div>` : ''}
+      <div class="kpi c4 clickable" onclick="lmSet('est','seg')" title="Documentos que también están en el Avance documental de las áreas"><div class="kpi-label">En seguimiento</div><div class="kpi-val">${s.seguidos}</div></div>
+    </div>
+    <div class="charts-row">
+      <div class="chart-card"><h4>Documentos por proceso y tipo</h4><div class="pf-chart-box" id="lmBox-${p.id}"><canvas id="chart-${p.id}-lm-proc"></canvas></div></div>
+      <div class="chart-card"><h4>Por tipo de documento</h4><canvas id="chart-${p.id}-lm-tipo"></canvas></div>
+    </div>
+    <div class="lm-procs">${procs.map(procCard).join('')}</div>
+    <div class="lm-filters">
+      <label class="pf-search">${ICONS.search}<input type="search" id="lmQ-${p.id}" placeholder="Buscar por código, nombre o responsable…" value="${esc(st.q)}"></label>
+      <select onchange="lmSet('proc', this.value)"><option value="">Todos los procesos</option>${procs.map(x=>`<option ${st.proc===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+      <select onchange="lmSet('tipoDoc', this.value)"><option value="">Todos los tipos</option>${tipos.map(x=>`<option ${st.tipoDoc===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+      <select onchange="lmSet('est', this.value)">${[['','Todos los estados'],['V','Vigentes'],['NV','No vigentes'],['NA','No actualizados'],['viejo','Sin actualizar > '+lmAnios(p)+' año(s)'],['reg','Formatos sin registros'],['seg','En seguimiento']].map(([k,l])=>`<option value="${k}" ${st.est===k?'selected':''}>${l}</option>`).join('')}</select>
+      ${(st.proc||st.tipoDoc||st.est||st.q)? `<button class="link-btn" onclick="Object.assign(window.__lm,{proc:'',tipoDoc:'',est:'',q:''}); renderAll();">Limpiar filtros</button>` : ''}
+      <span class="spacer"></span>
+      <span class="lm-count">${f.length} de ${all.length}</span>
+      <button class="tb-btn" onclick="openLMDoc('${p.id}', null)">＋ Documento</button>
+      <button class="tb-btn" onclick="lmExportCSV('${p.id}')">📊 Exportar resumen</button>
+    </div>
+    <div class="lm-table-wrap"><table class="lm-table">
+      <thead><tr><th>Código</th><th>Documento</th><th>Tipo</th><th>Proceso</th><th>Ver.</th><th>Actualización</th><th>Responsable</th><th>Estado</th><th title="Formato con registros en uso">Reg.</th><th>Avance documental</th><th class="actions-col"></th></tr></thead>
+      <tbody>${rows || '<tr class="empty-row"><td colspan="11">Ningún documento coincide con los filtros.</td></tr>'}</tbody>
+    </table></div>
+    ${f.length > st.lim? `<button class="open-table" onclick="lmSet('lim', ${st.lim+120})">Ver más (${f.length-st.lim} restantes)</button>` : ''}
+  `}`;
+  const qi = document.getElementById(`lmQ-${p.id}`);
+  if(qi){ let tmo; qi.addEventListener('input', ()=>{ clearTimeout(tmo); tmo = setTimeout(()=>{ window.__lm.q = qi.value; window.__lm.lim=60; renderAll(); setTimeout(()=>{ const n = document.getElementById(`lmQ-${p.id}`); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } }, 0); }, 250); }); }
+  if(all.length) lmCharts(p, all, procs, tipos);
+}
+function lmCharts(p, all, procs, tipos){
+  const box = document.getElementById(`lmBox-${p.id}`); if(box) box.style.height = Math.max(220, 46 + procs.length*30)+'px';
+  const top = tipos.slice(0, 7); const rest = tipos.slice(7);
+  const ds = top.map(t=>({label:t, data: procs.map(pr=> all.filter(d=>d.p===pr && d.t===t).length), backgroundColor: lmTipoColor(t), borderRadius:3, maxBarThickness:22}));
+  if(rest.length) ds.push({label:'Otros', data: procs.map(pr=> all.filter(d=>d.p===pr && rest.includes(d.t)).length), backgroundColor:'#cbd5e1', borderRadius:3, maxBarThickness:22});
+  mkChart(`chart-${p.id}-lm-proc`, 'bar', {labels: procs, datasets: ds},
+    {indexAxis:'y', maintainAspectRatio:false, scales:{x:{stacked:true, beginAtZero:true, ticks:{precision:0}}, y:{stacked:true, grid:{display:false}}},
+     plugins:{legend:{display:true, position:'top', labels:{usePointStyle:true, pointStyle:'circle', boxWidth:8, font:{size:10.5}}}, datalabels:{display:false}}});
+  const cnt = tipos.map(t=> all.filter(d=>d.t===t).length);
+  const nz = nonZeroSlices(tipos, cnt, tipos.map(lmTipoColor));
+  mkChart(`chart-${p.id}-lm-tipo`, 'doughnut', {labels:nz.labels, datasets:[{data:nz.values, backgroundColor:nz.colors}]}, {plugins:{legend:{position:'right', labels:{usePointStyle:true, pointStyle:'circle', boxWidth:8, font:{size:10.5}}}, datalabels:{formatter:v=> v}}});
+}
+function lmSetNoTiene(projectId, on){ runMutation(fresh=>{ const p=findProject(projectId,fresh); if(!p) return; p.listaMaestra = {...(p.listaMaestra||{}), noTiene:on}; }); }
+
+/* ---------- Agregar al Avance documental del área ---------- */
+function lmFollow(projectId, tipo, code){
+  const p = findProject(projectId); const d = lmList(p, tipo).find(x=>x.c===code); if(!d) return;
+  const a = lmAreaOf(p, d.p); if(!a){ alert('Primero vincula este proceso a un área (⚙ Configurar).'); return; }
+  const id = uid();
+  runMutation(fresh=>{
+    const pp = findProject(projectId, fresh); const ar = pp && findArea(pp, a.key); if(!ar) return;
+    if((ar.docs||[]).some(x=> String(x.code||'').toUpperCase()===code.toUpperCase())) return;
+    ar.docs.push({id, code:d.c, name:d.n, tipo:d.t, elaborado: d.e==='V'? 100 : 0, revisado:0, registros: d.t==='Formato'? (d.g? 100 : 0) : null, nota:''});
+  });
+  showToast(`Agregado al Avance documental de ${a.label}`);
+}
+
+/* ---------- Exportar resumen ---------- */
+function lmExportCSV(projectId){
+  const p = findProject(projectId); const st = window.__lm; const all = lmList(p, st.tipo);
+  const q = v=> `"${String(v==null?'':v).replace(/"/g,'""')}"`;
+  const rows = [['Código','Documento','Tipo','Proceso','Área del dashboard','Versión','Fecha de actualización','Responsable','Estado','Con registros','Sin actualizar > '+lmAnios(p)+' años']];
+  all.forEach(d=> rows.push([d.c, d.n, d.t, d.p, (lmAreaOf(p,d.p)||{}).label||'', d.v, fmtDate(d.f), d.r, LM_EST[d.e||''][0], d.t==='Formato'? (d.g?'Sí':'No') : '', lmViejo(p,d)?'Sí':'']));
+  const csv = '﻿' + rows.map(r=> r.map(q).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = `Lista_maestra_${st.tipo}_${(p.empresa||'cliente').replace(/[^\w\-]+/g,'_')}_${todayISO()}.csv`; a.click();
+  setTimeout(()=> URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------- Asistente de importación ---------- */
+let lmImp = null;
+const LM_SYN = {
+  'sig':['sig','sistema integrado','sistema integrado de gestion','ssoma','sgsst','sst','sga','gestion','calidad sig','sgi'],
+  'recursos humanos':['rrhh','rh','gestion humana','talento humano','personal','administracion'],
+  'control de calidad':['calidad','cc','aseguramiento de calidad','qa','qc'],
+  'compras':['logistica','compras logistica','abastecimiento','compras · logistica','compras - logistica','compras y logistica'],
+  'almacen':['almacenes','alm'], 'mantenimiento':['mto','mant'], 'ingenieria':['ing','diseno'], 'produccion':['pro','operaciones','fabricacion'],
+  'comercial':['ventas','com','comercializacion'], 'ti':['tecnologia','sistemas','tecnologias de la informacion','it','informatica'], 'pcp':['planificacion','planeamiento','planificacion y control de la produccion']
+};
+function lmMatchArea(p, proc, prefixes){
+  const n = lmNorm(proc); const areas = p.areas.filter(a=>a.key!=='OLATI_INTERNO');
+  const syn = Object.entries(LM_SYN).find(([k,v])=> k===n || v.includes(n));
+  const names = new Set([n, ...(syn? [syn[0], ...syn[1]] : [])]);
+  let a = areas.find(x=> names.has(lmNorm(x.label)) || names.has(lmNorm(x.key)));
+  if(!a) a = areas.find(x=> lmNorm(x.label).split(/[·\-\/,y ]+/).filter(Boolean).some(w=> w.length>2 && names.has(w)));
+  if(!a && prefixes) a = areas.find(x=> prefixes.some(pf=> lmNorm(x.key)===lmNorm(pf)));
+  return a || null;
+}
+function openLMImport(projectId, tipo){
+  lmImp = {projectId, step:1, tipo: tipo||null, modo:'actualizar', res:null, file:null};
+  renderLMImport(); openModal('overlayLM');
+}
+async function lmImportFile(input){
+  const file = input.files[0]; if(!file) return;
+  const box = document.getElementById('lmBody'); box.querySelector('.lm-drop').classList.add('busy');
+  try{
+    const sheets = await readXlsx(file);
+    const res = lmBuild(sheets);
+    lmImp.file = file.name; lmImp.res = res;
+    if(!lmImp.tipo) lmImp.tipo = res.tipoLista;
+    const p = findProject(lmImp.projectId); const L = lmData(p);
+    lmImp.map = {};
+    res.procesos.forEach(pr=>{
+      const prefixes = Array.from(new Set(res.docs.filter(d=>d.p===pr).map(d=> d.c.split(/[-_ ]/)[0])));
+      const prev = (L.procMap||{})[pr]; const m = prev && findArea(p, prev) ? findArea(p, prev) : lmMatchArea(p, pr, prefixes);
+      lmImp.map[pr] = m? {accion:'area', area:m.key, nombre:m.label} : {accion:'nueva', area:'', nombre: pr.replace(/\s+/g,' ').trim()};
+    });
+    lmImp.step = res.docs.length? 2 : 1;
+    if(!res.docs.length) lmImp.error = res.nota;
+  }catch(err){ lmImp.error = 'No se pudo leer el archivo: '+err.message; }
+  renderLMImport();
+}
+function renderLMImport(){
+  const p = findProject(lmImp.projectId); const body = document.getElementById('lmBody'); const foot = document.getElementById('lmFoot');
+  document.getElementById('lmSteps').innerHTML = ['Subir archivo','Revisar procesos y áreas','Listo'].map((s,i)=>`<span class="${lmImp.step===i+1?'on':lmImp.step>i+1?'done':''}"><b>${lmImp.step>i+1?'✓':i+1}</b>${s}</span>`).join('<i></i>');
+  if(lmImp.step===1){
+    body.innerHTML = `
+      ${lmImp.error? `<div class="cap-info" style="background:#fef2f2;color:#991b1b;">${esc(lmImp.error)}</div>` : ''}
+      <label class="lm-drop"><input type="file" accept=".xlsx" onchange="lmImportFile(this)">
+        <span class="ld-ico">📊</span><b>Selecciona la lista maestra (.xlsx)</b>
+        <small>Puede tener una hoja por proceso o una sola hoja con secciones. Se leen: Código, Descripción, Versión, Fecha, Tipo, Responsable y Estado.</small>
+        <span class="ld-busy">Leyendo archivo…</span></label>
+      <div class="cap-info">🔒 <b>No se borra nada:</b> las áreas, actividades y el avance documental se conservan. Solo se agregan o actualizan documentos de la lista maestra.</div>`;
+    foot.innerHTML = `<button class="btn-cancel" onclick="closeModal('overlayLM')">Cancelar</button>`;
+    return;
+  }
+  if(lmImp.step===2){
+    const r = lmImp.res; const areas = p.areas.filter(a=>a.key!=='OLATI_INTERNO');
+    const prev = lmList(p, lmImp.tipo); const prevCodes = new Set(prev.map(d=>d.c.toUpperCase()));
+    const nuevos = r.docs.filter(d=> !prevCodes.has(d.c.toUpperCase())).length;
+    const est = {V:0,NV:0,NA:0,'':0}; r.docs.forEach(d=> est[d.e||'']++);
+    const nNew = Object.values(lmImp.map).filter(m=>m.accion==='nueva').length;
+    body.innerHTML = `
+      <div class="lm-sum">
+        <div><b>${r.docs.length}</b><span>documentos</span></div><div><b>${r.procesos.length}</b><span>procesos</span></div>
+        <div><b style="color:#15803d">${est.V}</b><span>vigentes</span></div><div><b style="color:#b91c1c">${est.NV}</b><span>no vigentes</span></div>
+        <div><b style="color:#c2410c">${r.docs.filter(d=>d.g).length}</b><span>formatos con registros</span></div>
+      </div>
+      <div class="cap-info">📄 <b>${esc(lmImp.file)}</b>${r.hojas>1? ` · ${r.hojas} hojas de proceso`:''}${r.descartada? ' · se omitió la hoja consolidada para no duplicar' : ''}.</div>
+      <div class="field-row">
+        <div class="field"><label>Tipo de lista</label><select onchange="lmImp.tipo=this.value; renderLMImport()">
+          <option value="internos" ${lmImp.tipo==='internos'?'selected':''}>📁 Documentos internos</option><option value="externos" ${lmImp.tipo==='externos'?'selected':''}>🌐 Documentos externos</option></select></div>
+        <div class="field"><label>¿Qué hacer con la lista actual${prev.length? ` (${prev.length} doc.)`:''}?</label><select onchange="lmImp.modo=this.value; renderLMImport()" ${prev.length?'':'disabled'}>
+          <option value="actualizar" ${lmImp.modo==='actualizar'?'selected':''}>Actualizar: agrega nuevos y actualiza los existentes (recomendado)</option>
+          <option value="reemplazar" ${lmImp.modo==='reemplazar'?'selected':''}>Reemplazar la lista ${lmImp.tipo} completa</option></select>
+          ${prev.length? `<div class="hint">${nuevos} documento(s) nuevo(s) · ${r.docs.length-nuevos} se actualizarán${lmImp.modo==='actualizar'? ` · ${prev.filter(d=> !r.docs.some(x=>x.c.toUpperCase()===d.c.toUpperCase())).length} que no están en el archivo se conservan` : ''}</div>` : ''}</div>
+      </div>
+      <label class="lm-label">Procesos encontrados → áreas del dashboard</label>
+      <div class="lm-map">
+        <div class="lm-mh"><span>Proceso en la lista</span><span>Docs</span><span>Vincular con</span><span>Nombre del área en el dashboard</span></div>
+        ${r.procesos.map((pr,i)=>{ const m = lmImp.map[pr]; const n = r.docs.filter(d=>d.p===pr).length; const a = m.accion==='area'? findArea(p, m.area) : null; return `
+          <div class="lm-mr ${m.accion}">
+            <b title="${esc(pr)}">${esc(pr)}</b><span class="lm-n">${n}</span>
+            <select onchange="lmMapSet(${i}, this.value)">
+              ${areas.map(a=>`<option value="area:${a.key}" ${m.accion==='area' && m.area===a.key?'selected':''}>Área existente: ${esc(a.label)}</option>`).join('')}
+              <option value="nueva" ${m.accion==='nueva'?'selected':''}>＋ Crear área nueva</option>
+              <option value="no" ${m.accion==='no'?'selected':''}>No vincular (solo lista maestra)</option>
+            </select>
+            ${m.accion==='no'? '<span class="hint">—</span>' : `<input value="${esc(m.nombre)}" oninput="lmImp.map['${jsq(pr)}'].nombre=this.value" title="${m.accion==='area'? 'Si cambias el nombre, el área se renombra (sus datos se conservan)' : 'Nombre de la nueva área'}">`}
+            ${a && lmNorm(m.nombre)!==lmNorm(a.label)? '<small class="lm-ren">se renombrará</small>' : m.accion==='nueva'? '<small class="lm-new">nueva</small>' : '<small></small>'}
+          </div>`; }).join('')}
+      </div>
+      <div class="hint" style="margin-top:8px;">Las coincidencias se detectaron por nombre y por prefijo de código (ej. CC- → Calidad). Revisa y ajusta lo que necesites. ${nNew? `Se crearán <b>${nNew}</b> área(s) nueva(s).` : ''}</div>
+      <label class="checkline lm-check" style="margin-top:12px;"><input type="checkbox" id="lmAddDocs"><span>Agregar también al <b>Avance documental</b> de cada área los manuales, políticas, procedimientos e instructivos vigentes que aún no estén (opcional; se pueden agregar uno por uno con “＋ Seguir”).</span></label>`;
+    foot.innerHTML = `<button class="btn-cancel" onclick="lmImp.step=1; lmImp.error=''; renderLMImport()">← Otro archivo</button><button class="btn-save" onclick="lmApply()">Importar ${r.docs.length} documentos</button>`;
+    return;
+  }
+  if(lmImp.step===3){
+    body.innerHTML = `<div class="lm-done"><div class="eb-ico">✅</div><h4>Lista maestra importada</h4><p>${esc(lmImp.msg||'')}</p></div>`;
+    foot.innerHTML = `<button class="btn-save" onclick="closeModal('overlayLM'); goTo('${lmImp.projectId}','__lm')">Ver lista maestra</button>`;
+  }
+}
+function lmMapSet(i, v){
+  const pr = lmImp.res.procesos[i]; const p = findProject(lmImp.projectId); const m = lmImp.map[pr];
+  if(v.startsWith('area:')){ const a = findArea(p, v.slice(5)); lmImp.map[pr] = {accion:'area', area:a.key, nombre:a.label}; }
+  else if(v==='nueva') lmImp.map[pr] = {accion:'nueva', area:'', nombre: (m.accion==='nueva' && m.nombre) || pr};
+  else lmImp.map[pr] = {accion:'no', area:'', nombre:''};
+  renderLMImport();
+}
+function lmApply(){
+  const {projectId, tipo, modo, res, map, file} = lmImp;
+  const addDocs = document.getElementById('lmAddDocs').checked;
+  const p0 = findProject(projectId);
+  // claves para áreas nuevas (se calculan antes para que la transacción sea determinista)
+  const used = new Set(p0.areas.map(a=>a.key)); const newKeys = {};
+  const palette = ['#0d8a7a','#2563eb','#c17d0e','#7c3aed','#db2777','#0891b2','#16a34a','#ea580c','#4f46e5','#be123c','#0f766e','#a16207'];
+  let ci = p0.areas.length;
+  Object.entries(map).forEach(([pr,m])=>{ if(m.accion!=='nueva') return; let base = lmNorm(m.nombre||pr).toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,18)||'AREA'; let k = base, n=2; while(used.has(k)) k = base+'_'+(n++); used.add(k); newKeys[pr] = {key:k, color: palette[(ci++)%palette.length]}; });
+  const fecha = new Date().toISOString();
+  const KEY_TIPOS = ['Manual','Política','Procedimiento','Instructivo'];
+  let creadas = 0, renombradas = 0, agregadosAD = 0;
+  runMutation(fresh=>{
+    const p = findProject(projectId, fresh); if(!p) return;
+    const L = p.listaMaestra = p.listaMaestra || {};
+    L.procMap = L.procMap || {}; L.noTiene = false;
+    creadas = 0; renombradas = 0; agregadosAD = 0;
+    Object.entries(map).forEach(([pr,m])=>{
+      if(m.accion==='area'){ const a = findArea(p, m.area); if(a){ if(m.nombre && m.nombre.trim() && m.nombre.trim()!==a.label){ a.label = m.nombre.trim(); renombradas++; } L.procMap[pr] = a.key; } }
+      else if(m.accion==='nueva'){ const nk = newKeys[pr]; if(!findArea(p, nk.key)){ p.areas.push({key:nk.key, label:(m.nombre||pr).trim(), color:nk.color, responsableId:'', responsable2Id:'', docs:[], activities:[]}); creadas++; } L.procMap[pr] = nk.key; }
+      else delete L.procMap[pr];
+    });
+    const cur = (L[tipo] && L[tipo].docs) || [];
+    let docs;
+    if(modo==='reemplazar' || !cur.length) docs = res.docs.map(d=>({...d}));
+    else { const m = new Map(cur.map(d=>[d.c.toUpperCase(), d])); res.docs.forEach(d=> m.set(d.c.toUpperCase(), {...d})); docs = Array.from(m.values()); }
+    L[tipo] = {archivo:file, fecha, docs};
+    if(addDocs){
+      res.docs.filter(d=> KEY_TIPOS.includes(d.t) && d.e!=='NV').forEach(d=>{
+        const a = L.procMap[d.p] && findArea(p, L.procMap[d.p]); if(!a) return;
+        if((a.docs||[]).some(x=> String(x.code||'').toUpperCase()===d.c.toUpperCase())) return;
+        a.docs.push({id:'lm'+uid(), code:d.c, name:d.n, tipo:d.t, elaborado: d.e==='V'? 100 : 0, revisado:0, registros:null, nota:''}); agregadosAD++;
+      });
+    }
+  }).then(()=>{
+    lmImp.msg = `${res.docs.length} documentos ${tipo} en ${res.procesos.length} procesos.` + (creadas? ` Se crearon ${creadas} área(s).` : '') + (renombradas? ` Se renombraron ${renombradas} área(s).` : '') + (agregadosAD? ` ${agregadosAD} documento(s) agregados al Avance documental.` : '');
+    lmImp.step = 3; window.__lm.tipo = tipo; window.__lm.proc=''; renderLMImport();
+  });
+}
+
+/* ---------- Configuración (link, años de revisión, vínculos proceso → área) ---------- */
+function openLMSettings(projectId){
+  const p = findProject(projectId); const L = lmData(p);
+  const procs = Array.from(new Set([...lmList(p,'internos'), ...lmList(p,'externos')].map(d=>d.p)));
+  const areas = p.areas.filter(a=>a.key!=='OLATI_INTERNO');
+  document.getElementById('lmsBody').innerHTML = `
+    <div class="field"><label>Link a la lista maestra completa (Drive, OneDrive, SharePoint…)</label><input id="lmsLink" value="${esc(L.link||'')}" placeholder="https://…"></div>
+    <div class="field"><label>Alertar documentos sin actualizar hace más de</label><select id="lmsAnios">${[1,2,3,4,5].map(n=>`<option value="${n}" ${lmAnios(p)===n?'selected':''}>${n} año${n>1?'s':''}</option>`).join('')}</select></div>
+    ${procs.length? `<label class="lm-label">Procesos de la lista → áreas del dashboard</label>
+    <div class="lm-map compact">${procs.map((pr,i)=>`<div class="lm-mr"><b>${esc(pr)}</b><select class="lms-map" data-pr="${esc(pr)}"><option value="">— Sin vincular —</option>${areas.map(a=>`<option value="${a.key}" ${(L.procMap||{})[pr]===a.key?'selected':''}>${esc(a.label)}</option>`).join('')}</select></div>`).join('')}</div>` : ''}
+    <div class="lm-danger">${['internos','externos'].filter(t=> lmList(p,t).length).map(t=>`<button class="btn-delete-inline" onclick="lmClear('${p.id}','${t}')">Borrar la lista de documentos ${t}</button>`).join('')}</div>`;
+  window.__lmsP = projectId;
+  openModal('overlayLMS');
+}
+function saveLMSettings(){
+  const projectId = window.__lmsP;
+  const link = document.getElementById('lmsLink').value.trim(), anios = +document.getElementById('lmsAnios').value;
+  const map = {}; document.querySelectorAll('.lms-map').forEach(s=>{ if(s.value) map[s.dataset.pr] = s.value; });
+  runMutation(fresh=>{ const p = findProject(projectId, fresh); if(!p) return; const L = p.listaMaestra = p.listaMaestra||{}; L.link = link; L.revAnios = anios; L.procMap = {...(L.procMap||{}), ...map};
+    document.querySelectorAll('.lms-map').forEach(s=>{ if(!s.value) delete L.procMap[s.dataset.pr]; }); });
+  closeModal('overlayLMS');
+}
+function lmClear(projectId, tipo){
+  if(!confirm(`¿Borrar la lista de documentos ${tipo} de este proyecto? Las áreas y su avance documental NO se tocan.`)) return;
+  runMutation(fresh=>{ const p = findProject(projectId, fresh); if(p && p.listaMaestra) delete p.listaMaestra[tipo]; });
+  closeModal('overlayLMS');
+}
+
+/* ---------- Documento manual ---------- */
+let lmDocCtx = null;
+function openLMDoc(projectId, code){
+  const p = findProject(projectId); const tipo = window.__lm.tipo;
+  const d = code? lmList(p, tipo).find(x=>x.c===code) : null;
+  lmDocCtx = {projectId, tipo, code};
+  const procs = Array.from(new Set(lmList(p,tipo).map(x=>x.p).concat(p.areas.filter(a=>a.key!=='OLATI_INTERNO').map(a=>a.label))));
+  const tipos = Array.from(new Set(Object.values(LM_TIPO_SECC).concat(lmList(p,tipo).map(x=>x.t))));
+  document.getElementById('lmdTitle').textContent = d? 'Editar documento' : `Nuevo documento ${tipo==='externos'?'externo':'interno'}`;
+  document.getElementById('lmdBody').innerHTML = `
+    <div class="field-row"><div class="field"><label>Código</label><input id="lmd_c" value="${esc(d?d.c:'')}" placeholder="Ej. SIG-P-001"></div>
+      <div class="field"><label>Versión</label><input id="lmd_v" value="${esc(d?d.v:'')}" placeholder="00"></div></div>
+    <div class="field"><label>Nombre del documento</label><input id="lmd_n" value="${esc(d?d.n:'')}"></div>
+    <div class="field-row"><div class="field"><label>Tipo</label><input id="lmd_t" list="lmdTipos" value="${esc(d?d.t:'Procedimiento')}"><datalist id="lmdTipos">${tipos.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
+      <div class="field"><label>Proceso</label><input id="lmd_p" list="lmdProcs" value="${esc(d?d.p:(window.__lm.proc||''))}"><datalist id="lmdProcs">${procs.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div></div>
+    <div class="field-row3"><div class="field"><label>Fecha de actualización</label><input type="date" id="lmd_f" value="${esc(d?d.f:'')}"></div>
+      <div class="field"><label>Estado</label><select id="lmd_e">${[['V','Vigente'],['NA','No actualizado'],['NV','No vigente'],['','Sin estado']].map(([k,l])=>`<option value="${k}" ${(d?d.e:'V')===k?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="field"><label>Registros en uso</label><select id="lmd_g"><option value="0">No</option><option value="1" ${d&&d.g?'selected':''}>Sí</option></select></div></div>
+    <div class="field"><label>Responsable</label><input id="lmd_r" value="${esc(d?d.r:'')}"></div>`;
+  document.getElementById('lmdDelete').style.display = d? 'inline-block':'none';
+  openModal('overlayLMDoc');
+}
+function saveLMDoc(){
+  const {projectId, tipo, code} = lmDocCtx; const v = id=> document.getElementById(id).value.trim();
+  const d = {c:v('lmd_c'), n:v('lmd_n'), v:v('lmd_v'), f:v('lmd_f'), t:v('lmd_t')||'Otro', p:v('lmd_p')||'General', r:v('lmd_r'), e:document.getElementById('lmd_e').value, g: v('lmd_g')==='1'};
+  if(!d.c || !d.n){ alert('Completa el código y el nombre.'); return; }
+  runMutation(fresh=>{
+    const p = findProject(projectId, fresh); if(!p) return; const L = p.listaMaestra = p.listaMaestra||{};
+    L.noTiene = false; L[tipo] = L[tipo] || {archivo:'', fecha:new Date().toISOString(), docs:[]};
+    const docs = L[tipo].docs; const i = docs.findIndex(x=> x.c===(code||d.c));
+    if(i>-1) docs[i] = d; else docs.push(d);
+    if(!(L.procMap||{})[d.p]){ const a = p.areas.find(x=> lmNorm(x.label)===lmNorm(d.p)); if(a){ L.procMap = L.procMap||{}; L.procMap[d.p] = a.key; } }
+  });
+  closeModal('overlayLMDoc');
+}
+function deleteLMDoc(){
+  const {projectId, tipo, code} = lmDocCtx; if(!confirm('¿Quitar este documento de la lista maestra?')) return;
+  runMutation(fresh=>{ const p = findProject(projectId, fresh); const L = p && p.listaMaestra; if(L && L[tipo]) L[tipo].docs = L[tipo].docs.filter(x=>x.c!==code); });
+  closeModal('overlayLMDoc');
+}
+
+/* ---------- Resumen de la lista maestra dentro de cada área ---------- */
+function lmAreaChip(p, area){
+  const procs = Object.entries(lmData(p).procMap||{}).filter(([pr,k])=> k===area.key).map(([pr])=>pr);
+  if(!procs.length) return '';
+  const docs = ['internos','externos'].flatMap(t=> lmList(p,t)).filter(d=> procs.includes(d.p));
+  if(!docs.length) return '';
+  const s = lmStats(p, docs);
+  return `<button class="lm-chip" onclick="window.__lm.proc='${jsq(procs[0])}'; window.__lm.tipo=lmList(findProject('${p.id}'),'internos').some(d=>d.p==='${jsq(procs[0])}')?'internos':'externos'; goTo('${p.id}','__lm')" title="Ver en la lista maestra">
+    📚 Lista maestra: <b>${docs.length}</b> documentos · <span style="color:#15803d">${s.pctVig}% vigentes</span>${s.viejos? ` · <span style="color:#b45309">${s.viejos} por revisar</span>` : ''} ›</button>`;
+}
 
 </script>
 </body>
