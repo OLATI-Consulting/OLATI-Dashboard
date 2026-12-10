@@ -1362,6 +1362,31 @@
 .pg-hr i{color:#475569;margin-left:4px;} .pg-hr em{color:#b45309;font-style:normal;font-weight:600;}
 @media (max-width:700px){.pg-list{grid-template-columns:1fr;}}
 
+/* ===== Unidad del proyecto + lista maestra en el área ===== */
+.pj-unid{display:flex;gap:8px;flex-wrap:wrap;} .pj-unid select{flex:1 1 180px;} .pj-unid input{flex:1 1 150px;}
+.u-tag{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#e0f2fe;color:#0369a1;border-radius:6px;padding:2px 7px;margin-right:6px;}
+.lmd-po{display:block;margin-top:4px;color:#64748b;font-size:11.5px;}
+.lm-link{border:1px dashed #f59e0b;background:#fffbeb;color:#b45309;border-radius:8px;font-size:11.5px;font-weight:600;padding:3px 8px;cursor:pointer;}
+.lmv{background:#f8fbff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px;margin:10px 0 14px;}
+.lmv-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;} .lmv-row input{flex:1 1 150px;} .lmv-row select{flex:1 1 170px;}
+.lmv-row .add-btn[disabled]{opacity:.45;cursor:not-allowed;}
+.lmv-ck{display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:8px;color:#334155;font-weight:400;}
+.lmv-prev{font-size:12.5px;color:#1e3a8a;margin-top:6px;} .lmv-prev small{color:#64748b;}
+.lap{border:1px solid #dbe7f6;border-left:4px solid #0ea5e9;border-radius:14px;background:linear-gradient(135deg,#ffffff,#f3f9ff);margin:0 0 14px;overflow:hidden;}
+.lap.empty{padding:12px 14px;font-size:13px;color:#475569;border-left-color:#f59e0b;background:#fffdf5;}
+.lap-h{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:none;background:none;cursor:pointer;font:inherit;text-align:left;}
+.lap-h:hover{background:#eef6ff;}
+.lap-t{font-weight:700;color:#0f2340;font-size:14px;}
+.lap-ks{display:flex;gap:12px;flex-wrap:wrap;margin-left:6px;}
+.lap-k{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#475569;}
+.lap-k i{width:46px;height:6px;border-radius:5px;background:linear-gradient(90deg,var(--c) var(--v),#e5eaf2 var(--v));display:inline-block;}
+.lap-k small{color:#94a3b8;}
+.lap-go{margin-left:auto;font-size:12.5px;font-weight:600;color:#0369a1;padding:4px 8px;border-radius:8px;}
+.lap-go:hover{background:#e0f2fe;}
+.lap-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;}
+.lmv-row input,.lmv-row select{padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font:inherit;font-size:13.5px;background:#fff;color:#1e293b;outline:none;}
+.lmv-row input:focus,.lmv-row select:focus{border-color:#1487c4;box-shadow:0 0 0 3px rgba(20,135,196,.12);}
+
 </style>
 </head>
 <body>
@@ -1439,6 +1464,12 @@
         <select id="pjEstado"><option value="activo">Activo</option><option value="pausado">Pausado</option><option value="cerrado">Cerrado</option></select>
       </div>
     </div>
+    <div class="field"><label>¿Cómo se organiza el seguimiento de este cliente?</label>
+      <div class="pj-unid">
+        <select id="pjUnidad" onchange="syncPjUnidad()"><option value="proceso">Por procesos</option><option value="area">Por áreas</option><option value="sede">Por sedes</option><option value="otro">Personalizado…</option></select>
+        <input id="pjUnidadS" placeholder="Nombre en singular (ej. Gerencia)"><input id="pjUnidadPl" placeholder="Plural (ej. Gerencias)">
+      </div>
+      <small class="muted">Así se llamarán en el menú izquierdo, en la lista maestra y en los informes. Los documentos de la lista maestra se vinculan a uno de ellos.</small></div>
     <div class="field"><label>Contacto en el cliente</label><input id="pjContacto" placeholder="Nombre y cargo"></div>
     <div class="field"><label>Notas / alcance</label><textarea id="pjNotas" placeholder="Alcance del servicio, observaciones generales..."></textarea></div>
     <div class="field"><label>Logo del cliente (para informes) — sube una imagen</label>
@@ -2137,9 +2168,9 @@ function renderSidebar(){
       <button class="side-item ${currentAreaKey==='__gantt'?'active':''}" data-area="__gantt" style="--ac:#f59e0b" title="Cronograma (Gantt)"><span class="si-ico">${ICONS.gantt}</span><span class="si-txt">Cronograma (Gantt)</span>${(()=>{ const n = gLeafInfo(p).filter(x=> !x.t.milestone && (Number(x.t.pct)||0)<100 && gPlanned(x.t)!==null && gPlanned(x.t)-(Number(x.t.pct)||0)>=15).length; return n? `<span class="si-badge warn" title="${n} tarea(s) atrasada(s)">${n}</span>` : ''; })()}</button>
       <button class="side-item ${currentAreaKey==='__capac'?'active':''}" data-area="__capac" style="--ac:#22c55e" title="Capacitaciones"><span class="si-ico">${ICONS.cap}</span><span class="si-txt">Capacitaciones</span>${(()=>{ const s = capStats(p); return s.proximas? `<span class="si-badge info" title="${s.proximas} en los próximos 7 días">${s.proximas}</span>` : ''; })()}</button>
       <button class="side-item ${currentAreaKey==='__lm'?'active':''}" data-area="__lm" style="--ac:#0ea5e9" title="Lista maestra de documentos"><span class="si-ico">${ICONS.book}</span><span class="si-txt">Lista maestra</span>${(()=>{ const n = lmList(p,'internos').length + lmList(p,'externos').length; return n? `<span class="si-count">${n}</span>` : ''; })()}</button>`) +
-    sideGroup('areas', 'Áreas', true, `
+    sideGroup('areas', U(p).pl, true, `
       ${p.areas.map(a=> item(a.key, a.label, a.color, areaVencidas(a))).join('')}
-      <button class="side-item add" id="sideAddArea"><span class="si-ico">${ICONS.plus}</span><span class="si-txt">Agregar área</span></button>`) +
+      <button class="side-item add" id="sideAddArea"><span class="si-ico">${ICONS.plus}</span><span class="si-txt">Agregar ${U(p).s_l}</span></button>`) +
     sideGroup('tools', 'Herramientas', true, `<div class="tiles">
       ${tile('t-cal','cal','Calendario','#3b82f6')}
       ${tile('t-people','people','Personas','#14b8a6')}
@@ -2188,6 +2219,7 @@ function isPrinting(){
   return c.contains('printing-current') || c.contains('printing-all') || c.contains('printing-custom');
 }
 function renderAll(){
+  try{ lmSyncAll(); }catch(e){ console.warn(e); }
   const printing = isPrinting();
   if(printing) currentView = 'project';
   const viewKey = currentView==='portfolio' ? 'portfolio' : currentProjectId + '|' + currentAreaKey;
@@ -2562,6 +2594,8 @@ function openProjectModal(project){
   document.getElementById('pjEstado').value = project? (project.estado||'activo') : 'activo';
   document.getElementById('pjContacto').value = project? (project.contacto||'') : '';
   document.getElementById('pjNotas').value = project? (project.notas||'') : '';
+  { const u = (project && project.unidad) || {tipo: project? 'area' : 'proceso'};
+    document.getElementById('pjUnidad').value = u.tipo||'area'; document.getElementById('pjUnidadS').value = u.s||''; document.getElementById('pjUnidadPl').value = u.pl||''; syncPjUnidad(); }
   document.getElementById('pjColor').value = project? (project.color||'#132a43') : '#132a43';
   document.getElementById('pjLogoData').value = project? (project.logo||'') : '';
   document.getElementById('pjLogoFile').value = '';
@@ -2659,7 +2693,8 @@ document.getElementById('pjSaveBtn').addEventListener('click', ()=>{
     contacto: document.getElementById('pjContacto').value.trim(),
     notas: document.getElementById('pjNotas').value.trim(),
     color: document.getElementById('pjColor').value,
-    logo: document.getElementById('pjLogoData').value
+    logo: document.getElementById('pjLogoData').value,
+    unidad: (()=>{ const t = document.getElementById('pjUnidad').value; const s = document.getElementById('pjUnidadS').value.trim(); return t==='otro' && s? {tipo:t, s, pl: document.getElementById('pjUnidadPl').value.trim()} : {tipo: t==='otro'? 'area' : t}; })()
   };
   const newProjId = uid();
   if(!id){ currentProjectId = newProjId; currentAreaKey = 'general'; currentView = 'project'; } else { currentProjectId = id; }
@@ -2697,13 +2732,13 @@ function areaMembersChecks(project, areaKey){
 function openAreaModal(project){
   areaModalProjectId = project.id;
   areaEditingKey = null;
-  document.getElementById('areaModalTitle').textContent = 'Nueva área';
+  document.getElementById('areaModalTitle').textContent = `Agregar ${U(project).s_l}`;
   document.getElementById('areaEditKey').value = '';
   document.getElementById('areaNombre').value = '';
   document.getElementById('areaResponsable').innerHTML = personOptionsHTML(project, '');
   document.getElementById('areaResponsable2').innerHTML = personOptionsHTML(project, '');
   document.getElementById('areaMembers').innerHTML = areaMembersChecks(project, null);
-  document.getElementById('areaSaveBtn').textContent = 'Crear área';
+  document.getElementById('areaSaveBtn').textContent = `Crear ${U(project).s_l}`;
   openModal('overlayArea');
 }
 function openAreaEditModal(projectId, areaKey){
@@ -2711,7 +2746,7 @@ function openAreaEditModal(projectId, areaKey){
   const area = findArea(project, areaKey);
   areaModalProjectId = projectId;
   areaEditingKey = areaKey;
-  document.getElementById('areaModalTitle').textContent = 'Editar área';
+  document.getElementById('areaModalTitle').textContent = `Editar ${U(project).s_l}`;
   document.getElementById('areaEditKey').value = areaKey;
   document.getElementById('areaNombre').value = area.label;
   document.getElementById('areaResponsable').innerHTML = personOptionsHTML(project, area.responsableId || '');
@@ -4851,11 +4886,11 @@ function attendanceMatrix(p){
       <td class="am-tot"><span>${st.realizadas}/${st.registradas}</span></td></tr>`;
   }).join('');
   return `<div class="docs-section att-matrix">
-    <div class="section-head"><h3 class="section-title">Asistencia a reuniones semanales por área</h3>
+    <div class="section-head"><h3 class="section-title">Asistencia a reuniones semanales por ${U(p).s_l}</h3>
       <button class="add-btn" onclick="openProgModal('${p.id}', getCurrentWeekRange().start)">📅 Programar reuniones de la semana</button>
       <div class="am-legend"><span><i style="background:#178a4c"></i>≥80%</span><span><i style="background:#c17d0e"></i>50–79%</span><span><i style="background:#c22b2b"></i>&lt;50%</span><span><i class="x"></i>No hubo reunión</span><span><i class="n"></i>Sin registro</span><span><i class="np"></i>No programada</span></div></div>
     <div class="am-wrap"><table class="am-table">
-      <thead><tr><th>Área</th>${wks.map(w=>progHead(p, w)).join('')}<th title="Asistencia de los integrantes (registrada por persona)">% asist.</th><th title="Reuniones realizadas / reuniones programadas">Reuniones</th></tr></thead>
+      <thead><tr><th>${U(p).s}</th>${wks.map(w=>progHead(p, w)).join('')}<th title="Asistencia de los integrantes (registrada por persona)">% asist.</th><th title="Reuniones realizadas / reuniones programadas">Reuniones</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     <div class="charts-row single"><div class="chart-card"><h4>Reuniones realizadas y asistencia por área</h4><canvas id="chart-${p.id}-att"></canvas></div></div>
   </div>`;
@@ -4903,12 +4938,12 @@ function renderAreaView(p, area){
     <div class="view-head">
       <div>
         <h3 class="vh">${esc(area.label)}</h3>
-        <p>Responsable del área: <b>${personName(p, area.responsableId) || area.responsable || '— sin asignar'}${area.responsable2Id? ' y ' + personName(p, area.responsable2Id) : ''}</b></p>
+        <p><span class="u-tag">${U(p).s}</span> Responsable: <b>${personName(p, area.responsableId) || area.responsable || '— sin asignar'}${area.responsable2Id? ' y ' + personName(p, area.responsable2Id) : ''}</b></p>
         <div class="members-row">${members.length? members.map(m=>avatar(m)).join('') + `<span>${members.length} integrante(s)</span>` : '<span class="muted">Sin integrantes vinculados</span>'}
           <button class="link-btn" onclick="openAreaEditModal('${p.id}','${area.key}')">Gestionar integrantes</button></div>
       </div>
       <div style="display:flex;gap:8px;">
-        <button class="add-btn ghost" onclick="openAreaEditModal('${p.id}','${area.key}')">✎ Editar área</button>
+        <button class="add-btn ghost" onclick="openAreaEditModal('${p.id}','${area.key}')">✎ Editar ${U(p).s_l}</button>
         <button class="add-btn ghost" onclick="deleteArea('${p.id}','${area.key}')">Eliminar área</button>
       </div>
     </div>
@@ -4966,13 +5001,14 @@ function renderAreaView(p, area){
         <h3 class="section-title" style="cursor:pointer;" onclick="toggleSection('${p.id}-${area.key}-docs')"><span style="display:inline-block;width:14px;">${docsOpen?'▾':'▸'}</span> Avance documental (acumulado)</h3>
         <button class="add-btn" onclick="openDocModal('${p.id}','${area.key}', null)">+ Agregar documento</button>
       </div>
-      ${lmAreaChip(p, area)}
+
       <div class="kpi-row">
         <div class="kpi neutral"><div class="kpi-label">Total documentos</div><div class="kpi-val">${ds.total}</div></div>
         <div class="kpi ok"><div class="kpi-label">% Elaborado / Firmado</div><div class="kpi-val">${ds.elaborado}%</div></div>
         <div class="kpi proc"><div class="kpi-label">% Revisado con jefe</div><div class="kpi-val">${ds.revisado}%</div></div>
         <div class="kpi warn"><div class="kpi-label">% Con registros de uso</div><div class="kpi-val">${ds.registros}%</div></div>
       </div>
+      ${lmAreaPanel(p, area)}
       ${docsOpen ? areaDocsGrouped(p, area) : (area.docs.length? `<button class="open-table" onclick="toggleSection('${p.id}-${area.key}-docs')">Ver los ${area.docs.length} documentos ▾</button>` : '')}
     </div>
   `;
@@ -5993,7 +6029,7 @@ function lmData(p){ return p.listaMaestra || {}; }
 function lmList(p, tipo){ return ((lmData(p)[tipo]||{}).docs)||[]; }
 function lmAnios(p){ return Number(lmData(p).revAnios)||2; }
 function lmViejo(p, d){ if(!d.f || d.e==='NV') return false; return dDiff(d.f, todayISO()) > lmAnios(p)*365; }
-function lmAreaOf(p, proc){ const k = (lmData(p).procMap||{})[proc]; return k? findArea(p, k) : null; }
+function lmAreaOf(p, proc){ const k = (lmData(p).procMap||{})[proc]; const a = k && findArea(p, k); if(a) return a; const n = lmNorm(proc); return n? (p.areas||[]).find(x=> x.key!=='OLATI_INTERNO' && lmNorm(x.label)===n) || null : null; }
 function lmTracked(p){ const s = new Set(); p.areas.forEach(a=> (a.docs||[]).forEach(d=> d.code && s.add(String(d.code).trim().toUpperCase()))); return s; }
 function lmStats(p, docs){
   const tr = lmTracked(p);
@@ -6040,7 +6076,7 @@ function renderLMView(p){
   const all = lmList(p, st.tipo);
   const s = lmStats(p, all);
   const tr = lmTracked(p);
-  const procs = Array.from(new Set(all.map(d=>d.p)));
+  const procs = lmProcSort(p, Array.from(new Set(all.map(d=>d.p))));
   const tipos = Array.from(new Set(all.map(d=>d.t))).sort((a,b)=> all.filter(d=>d.t===b).length - all.filter(d=>d.t===a).length);
   const q = lmNorm(st.q);
   const f = all.filter(d=> (!st.proc || d.p===st.proc) && (!st.tipoDoc || d.t===st.tipoDoc) &&
@@ -6054,7 +6090,7 @@ function renderLMView(p){
     const seg = Object.entries(bt).sort((x,y)=>y[1]-x[1]);
     return `<button class="lm-proc ${st.proc===pr?'on':''}" style="--pc:${col}" onclick="lmSet('proc', ${st.proc===pr? "''" : `'${jsq(pr)}'`})">
       <div class="lp-top"><b>${esc(pr)}</b><span>${ds.length}</span></div>
-      <div class="lp-area">${a? `→ Área: ${esc(a.label)}` : '<i>Sin vincular a un área</i>'}</div>
+      <div class="lp-area">${a? `✓ Vinculado al menú` : `<i>⚠ Sin vincular a un ${U(p).s_l}</i>`}</div>
       <div class="lp-stack">${seg.map(([t,n])=>`<i style="flex:${n};background:${lmTipoColor(t)}" title="${esc(t)}: ${n}"></i>`).join('')}</div>
       <div class="lp-foot"><span style="color:${pctColor(ds.length? Math.round(sv/ds.length*100):null)}">● ${ds.length? Math.round(sv/ds.length*100):0}% vigente</span>${old? `<span class="lp-old">⏳ ${old} por revisar</span>`:''}</div>
     </button>`;
@@ -6083,12 +6119,12 @@ function renderLMView(p){
     <div class="lm-procs">${procs.map(procCard).join('')}</div>
     <div class="lm-filters">
       <label class="pf-search">${ICONS.search}<input type="search" id="lmQ-${p.id}" placeholder="Buscar por código, nombre o responsable…" value="${esc(st.q)}"></label>
-      <select onchange="lmSet('proc', this.value)"><option value="">Todos los procesos</option>${procs.map(x=>`<option ${st.proc===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
+      <select onchange="lmSet('proc', this.value)"><option value="">Todos los ${U(p).pl_l}</option>${procs.map(x=>`<option ${st.proc===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
       <select onchange="lmSet('tipoDoc', this.value)"><option value="">Todos los tipos</option>${tipos.map(x=>`<option ${st.tipoDoc===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
       <select onchange="lmSet('est', this.value)">${[['','Todos los estados'],['V','Vigentes'],['NV','No vigentes'],['NA','No actualizados'],['viejo','Sin actualizar > '+lmAnios(p)+' año(s)'],['reg','Formatos sin registros'],['seg','En seguimiento'],['falta','Con datos incompletos']].map(([k,l])=>`<option value="${k}" ${st.est===k?'selected':''}>${l}</option>`).join('')}</select>
       ${(st.proc||st.tipoDoc||st.est||st.q)? `<button class="link-btn" onclick="Object.assign(window.__lm,{proc:'',tipoDoc:'',est:'',q:''}); renderAll();">Limpiar filtros</button>` : ''}
       <span class="spacer"></span>
-      <div class="seg sm" title="Forma de ver la lista">${[['tipo','Tipo › Proceso'],['proceso','Proceso › Tipo'],['lista','Lista']].map(([k,l])=>`<button class="${st.modo===k?'on':''}" onclick="lmSet('modo','${k}')">${l}</button>`).join('')}</div>
+      <div class="seg sm" title="Forma de ver la lista">${[['tipo','Tipo › '+U(p).s],['proceso',U(p).s+' › Tipo'],['lista','Lista']].map(([k,l])=>`<button class="${st.modo===k?'on':''}" onclick="lmSet('modo','${k}')">${l}</button>`).join('')}</div>
       <span class="lm-count">${f.length} de ${all.length}</span>
       <button class="tb-btn" onclick="openLMDoc('${p.id}', null)">＋ Documento</button>
       <button class="tb-btn" onclick="lmExportCSV('${p.id}')">📊 Exportar resumen</button>
@@ -6116,7 +6152,7 @@ function lmSetNoTiene(projectId, on){ runMutation(fresh=>{ const p=findProject(p
 /* ---------- Agregar al Avance documental del área ---------- */
 function lmFollow(projectId, tipo, code){
   const p = findProject(projectId); const d = lmList(p, tipo).find(x=>x.c===code); if(!d) return;
-  const a = lmAreaOf(p, d.p); if(!a){ alert('Primero vincula este proceso a un área (⚙ Configurar).'); return; }
+  const a = findArea(p, lmDocArea(p, d)); if(!a){ alert(`Primero vincula el documento a un ${U(p).s_l}: edítalo (✎) y elige el ${U(p).s_l}.`); return; }
   const id = uid();
   runMutation(fresh=>{
     const pp = findProject(projectId, fresh); const ar = pp && findArea(pp, a.key); if(!ar) return;
@@ -6272,8 +6308,10 @@ function lmApply(){
     });
     const cur = (L[tipo] && L[tipo].docs) || [];
     let docs;
-    if(modo==='reemplazar' || !cur.length) docs = res.docs.map(d=>({...d}));
-    else { const m = new Map(cur.map(d=>[d.c.toUpperCase(), d])); res.docs.forEach(d=> m.set(d.c.toUpperCase(), {...d})); docs = Array.from(m.values()); }
+    const prevA = new Map(cur.filter(d=>d.a && !d._auto).map(d=>[d.c.toUpperCase(), d.a]));  // vínculos hechos a mano se respetan
+    const imp = d=>{ const x = {...d, po:d.p}; const a = prevA.get(d.c.toUpperCase()); if(a && findArea(p,a)){ x.a = a; x.p = findArea(p,a).label; } return x; };
+    if(modo==='reemplazar' || !cur.length) docs = res.docs.map(imp);
+    else { const m = new Map(cur.map(d=>[d.c.toUpperCase(), d])); res.docs.forEach(d=> m.set(d.c.toUpperCase(), imp(d))); docs = Array.from(m.values()); }
     L[tipo] = {archivo:file, fecha, docs};
     if(addDocs){
       res.docs.filter(d=> KEY_TIPOS.includes(d.t) && d.e!=='NV').forEach(d=>{
@@ -6291,12 +6329,13 @@ function lmApply(){
 /* ---------- Configuración (link, años de revisión, vínculos proceso → área) ---------- */
 function openLMSettings(projectId){
   const p = findProject(projectId); const L = lmData(p);
-  const procs = Array.from(new Set([...lmList(p,'internos'), ...lmList(p,'externos')].map(d=>d.p)));
-  const areas = p.areas.filter(a=>a.key!=='OLATI_INTERNO');
+  const procs = Array.from(new Set([...lmList(p,'internos'), ...lmList(p,'externos')].map(d=>d.po||d.p)));
+  const areas = p.areas.filter(a=>a.key!=='OLATI_INTERNO'); const u = U(p);
   document.getElementById('lmsBody').innerHTML = `
     <div class="field"><label>Link a la lista maestra completa (Drive, OneDrive, SharePoint…)</label><input id="lmsLink" value="${esc(L.link||'')}" placeholder="https://…"></div>
     <div class="field"><label>Alertar documentos sin actualizar hace más de</label><select id="lmsAnios">${[1,2,3,4,5].map(n=>`<option value="${n}" ${lmAnios(p)===n?'selected':''}>${n} año${n>1?'s':''}</option>`).join('')}</select></div>
-    ${procs.length? `<label class="lm-label">Procesos de la lista → áreas del dashboard</label>
+    ${lmMoveTool(p)}
+    ${procs.length? `<label class="lm-label">Nombres de proceso del Excel → ${u.pl_l} del dashboard <small>(se usa al importar; los documentos que vinculaste a mano no cambian)</small></label>
     <div class="lm-map compact">${procs.map((pr,i)=>`<div class="lm-mr"><b>${esc(pr)}</b><select class="lms-map" data-pr="${esc(pr)}"><option value="">— Sin vincular —</option>${areas.map(a=>`<option value="${a.key}" ${(L.procMap||{})[pr]===a.key?'selected':''}>${esc(a.label)}</option>`).join('')}</select></div>`).join('')}</div>` : ''}
     <div class="lm-danger">${['internos','externos'].filter(t=> lmList(p,t).length).map(t=>`<button class="btn-delete-inline" onclick="lmClear('${p.id}','${t}')">Borrar la lista de documentos ${t}</button>`).join('')}</div>`;
   window.__lmsP = projectId;
@@ -6322,7 +6361,8 @@ function openLMDoc(projectId, code){
   const p = findProject(projectId); const tipo = window.__lm.tipo;
   const d = code? lmList(p, tipo).find(x=>x.c===code) : null;
   lmDocCtx = {projectId, tipo, code};
-  const procs = Array.from(new Set(lmList(p,tipo).map(x=>x.p).concat(p.areas.filter(a=>a.key!=='OLATI_INTERNO').map(a=>a.label))));
+  const u = U(p); const areas = p.areas.filter(a=>a.key!=='OLATI_INTERNO');
+  const curA = d? lmDocArea(p, d) : (window.__lm.proc? (lmAreaOf(p, window.__lm.proc)||{}).key : (window.__lmNewArea||''));
   const tipos = Array.from(new Set(Object.values(LM_TIPO_SECC).concat(lmList(p,tipo).map(x=>x.t))));
   document.getElementById('lmdTitle').textContent = d? 'Editar documento' : `Nuevo documento ${tipo==='externos'?'externo':'interno'}`;
   document.getElementById('lmdBody').innerHTML = `
@@ -6330,7 +6370,8 @@ function openLMDoc(projectId, code){
       <div class="field"><label>Versión</label><input id="lmd_v" value="${esc(d?d.v:'')}" placeholder="00"></div></div>
     <div class="field"><label>Nombre del documento</label><input id="lmd_n" value="${esc(d?d.n:'')}"></div>
     <div class="field-row"><div class="field"><label>Tipo</label><input id="lmd_t" list="lmdTipos" value="${esc(d?d.t:'Procedimiento')}"><datalist id="lmdTipos">${tipos.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
-      <div class="field"><label>Proceso</label><input id="lmd_p" list="lmdProcs" value="${esc(d?d.p:(window.__lm.proc||''))}"><datalist id="lmdProcs">${procs.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div></div>
+      <div class="field"><label>${u.s} <small>(del menú izquierdo)</small></label><select id="lmd_a"><option value="">— Sin vincular${d && !curA && d.p? ' ('+esc(d.p)+')' : ''} —</option>${areas.map(a=>`<option value="${a.key}" ${curA===a.key?'selected':''}>${esc(a.label)}</option>`).join('')}</select>
+        ${d && d.po && d.po!==d.p? `<small class="lmd-po">En el Excel del cliente figura como: <b>${esc(d.po)}</b></small>` : ''}</div></div>
     <div class="field-row3"><div class="field"><label>Fecha de actualización</label><input type="date" id="lmd_f" value="${esc(d?d.f:'')}"></div>
       <div class="field"><label>Estado</label><select id="lmd_e">${[['V','Vigente'],['NA','No actualizado'],['NV','No vigente'],['','Sin estado']].map(([k,l])=>`<option value="${k}" ${(d?d.e:'V')===k?'selected':''}>${l}</option>`).join('')}</select></div>
       <div class="field"><label>Registros en uso</label><select id="lmd_g"><option value="0">No</option><option value="1" ${d&&d.g?'selected':''}>Sí</option></select></div></div>
@@ -6340,14 +6381,17 @@ function openLMDoc(projectId, code){
 }
 function saveLMDoc(){
   const {projectId, tipo, code} = lmDocCtx; const v = id=> document.getElementById(id).value.trim();
-  const d = {c:v('lmd_c'), n:v('lmd_n'), v:v('lmd_v'), f:v('lmd_f'), t:v('lmd_t')||'Otro', p:v('lmd_p')||'General', r:v('lmd_r'), e:document.getElementById('lmd_e').value, g: v('lmd_g')==='1'};
+  const ak = document.getElementById('lmd_a').value;
+  const d = {c:v('lmd_c'), n:v('lmd_n'), v:v('lmd_v'), f:v('lmd_f'), t:v('lmd_t')||'Otro', p:'General', r:v('lmd_r'), e:document.getElementById('lmd_e').value, g: v('lmd_g')==='1'};
   if(!d.c || !d.n){ alert('Completa el código y el nombre.'); return; }
   runMutation(fresh=>{
     const p = findProject(projectId, fresh); if(!p) return; const L = p.listaMaestra = p.listaMaestra||{};
     L.noTiene = false; L[tipo] = L[tipo] || {archivo:'', fecha:new Date().toISOString(), docs:[]};
     const docs = L[tipo].docs; const i = docs.findIndex(x=> x.c===(code||d.c));
+    const prev = i>-1? docs[i] : null; const a = ak && findArea(p, ak);
+    if(prev && prev.po) d.po = prev.po; else if(prev && prev.p && !prev._auto && !prev.a) d.po = prev.p;
+    if(a){ d.a = a.key; d.p = a.label; } else { d.p = (prev && (prev.po||prev.p)) || 'General'; }
     if(i>-1) docs[i] = d; else docs.push(d);
-    if(!(L.procMap||{})[d.p]){ const a = p.areas.find(x=> lmNorm(x.label)===lmNorm(d.p)); if(a){ L.procMap = L.procMap||{}; L.procMap[d.p] = a.key; } }
   });
   closeModal('overlayLMDoc');
 }
@@ -6359,9 +6403,8 @@ function deleteLMDoc(){
 
 /* ---------- Resumen de la lista maestra dentro de cada área ---------- */
 function lmAreaChip(p, area){
-  const procs = Object.entries(lmData(p).procMap||{}).filter(([pr,k])=> k===area.key).map(([pr])=>pr);
-  if(!procs.length) return '';
-  const docs = ['internos','externos'].flatMap(t=> lmList(p,t)).filter(d=> procs.includes(d.p));
+  const procs = [area.label];
+  const docs = ['internos','externos'].flatMap(t=> lmList(p,t)).filter(d=> lmDocArea(p,d)===area.key);
   if(!docs.length) return '';
   const s = lmStats(p, docs);
   return `<button class="lm-chip" onclick="window.__lm.proc='${jsq(procs[0])}'; window.__lm.tipo=lmList(findProject('${p.id}'),'internos').some(d=>d.p==='${jsq(procs[0])}')?'internos':'externos'; goTo('${p.id}','__lm')" title="Ver en la lista maestra">
@@ -6503,14 +6546,14 @@ function lmRow(p, d, ctx){
     <td><span class="lm-est" style="--c:${ec};--b:${eb}">${el1}</span></td>
     <td class="lm-c">${['Formato','Registro'].includes(d.t)? regSwitch(!!d.g, `lmToggleReg('${p.id}','${ctx.tipo}','${jsq(d.c)}')`, 'Marcar si el formato tiene registros en uso') : '<span class="lm-no">—</span>'}</td>
     <td class="lm-c">${tr? `<button class="lm-seg" onclick="goAreaDoc('${p.id}','${tr.area.key}','${jsq(d.c)}')" title="Ir al Avance documental">✓ ${esc(tr.area.label)}</button>` :
-      (a? `<button class="lm-follow" title="Agregar al Avance documental de ${esc(a.label)}" onclick="lmFollow('${p.id}','${ctx.tipo}','${jsq(d.c)}')">＋ Seguir</button>` : '<span class="lm-no" title="Proceso sin vincular a un área">—</span>')}</td>
+      (a? `<button class="lm-follow" title="Agregar al Avance documental de ${esc(a.label)}" onclick="lmFollow('${p.id}','${ctx.tipo}','${jsq(d.c)}')">＋ Seguir</button>` : `<button class="lm-link" title="Vincular a un ${U(p).s_l} del menú" onclick="openLMDoc('${p.id}','${jsq(d.c)}')">⚠ Vincular</button>`)}</td>
     <td class="actions-col"><div class="row-actions"><button title="Editar" onclick="openLMDoc('${p.id}','${jsq(d.c)}')">✎</button></div></td>
   </tr>`;
 }
 function lmGroupedTable(p, f, tipo, modo){
   const ctx = {tr: trackedIndex(p), refs: actRefIndex(p), tipo};
   const st = window.__lm; const forceOpen = !!(st.q || st.est || st.tipoDoc || (st.proc && modo==='proceso'));
-  const procOrder = Array.from(new Set(lmList(p, tipo).map(d=>d.p)));
+  const procOrder = lmProcSort(p, Array.from(new Set(lmList(p, tipo).map(d=>d.p))));
   const k1 = modo==='tipo'? (d=>d.t) : (d=>d.p);
   const k2 = modo==='tipo'? (d=>d.p) : (d=>d.t);
   const ord1 = modo==='tipo'? ((a,b)=>tipoRank(a)-tipoRank(b)) : ((a,b)=>procOrder.indexOf(a)-procOrder.indexOf(b));
@@ -6528,7 +6571,7 @@ function lmGroupedTable(p, f, tipo, modo){
     const keys2 = Object.keys(g2).sort(ord2);
     let html = `<tr class="lg1 ${open1?'open':''}" style="--gc:${col}" onclick="window.__lmg['${jsq(id1)}']=${!open1}; renderAll();">
       <td colspan="${cols}"><span class="dg-car">${open1?'▾':'▸'}</span><b>${esc(modo==='tipo'? k.toUpperCase() : k)}</b><span class="lg-n">${list.length}</span>
-        <span class="lg-meta">${keys2.length} ${modo==='tipo'? 'proceso(s)' : 'tipo(s)'} · <span style="color:#15803d">${Math.round(sv/list.length*100)}% vigente</span>${nv? ` · <span style="color:#b91c1c">${nv} no vigente/no act.</span>`:''}${old? ` · <span style="color:#b45309">${old} por revisar ⏳</span>`:''}${(()=>{ const kk = lmKpi(p, list, ctx.tr); return (kk.pRev!==null? ` · <span style="color:#2563eb">${kk.pRev}% revisado</span>`:'') + (kk.pReg!==null? ` · <span style="color:#b45309">${kk.pReg}% con registros</span>`:''); })()}</span>
+        <span class="lg-meta">${keys2.length} ${modo==='tipo'? U(p).s_l+'(s)' : 'tipo(s)'} · <span style="color:#15803d">${Math.round(sv/list.length*100)}% vigente</span>${nv? ` · <span style="color:#b91c1c">${nv} no vigente/no act.</span>`:''}${old? ` · <span style="color:#b45309">${old} por revisar ⏳</span>`:''}${(()=>{ const kk = lmKpi(p, list, ctx.tr); return (kk.pRev!==null? ` · <span style="color:#2563eb">${kk.pRev}% revisado</span>`:'') + (kk.pReg!==null? ` · <span style="color:#b45309">${kk.pReg}% con registros</span>`:''); })()}</span>
         ${!open1? `<span class="lg-chips">${keys2.slice(0,8).map(x=> modo==='tipo'? `<span class="lm-pr" style="--pc:${(lmAreaOf(p,x)||{}).color||'#94a3b8'}">${esc(x)} ${g2[x].length}</span>` : `<span class="lm-tipo" style="--tc:${lmTipoColor(x)}">${esc(x)} ${g2[x].length}</span>`).join('')}${keys2.length>8?' …':''}</span>` : ''}</td></tr>`;
     if(open1){
       keys2.forEach(k2v=>{
@@ -6547,7 +6590,7 @@ function lmGroupedTable(p, f, tipo, modo){
 function lmFlatTable(p, f, tipo){
   const st = window.__lm; const ctx = {tr: trackedIndex(p), refs: actRefIndex(p), tipo, showTipo:true, showProc:true};
   return `<div class="lm-table-wrap"><table class="lm-table">
-      <thead><tr><th>Código</th><th>Documento</th><th>Tipo</th><th>Proceso</th><th>Ver.</th><th>Actualización</th><th>Responsable</th><th>Estado</th><th title="Formato con registros en uso (clic para cambiar)">Registros</th><th>Avance documental</th><th class="actions-col"></th></tr></thead>
+      <thead><tr><th>Código</th><th>Documento</th><th>Tipo</th><th>${U(p).s}</th><th>Ver.</th><th>Actualización</th><th>Responsable</th><th>Estado</th><th title="Formato con registros en uso (clic para cambiar)">Registros</th><th>Avance documental</th><th class="actions-col"></th></tr></thead>
       <tbody>${f.slice(0, st.lim).map(d=> lmRow(p, d, ctx)).join('') || '<tr class="empty-row"><td colspan="11">Ningún documento coincide con los filtros.</td></tr>'}</tbody>
     </table></div>
     ${f.length > st.lim? `<button class="open-table" onclick="lmSet('lim', ${st.lim+120})">Ver más (${f.length-st.lim} restantes)</button>` : ''}`;
@@ -6585,7 +6628,7 @@ function lmKpiHero(p, all, st){
         <div class="lk-l">${na || linea}</div>
         ${sub? `<div class="lk-s">${sub}</div>`:''}</div>
     </div>`;
-  const procs = Array.from(new Set(all.map(d=>d.p)));
+  const procs = lmProcSort(p, Array.from(new Set(all.map(d=>d.p))));
   const rows = procs.map(pr=>{
     const ds = all.filter(d=>d.p===pr); const kk = lmKpi(p, ds, tr); const a = lmAreaOf(p, pr);
     const cell = (v, extra)=> v===null? `<td class="lk-na">N/A</td>` : `<td><div class="lk-bar"><i style="width:${v}%;background:${pctColor(v)}"></i></div><b style="color:${pctColor(v)}">${v}%</b>${extra?`<small>${extra}</small>`:''}</td>`;
@@ -6597,7 +6640,7 @@ function lmKpiHero(p, all, st){
   const tipos = window.__lm.tipo;
   return `
   <div class="lk-wrap">
-    <div class="lk-head"><h4>📈 Indicadores de la lista maestra ${st.proc? `· <span class="lm-pr" style="--pc:${(lmAreaOf(p,st.proc)||{}).color||'#94a3b8'}">${esc(st.proc)}</span> <button class="link-btn" onclick="lmSet('proc','')">ver todos</button>` : `<small>· todos los procesos (${tipos})</small>`}</h4>
+    <div class="lk-head"><h4>📈 Indicadores de la lista maestra ${st.proc? `· <span class="lm-pr" style="--pc:${(lmAreaOf(p,st.proc)||{}).color||'#94a3b8'}">${esc(st.proc)}</span> <button class="link-btn" onclick="lmSet('proc','')">ver todos</button>` : `<small>· todos los ${U(p).pl_l} (${tipos})</small>`}</h4>
       <span class="lk-leg"><i style="background:#178a4c"></i>≥ 80% <i style="background:#c17d0e"></i>50–79% <i style="background:#c22b2b"></i>&lt; 50%</span></div>
     <div class="lk-cards">
       ${card('vig', '% Vigentes', k.pVig, `<b>${k.vig}</b> de ${k.n} documentos vigentes`, `${k.n-k.vig? `${k.n-k.vig} no vigentes / no actualizados`:'Todo vigente ✓'}`, `lmSet('est','V')`)}
@@ -6607,8 +6650,8 @@ function lmKpiHero(p, all, st){
         k.formsN? null : `No aplica: no hay formatos en esta selección.`)}
     </div>
     ${procs.length>1? `<details class="lk-det" ${window.__lkOpen?'open':''} ontoggle="window.__lkOpen=this.open">
-      <summary>Ver KPI por proceso (${procs.length})</summary>
-      <div class="lm-table-wrap"><table class="lk-table"><thead><tr><th>Proceso</th><th>Docs</th><th>% Vigentes</th><th>% Revisados</th><th>% Registros de uso</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <summary>Ver KPI por ${U(p).s_l} (${procs.length})</summary>
+      <div class="lm-table-wrap"><table class="lk-table"><thead><tr><th>${U(p).s}</th><th>Docs</th><th>% Vigentes</th><th>% Revisados</th><th>% Registros de uso</th></tr></thead><tbody>${rows}</tbody></table></div>
     </details>` : ''}
   </div>`;
 }
@@ -6728,6 +6771,127 @@ function progToggleArea(projectId, areaKey, wk){
   progEnsureModal(); openProgModal(projectId, wk);
   progTog(areaKey);
 }
+
+/* =====================================================================
+   UNIDAD DEL PROYECTO (Proceso / Área / Sede / personalizada)
+   y VÍNCULO DIRECTO documento de lista maestra → área/proceso del menú
+   d.a  = key del área/proceso del menú (vínculo directo)
+   d.p  = nombre visible (se sincroniza con el nombre del área)
+   d.po = nombre del proceso tal como venía en el Excel del cliente
+   ===================================================================== */
+const UNIDADES = {proceso:['Proceso','Procesos'], area:['Área','Áreas'], sede:['Sede','Sedes']};
+function U(p){
+  const u = (p && p.unidad) || {}; const t = u.tipo || 'area';
+  let s, pl;
+  if(t==='otro' && (u.s||'').trim()){ s = u.s.trim(); pl = (u.pl||'').trim() || (/[aeiouáéó]$/i.test(s)? s+'s' : s+'es'); }
+  else [s, pl] = UNIDADES[t] || UNIDADES.area;
+  return {tipo:t, s, pl, s_l:s.toLowerCase(), pl_l:pl.toLowerCase()};
+}
+function lmDocArea(p, d){
+  if(d.a && !d._auto && findArea(p, d.a)) return d.a;
+  const a = lmAreaOf(p, d.po || d.p); return a? a.key : '';
+}
+/* Se ejecuta antes de cada render: une cada documento a su área y usa su nombre actual */
+function lmSync(p){
+  const L = p && p.listaMaestra; if(!L) return;
+  ['internos','externos'].forEach(t=> ((L[t]||{}).docs||[]).forEach(d=>{
+    if(d.a && !d._auto){ const a = findArea(p, d.a); if(a){ d.p = a.label; return; } }
+    if(d._auto){ d.p = d.po || d.p; delete d.a; delete d._auto; }
+    const a = lmAreaOf(p, d.po || d.p);
+    if(a){ if(!d.po) d.po = d.p; d.a = a.key; d._auto = true; d.p = a.label; }
+  }));
+}
+function lmSyncAll(){ ((window.DATA||DATA||{}).projects||[]).forEach(lmSync); }
+function lmProcSort(p, names){ const idx = n=>{ const a = lmAreaOf(p, n); const i = a? p.areas.indexOf(a) : -1; return i<0? 999 : i; }; return names.slice().sort((a,b)=> idx(a)-idx(b) || String(a).localeCompare(String(b))); }
+
+/* ---------- Herramienta: mover documentos por prefijo de código ---------- */
+function lmMoveTool(p){
+  const u = U(p); const areas = p.areas.filter(a=>a.key!=='OLATI_INTERNO');
+  return `<div class="lmv">
+    <label class="lm-label">↪ Cambiar de ${u.s_l} varios documentos a la vez <small>(por prefijo de código, ej. <b>SGA</b> mueve SGA-P-001, SGA-F-005…)</small></label>
+    <div class="lmv-row">
+      <input id="lmvPref" placeholder="Prefijo(s): SGA, SST" oninput="lmMovePreview('${p.id}')">
+      <select id="lmvDest" onchange="lmMovePreview('${p.id}')"><option value="">→ ${u.s} destino…</option>${areas.map(a=>`<option value="${a.key}">${esc(a.label)}</option>`).join('')}</select>
+      <button type="button" class="add-btn" id="lmvBtn" disabled onclick="lmMoveApply('${p.id}')">Mover</button>
+    </div>
+    <label class="lmv-ck"><input type="checkbox" id="lmvAD" checked onchange="lmMovePreview('${p.id}')"> Mover también su <b>Avance documental</b> (con sus % y notas) a ese ${u.s_l}</label>
+    <div id="lmvPrev" class="lmv-prev"></div>
+  </div>`;
+}
+function lmMoveMatch(p){
+  const prefs = (document.getElementById('lmvPref').value||'').split(/[,;\s]+/).map(x=>x.trim().toUpperCase().replace(/-+$/,'')).filter(Boolean);
+  const dest = document.getElementById('lmvDest').value; const ad = document.getElementById('lmvAD').checked;
+  const hit = c=> prefs.some(pr=> codeKey(c).startsWith(pr+'-'));
+  const lm = ['internos','externos'].flatMap(t=> lmList(p,t)).filter(d=> prefs.length && hit(d.c) && lmDocArea(p,d)!==dest);
+  const adDocs = []; if(ad) p.areas.forEach(a=>{ if(a.key===dest) return; (a.docs||[]).forEach(x=>{ if(prefs.length && x.code && hit(x.code)) adDocs.push({a, x}); }); });
+  return {prefs, dest, ad, lm, adDocs, hit};
+}
+function lmMovePreview(pid){
+  const p = findProject(pid); const m = lmMoveMatch(p); const box = document.getElementById('lmvPrev'); const btn = document.getElementById('lmvBtn');
+  if(!m.prefs.length){ box.innerHTML=''; btn.disabled = true; return; }
+  const by = {}; m.lm.forEach(d=>{ const k = d.p||'(sin vincular)'; by[k]=(by[k]||0)+1; });
+  const byA = {}; m.adDocs.forEach(({a})=> byA[a.label]=(byA[a.label]||0)+1);
+  box.innerHTML = (m.lm.length || m.adDocs.length)? `Se moverán <b>${m.lm.length}</b> documento(s) de la lista maestra${m.lm.length? ` (desde ${Object.entries(by).map(([k,n])=>`${esc(k)}: ${n}`).join(', ')})`:''}${m.ad? ` y <b>${m.adDocs.length}</b> del avance documental${m.adDocs.length? ` (desde ${Object.entries(byA).map(([k,n])=>`${esc(k)}: ${n}`).join(', ')})`:''}`:''}. <br><small>${m.lm.slice(0,8).map(d=>esc(d.c)).join(', ')}${m.lm.length>8?'…':''}</small>`
+    : `Ningún documento con ese prefijo fuera del ${U(p).s_l} elegido.`;
+  btn.disabled = !m.dest || !(m.lm.length || m.adDocs.length);
+}
+function lmMoveApply(pid){
+  const p = findProject(pid); const m = lmMoveMatch(p); if(!m.dest) return;
+  const dl = findArea(p, m.dest).label;
+  if(!confirm(`¿Mover ${m.lm.length} documento(s) de la lista maestra${m.ad? ` y ${m.adDocs.length} del avance documental` : ''} a "${dl}"?\nNo se borra nada: solo cambia el ${U(p).s_l} al que pertenecen.`)) return;
+  const prefs = m.prefs, dest = m.dest, ad = m.ad;
+  runMutation(fresh=>{
+    const fp = findProject(pid, fresh); if(!fp) return; const da = findArea(fp, dest); if(!da) return;
+    const hit = c=> prefs.some(pr=> codeKey(c).startsWith(pr+'-'));
+    ['internos','externos'].forEach(t=> (((fp.listaMaestra||{})[t]||{}).docs||[]).forEach(d=>{ if(hit(d.c)){ if(!d.po) d.po = d.p; d.a = dest; d.p = da.label; delete d._auto; } }));
+    if(ad){
+      da.docs = da.docs || [];
+      fp.areas.forEach(a=>{ if(a.key===dest || !a.docs) return;
+        const keep = [];
+        a.docs.forEach(x=>{ if(x.code && hit(x.code) && !da.docs.some(y=> codeKey(y.code)===codeKey(x.code))) da.docs.push(x); else keep.push(x); }); // duplicado en destino → se conserva en origen
+        a.docs = keep;
+      });
+    }
+  }).then(()=>{ showToast(`Documentos movidos a ${dl}`, 'ok'); openLMSettings(pid); });
+}
+
+/* ---------- Lista maestra dentro del área / proceso ---------- */
+window.__lap = window.__lap || {};
+function lmAreaPanel(p, area){
+  const u = U(p);
+  const docs = ['internos','externos'].flatMap(t=> lmList(p,t).map(d=>({d, t}))).filter(x=> lmDocArea(p, x.d)===area.key);
+  const hasLM = lmList(p,'internos').length + lmList(p,'externos').length;
+  if(!hasLM) return '';
+  const open = !!window.__lap[p.id+area.key];
+  const tr = trackedIndex(p);
+  if(!docs.length) return `<div class="lap empty">📚 Ningún documento de la lista maestra está vinculado a este ${u.s_l}. <button class="link-btn" onclick="goTo('${p.id}','__lm')">Ir a la lista maestra</button> y edita el documento (campo <b>${u.s}</b>) o usa <b>⚙ Configurar → Mover documentos</b>.</div>`;
+  const k = lmKpi(p, docs.map(x=>x.d), tr);
+  const byT = {}; docs.forEach(x=> (byT[x.d.t] = byT[x.d.t]||[]).push(x));
+  const tipos = Object.keys(byT).sort((a,b)=> tipoRank(a)-tipoRank(b));
+  const pill = (lbl, v, c, extra)=> v===null? '' : `<span class="lap-k"><i style="--v:${v}%;--c:${c}"></i><b style="color:${c}">${v}%</b> ${lbl}${extra? `<small>${extra}</small>`:''}</span>`;
+  const body = !open? '' : `<div class="lap-body">${tipos.map(t=>{
+      const id = p.id+area.key+'|'+t; const o = window.__lap[id] ?? (byT[t].length<=8);
+      return `<div class="dg ${o?'open':''}" style="--tc:${lmTipoColor(t)}">
+        <button class="dg-h" onclick="window.__lap['${jsq(id)}']=${!o}; renderAll();"><span class="dg-car">${o?'▾':'▸'}</span><span class="lm-tipo">${esc(t)}</span><b>${byT[t].length}</b>
+          <span class="dg-ms">${(()=>{ const kk = lmKpi(p, byT[t].map(x=>x.d), tr); return `<span class="dg-m"><i style="--v:${kk.pVig}%;--c:#178a4c"></i>Vigente ${kk.pVig}%</span>` + (kk.pReg!==null? `<span class="dg-m"><i style="--v:${kk.pReg}%;--c:#c17d0e"></i>Registros ${kk.pReg}%</span>`:''); })()}</span></button>
+        ${o? `<table class="docs-table dg-t lap-t"><thead><tr><th>Código</th><th>Documento</th><th>Ver.</th><th>Actualización</th><th>Estado</th><th>Registros</th><th>Seguimiento</th><th class="actions-col"></th></tr></thead><tbody>
+          ${byT[t].map(({d, t:tp})=>{ const [el, ec] = LM_EST[d.e||'']; const h = tr.get(codeKey(d.c)); const viejo = lmViejo(p,d);
+            return `<tr><td class="mono-cell">${esc(d.c)}</td><td><b class="lm-name">${esc(d.n)}</b></td><td class="lm-c">${esc(d.v||'—')}</td>
+              <td class="lm-date ${viejo?'old':''}">${d.f? fmtDate(d.f) : '<span class="lm-miss">sin fecha</span>'}<small>${d.f? lmYears(d.f) : ''}${viejo?' ⏳':''}</small></td>
+              <td><span class="lm-est" style="--c:${ec};--b:${LM_EST[d.e||''][2]}">${el}</span></td>
+              <td class="lm-c">${['Formato','Registro'].includes(d.t)? regSwitch(!!d.g, `lmToggleReg('${p.id}','${tp}','${jsq(d.c)}')`, 'Registros en uso') : '<span class="lm-no">—</span>'}</td>
+              <td class="lm-c">${h? `<button class="lm-seg" onclick="goAreaDoc('${p.id}','${h.area.key}','${jsq(d.c)}')" title="Ver en el avance documental">✓ ${h.area.key===area.key? 'Avance documental' : esc(h.area.label)}${h.doc.revisado!=null? ` · rev ${docVal(h.doc.revisado)}%`:''}</button>` : `<button class="lm-follow" onclick="window.__lm.tipo='${tp}'; lmFollow('${p.id}','${tp}','${jsq(d.c)}')" title="Agregar al avance documental de este ${u.s_l}">＋ Seguir</button>`}</td>
+              <td class="actions-col"><div class="row-actions"><button title="Editar en la lista maestra" onclick="window.__lm.tipo='${tp}'; openLMDoc('${p.id}','${jsq(d.c)}')">✎</button></div></td></tr>`; }).join('')}
+          </tbody></table>` : ''}</div>`; }).join('')}
+    </div>`;
+  return `<div class="lap ${open?'open':''}">
+    <button class="lap-h" onclick="window.__lap['${p.id}${area.key}']=${!open}; renderAll();">
+      <span class="dg-car">${open?'▾':'▸'}</span><span class="lap-t">📚 Lista maestra de este ${u.s_l}</span><span class="lg-n">${docs.length}</span>
+      <span class="lap-ks">${pill('vigentes', k.pVig, pctColor(k.pVig))}${pill('revisados', k.pRev, pctColor(k.pRev), k.revN? `${k.revOk}/${k.revN}`:'')}${pill('formatos con registro', k.pReg, pctColor(k.pReg), k.formsN? `${k.reg}/${k.formsN}`:'')}</span>
+      <span class="lap-go" onclick="event.stopPropagation(); window.__lm.proc='${jsq(area.label)}'; goTo('${p.id}','__lm')">Abrir en lista maestra ›</span>
+    </button>${body}</div>`;
+}
+function syncPjUnidad(){ const o = document.getElementById('pjUnidad').value==='otro'; ['pjUnidadS','pjUnidadPl'].forEach(id=> document.getElementById(id).style.display = o? '' : 'none'); }
 
 
 /* =====================================================================
