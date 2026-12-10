@@ -1202,6 +1202,103 @@
   .anim .view.active .lm-proc{animation:rise .4s var(--ease) both;}
   @media (max-width:760px){ .lm-sum{grid-template-columns:repeat(3,1fr);} .lm-mh{display:none;} .lm-mr{grid-template-columns:1fr 40px;} .lm-mr select, .lm-mr input{grid-column:1/-1;} }
 
+  /* =================================================================
+     V5 · Desglose por tipo, registros en un clic, trazabilidad y alertas
+     ================================================================= */
+  .seg.sm button{padding:5px 10px;font-size:11.5px;}
+  /* Registros Sí / No */
+  .reg-sw{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:#fff;border-radius:20px;padding:3px 10px 3px 3px;cursor:pointer;font-size:12px;font-weight:700;color:var(--text-mute);transition:all .15s;}
+  .reg-sw i{width:30px;height:18px;border-radius:10px;background:#e2e8f0;position:relative;transition:background .2s;}
+  .reg-sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s var(--ease);}
+  .reg-sw.on{border-color:#86efac;background:#f0fdf4;color:#15803d;}
+  .reg-sw.on i{background:#22c55e;} .reg-sw.on i::after{transform:translateX(12px);}
+  .reg-sw:hover{border-color:#94a3b8;}
+  .reg-cell{display:flex;align-items:center;gap:4px;}
+  .reg-more{border:none;background:none;color:var(--text-mute);cursor:pointer;font-size:14px;padding:2px 5px;border-radius:6px;opacity:0;transition:opacity .15s;}
+  tr:hover .reg-more{opacity:1;} .reg-more:hover{background:#eef2f6;}
+
+  /* Avance documental desglosable */
+  .dg-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 10px;flex-wrap:wrap;}
+  .dg-wrap{display:flex;flex-direction:column;gap:8px;}
+  .dg{border:1px solid var(--border);border-left:4px solid var(--tc);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);overflow:hidden;}
+  .dg-h{width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;border:none;background:#fff;cursor:pointer;text-align:left;font:inherit;transition:background .12s;}
+  .dg-h:hover{background:color-mix(in srgb,var(--tc) 5%,#fff);}
+  .dg.open .dg-h{border-bottom:1px solid var(--border-2);background:color-mix(in srgb,var(--tc) 4%,#fff);}
+  .dg-car{width:14px;color:var(--text-soft);font-size:12px;flex:none;}
+  .dg-h > b{font-family:'Space Grotesk',sans-serif;font-size:15px;color:var(--navy);}
+  .dg-ms{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+  .dg-m{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--text-soft);white-space:nowrap;}
+  .dg-m i{width:46px;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--c) var(--v),#eef2f7 var(--v));}
+  .dg-t{border:none;border-radius:0;box-shadow:none;}
+  .dg-t td{vertical-align:middle;}
+  .dg-name{font-weight:500;}
+  .dg-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+  .lm-tag{border:1px solid #bae6fd;background:#f0f9ff;color:#0c4a6e;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;cursor:pointer;}
+  .lm-tag:hover{background:#e0f2fe;}
+  .lm-tag.miss{border-color:#fde68a;background:#fffbeb;color:#92400e;cursor:default;}
+  .ref-chip{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;cursor:pointer;margin-left:6px;}
+  .ref-chip:hover{background:#e0e7ff;}
+  tr.flash td{animation:flashRow 2s ease;}
+  @keyframes flashRow{0%,40%{background:#fef9c3;}100%{background:transparent;}}
+
+  /* Lista maestra agrupada */
+  .lm-table.grouped{min-width:960px;}
+  .lm-table tr.lg1 td{background:color-mix(in srgb,var(--gc) 9%,#fff);border-left:4px solid var(--gc);padding:11px 14px;cursor:pointer;font-size:13px;}
+  .lm-table tr.lg1:hover td{background:color-mix(in srgb,var(--gc) 15%,#fff);}
+  .lm-table tr.lg1 b{font-family:'Space Grotesk',sans-serif;font-size:14px;color:var(--navy);letter-spacing:.02em;}
+  .lg-n{display:inline-block;margin-left:8px;min-width:24px;text-align:center;font-size:11.5px;font-weight:700;color:#fff;background:var(--gc,#64748b);border-radius:10px;padding:1px 8px;}
+  .lg-n.sm{background:#94a3b8;font-size:10.5px;}
+  .lg-meta{margin-left:12px;font-size:11.5px;color:var(--text-soft);}
+  .lg-chips{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:12px;vertical-align:middle;}
+  .lg-chips .lm-pr{font-size:11px;background:#fff;border:1px solid var(--border-2);padding:1px 8px;border-radius:10px;}
+  .lm-table tr.lg2 td{background:#f8fafc;padding:7px 14px 7px 34px;cursor:pointer;font-size:12.5px;border-left:4px solid transparent;}
+  .lm-table tr.lg2:hover td{background:#f1f5f9;}
+  .lm-table tr.lm-sub td:first-child{padding-left:42px;}
+  .lm-miss{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:#b45309;background:#fffbeb;border-radius:8px;padding:1px 6px;}
+  button.lm-seg{border:none;cursor:pointer;}
+  button.lm-seg:hover{background:#ede9fe;}
+
+  /* Alertas */
+  .al-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+  .al-s{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--sc) 30%,var(--border));background:var(--sb);cursor:pointer;text-align:left;font:inherit;transition:transform .15s, box-shadow .15s;}
+  .al-s:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .al-s.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 35%,transparent);}
+  .al-s b{font-family:'Space Grotesk',sans-serif;font-size:28px;color:var(--sc);line-height:1;}
+  .al-s span{font-size:11.5px;font-weight:600;color:var(--text-soft);}
+  .al-s.total{--sc:var(--navy);background:#fff;border-color:var(--border);cursor:default;}
+  .al-list{display:flex;flex-direction:column;gap:8px;}
+  .al-list.two{display:grid;grid-template-columns:1fr 1fr;}
+  .al-card{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:14px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--sc);box-shadow:var(--shadow-sm);animation:fadeIn .25s ease;}
+  .al-ico{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--sb);}
+  .al-body{flex:1;min-width:0;}
+  .al-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px;}
+  .al-sev{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--sc);background:var(--sb);padding:2px 7px;border-radius:8px;}
+  .al-cat{font-size:11px;color:var(--text-mute);font-weight:600;}
+  .al-proj{font-size:11px;font-weight:700;color:var(--navy);background:#eef2f6;padding:2px 8px;border-radius:8px;}
+  .al-body b{font-size:13.5px;color:var(--navy);}
+  .al-body p{margin:3px 0 0;font-size:12.5px;color:var(--text-soft);line-height:1.4;}
+  .al-act{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex:none;}
+  .al-go{border:none;background:var(--sc);color:#fff;font-weight:700;font-size:12px;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;}
+  .al-go:hover{filter:brightness(.92);}
+  .al-sn{border:none;background:none;color:var(--text-mute);font-size:11px;cursor:pointer;}
+  .al-sn:hover{color:var(--text);text-decoration:underline;}
+  .al-ok{text-align:center;padding:30px;background:#fff;border:1px dashed var(--border);border-radius:16px;}
+  .al-ok span{font-size:34px;} .al-ok b{display:block;color:var(--navy);margin-top:4px;} .al-ok p{margin:4px 0 0;color:var(--text-soft);font-size:13px;}
+  .al-strip{background:linear-gradient(90deg,#fff7ed,#fff);border:1px solid #fed7aa;border-radius:14px;padding:11px 14px;margin-bottom:18px;}
+  .al-strip.ok{background:#f0fdf4;border-color:#bbf7d0;color:#166534;font-size:13px;}
+  .al-strip-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#9a3412;}
+  .al-strip-h .link-btn{margin-left:auto;}
+  .al-pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;color:var(--sc);background:var(--sb);border:1px solid color-mix(in srgb,var(--sc) 25%,transparent);}
+  .al-mini{display:flex;flex-direction:column;gap:4px;margin-top:8px;}
+  .al-mi{display:flex;align-items:center;gap:8px;border:none;background:rgba(255,255,255,.7);border-radius:9px;padding:7px 10px;cursor:pointer;font:inherit;font-size:12.8px;color:var(--text);text-align:left;}
+  .al-mi i{width:8px;height:8px;border-radius:50%;background:var(--sc);flex:none;}
+  .al-mi span{margin-left:auto;color:var(--text-mute);}
+  .al-mi:hover{background:#fff;box-shadow:var(--shadow-sm);}
+  .pf-al{font-size:11px;font-weight:800;color:#b91c1c;background:#fee2e2;padding:3px 8px;border-radius:12px;white-space:nowrap;}
+  .pf-alerts .al-card{padding:11px 12px;}
+  @media (max-width:1000px){ .al-list.two{grid-template-columns:1fr;} .al-sum{grid-template-columns:1fr 1fr;} .dg-ms{display:none;} }
+  @media print{ .al-strip, .dg-tools, .reg-more{display:none !important;} }
+
 </style>
 </head>
 <body>
@@ -1862,6 +1959,7 @@ const ICONS = {
   search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
   updown:'<svg viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>',
   clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  bell:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
   book:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4M8 7h7M8 11h5"/></svg>',
   cap:'<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg>',
   check:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 13l3 3 5-6"/></svg>'
@@ -1972,6 +2070,7 @@ function renderSidebar(){
     (p.archivado? `<div class="side-archived">${ICONS.archive}<span>Proyecto archivado</span></div>` : '') +
     sideGroup('proj', 'Seguimiento', true, `
       ${item('general','Panel del proyecto')}
+      <button class="side-item ${currentAreaKey==='__alerts'?'active':''}" data-area="__alerts" style="--ac:#ef4444" title="Alertas de gestión"><span class="si-ico">${ICONS.bell}</span><span class="si-txt">Alertas</span>${(()=>{ const c = alertCounts(visibleAlerts(p)); const n = c.alta + c.media; return n? `<span class="si-badge" title="${c.alta} alta(s) · ${c.media} media(s)">${n}</span>` : ''; })()}</button>
       <button class="side-item ${currentAreaKey==='__gantt'?'active':''}" data-area="__gantt" style="--ac:#f59e0b" title="Cronograma (Gantt)"><span class="si-ico">${ICONS.gantt}</span><span class="si-txt">Cronograma (Gantt)</span>${(()=>{ const n = gLeafInfo(p).filter(x=> !x.t.milestone && (Number(x.t.pct)||0)<100 && gPlanned(x.t)!==null && gPlanned(x.t)-(Number(x.t.pct)||0)>=15).length; return n? `<span class="si-badge warn" title="${n} tarea(s) atrasada(s)">${n}</span>` : ''; })()}</button>
       <button class="side-item ${currentAreaKey==='__capac'?'active':''}" data-area="__capac" style="--ac:#22c55e" title="Capacitaciones"><span class="si-ico">${ICONS.cap}</span><span class="si-txt">Capacitaciones</span>${(()=>{ const s = capStats(p); return s.proximas? `<span class="si-badge info" title="${s.proximas} en los próximos 7 días">${s.proximas}</span>` : ''; })()}</button>
       <button class="side-item ${currentAreaKey==='__lm'?'active':''}" data-area="__lm" style="--ac:#0ea5e9" title="Lista maestra de documentos"><span class="si-ico">${ICONS.book}</span><span class="si-txt">Lista maestra</span>${(()=>{ const n = lmList(p,'internos').length + lmList(p,'externos').length; return n? `<span class="si-count">${n}</span>` : ''; })()}</button>`) +
@@ -2013,7 +2112,7 @@ function renderTopbar(){
   const crumb = document.getElementById('crumb');
   if(currentView==='portfolio' || !p){ crumb.innerHTML = '<b>Panel de proyectos</b>'; return; }
   const area = currentAreaKey==='general' ? null : findArea(p, currentAreaKey);
-  const lbl = currentAreaKey==='__gantt'? 'Cronograma (Gantt)' : currentAreaKey==='__capac'? 'Capacitaciones' : currentAreaKey==='__lm'? 'Lista maestra' : area? area.label : 'Panel del proyecto';
+  const lbl = currentAreaKey==='__gantt'? 'Cronograma (Gantt)' : currentAreaKey==='__capac'? 'Capacitaciones' : currentAreaKey==='__lm'? 'Lista maestra' : currentAreaKey==='__alerts'? 'Alertas' : area? area.label : 'Panel del proyecto';
   crumb.innerHTML = `<a href="javascript:void(0)" onclick="goHome()">Proyectos</a>${ICONS.chev}<span>${p.empresa||'(sin nombre)'}</span>${ICONS.chev}<b>${esc(lbl)}</b>`;
 }
 /* Compatibilidad: el código antiguo llamaba renderProjectTabs() */
@@ -2143,7 +2242,7 @@ function wireProjectWrap(p){
 function renderProjectContent(p){
   const viewsEl = document.getElementById(`views-${p.id}`);
   let activeArea = p.id===currentProjectId ? currentAreaKey : 'general';
-  const SPECIAL = ['__gantt','__capac','__lm'];
+  const SPECIAL = ['__gantt','__capac','__lm','__alerts'];
   if(activeArea!=='general' && !SPECIAL.includes(activeArea) && !findArea(p, activeArea)) activeArea = 'general';
   const all = isPrinting();   // al imprimir se necesitan todas las vistas
 
@@ -2152,7 +2251,7 @@ function renderProjectContent(p){
     viewsHtml += `<div class="view ${activeArea===a.key?'active':''}" id="view-${p.id}-${a.key}"></div>`;
   });
   viewsHtml += `<div class="view ${activeArea==='__capac'?'active':''}" id="view-${p.id}-__capac"></div>`;
-  if(!all) viewsHtml += `<div class="view ${activeArea==='__gantt'?'active':''}" id="view-${p.id}-__gantt"></div><div class="view ${activeArea==='__lm'?'active':''}" id="view-${p.id}-__lm"></div>`;
+  if(!all) viewsHtml += `<div class="view ${activeArea==='__gantt'?'active':''}" id="view-${p.id}-__gantt"></div><div class="view ${activeArea==='__lm'?'active':''}" id="view-${p.id}-__lm"></div><div class="view ${activeArea==='__alerts'?'active':''}" id="view-${p.id}-__alerts"></div>`;
   viewsEl.innerHTML = viewsHtml;
 
   if(all || activeArea==='general') renderPanelGeneral(p);
@@ -2160,6 +2259,7 @@ function renderProjectContent(p){
   if((all && (p.capacitaciones||[]).length) || activeArea==='__capac') renderCapacView(p);
   if(!all && activeArea==='__gantt') renderGanttView(p);
   if(!all && activeArea==='__lm') renderLMView(p);
+  if(!all && activeArea==='__alerts') renderAlertsView(p);
 }
 
 /* ================= PANEL GENERAL (por proyecto) ================= */
@@ -2190,6 +2290,7 @@ function renderPanelGeneral(p){
     <div class="view-head">
       <div><h3 class="vh">Panel del proyecto</h3><p>Cumplimiento consolidado de actividades y avance documental de todas las áreas de ${p.empresa}.</p></div>
     </div>
+    ${alertsStrip(p)}
     <div class="kpi-row">
       <div class="kpi proc" title="De todas las actividades cuya fecha ya pasó (sin importar la semana), cuántas ya se cumplieron — no se resetea cada semana ni se mezcla con actividades futuras"><div class="kpi-label">% de cumplimiento acumulado</div><div class="kpi-val">${aLaFechaPct? aLaFechaPct.pct+'%' : '—'}</div></div>
       <div class="kpi ok" title="De las actividades que vencían esta semana, cuántas ya se marcaron como cumplidas (sin exigir puntualidad)"><div class="kpi-label">% cumplimiento semanal</div><div class="kpi-val">${weekPct? weekPct.pct+'%' : '—'}</div></div>
@@ -3858,6 +3959,7 @@ function renderPortfolio(){
       <div class="pf-top">
         ${p.logo? `<img class="pf-logo" src="${p.logo}" alt="">` : `<span class="pavatar" style="--pc:${p.color||'#1487c4'}">${initials(p.empresa)}</span>`}
         <div class="pf-name"><h4>${p.empresa||'(sin nombre)'}</h4><small>${p.servicio||'—'}</small></div>
+        ${(()=>{ if(p.archivado || est!=='activo') return ''; const c = alertCounts(visibleAlerts(p)); return (c.alta||c.media)? `<span class="pf-al" title="${c.alta} alerta(s) alta(s) · ${c.media} media(s)">⚠ ${c.alta+c.media}</span>` : ''; })()}
         <span class="pf-estado ${p.archivado?'archivado':est}">${p.archivado? 'Archivado' : ESTADO_LABEL[est]}</span>
       </div>
       ${(p.normas||[]).length? `<div class="pf-normas">${p.normas.map(x=>`<span>${x}</span>`).join('')}</div>` : ''}
@@ -3907,6 +4009,7 @@ function renderPortfolio(){
       <div class="kpi warn"><div class="kpi-label">Por vencer (≤5 días)</div><div class="kpi-val">${totPorV}</div></div>
     </div>
 
+    ${portfolioAlertsSection()}
     ${vivos.length? `<div class="charts-row">
       <div class="chart-card"><h4>Cumplimiento por proyecto</h4><div class="pf-chart-box" id="pfCumpBox"><canvas id="pf-chart-cump"></canvas></div></div>
       <div class="chart-card"><h4>Proyectos por estado</h4><canvas id="pf-chart-estado"></canvas></div>
@@ -4736,6 +4839,7 @@ function renderAreaView(p, area){
       </div>
     </div>
 
+    ${alertsStrip(p, area.key)}
     <div class="area-top">
       ${meetingCard(p, area)}
       ${areaNotesCard(p, area)}
@@ -4795,24 +4899,7 @@ function renderAreaView(p, area){
         <div class="kpi proc"><div class="kpi-label">% Revisado con jefe</div><div class="kpi-val">${ds.revisado}%</div></div>
         <div class="kpi warn"><div class="kpi-label">% Con registros de uso</div><div class="kpi-val">${ds.registros}%</div></div>
       </div>
-      ${docsOpen ? `
-      <p class="hint-line">Haz clic en cualquier porcentaje para actualizarlo (0%, 25%, 50%, 75%, 100% o un valor exacto).</p>
-      <table class="docs-table">
-        <thead><tr><th>Código</th><th>Documento</th><th>Tipo</th><th>Elaborado/Firmado</th><th>Revisado c/ Jefe</th><th>Registros de Uso</th><th class="actions-col"></th></tr></thead>
-        <tbody>
-        ${area.docs.length? area.docs.map(d=>`
-          <tr>
-            <td class="mono-cell">${esc(d.code)}</td>
-            <td>${esc(d.name)}
-              <div class="inline-note ${d.nota?'has':''}" onclick="quickDocNote(event,'${p.id}','${area.key}','${d.id}')">💬 ${d.nota? esc(d.nota) : '<span>Agregar nota</span>'}</div></td>
-            <td>${esc(d.tipo)}</td>
-            <td>${docCell(p, area, d, 'elaborado')}</td>
-            <td>${docCell(p, area, d, 'revisado')}</td>
-            <td>${docCell(p, area, d, 'registros')}</td>
-            <td class="actions-col"><div class="row-actions"><button title="Editar" onclick="openDocModal('${p.id}','${area.key}','${d.id}')">✎</button></div></td>
-          </tr>`).join('') : `<tr class="empty-row"><td colspan="7">Sin documentos registrados todavía.</td></tr>`}
-        </tbody>
-      </table>` : (area.docs.length? `<button class="open-table" onclick="toggleSection('${p.id}-${area.key}-docs')">Ver los ${area.docs.length} documentos ▾</button>` : '')}
+      ${docsOpen ? areaDocsGrouped(p, area) : (area.docs.length? `<button class="open-table" onclick="toggleSection('${p.id}-${area.key}-docs')">Ver los ${area.docs.length} documentos ▾</button>` : '')}
     </div>
   `;
 
@@ -5845,7 +5932,7 @@ function lmStats(p, docs){
 function lmYears(iso){ if(!iso) return ''; const d = dDiff(iso, todayISO()); if(d<60) return 'reciente'; if(d<365) return `hace ${Math.round(d/30)} meses`; const y = Math.floor(d/365.25); return `hace ${y} año${y>1?'s':''}`; }
 
 /* ---------- Vista "Lista maestra" ---------- */
-window.__lm = window.__lm || {tipo:'internos', proc:'', tipoDoc:'', est:'', q:'', lim:60};
+window.__lm = window.__lm || {tipo:'internos', proc:'', tipoDoc:'', est:'', q:'', lim:60, modo:'tipo'};
 function lmSet(k, v){ window.__lm[k] = v; if(k!=='lim') window.__lm.lim = 60; renderAll(); }
 function renderLMView(p){
   const el = document.getElementById(`view-${p.id}-__lm`); if(!el) return;
@@ -5883,7 +5970,7 @@ function renderLMView(p){
   const tipos = Array.from(new Set(all.map(d=>d.t))).sort((a,b)=> all.filter(d=>d.t===b).length - all.filter(d=>d.t===a).length);
   const q = lmNorm(st.q);
   const f = all.filter(d=> (!st.proc || d.p===st.proc) && (!st.tipoDoc || d.t===st.tipoDoc) &&
-    (!st.est || (st.est==='viejo'? lmViejo(p,d) : st.est==='reg'? (d.t==='Formato' && !d.g) : st.est==='seg'? tr.has(d.c.toUpperCase()) : d.e===st.est)) &&
+    (!st.est || (st.est==='viejo'? lmViejo(p,d) : st.est==='reg'? (d.t==='Formato' && !d.g) : st.est==='seg'? tr.has(d.c.toUpperCase()) : st.est==='falta'? (!d.f||!d.r||!d.v||!d.e) : d.e===st.est)) &&
     (!q || lmNorm(d.c+' '+d.n+' '+d.r).includes(q)));
   const src = (L[st.tipo]||{});
   const procCard = pr=>{
@@ -5898,25 +5985,6 @@ function renderLMView(p){
       <div class="lp-foot"><span style="color:${pctColor(ds.length? Math.round(sv/ds.length*100):null)}">● ${ds.length? Math.round(sv/ds.length*100):0}% vigente</span>${old? `<span class="lp-old">⏳ ${old} por revisar</span>`:''}</div>
     </button>`;
   };
-  const rows = f.slice(0, st.lim).map(d=>{
-    const a = lmAreaOf(p, d.p); const [el1, ec, eb] = LM_EST[d.e||''];
-    const old = lmViejo(p, d); const seg = tr.has(d.c.toUpperCase());
-    return `<tr>
-      <td class="mono-cell">${esc(d.c)}</td>
-      <td><b class="lm-name">${esc(d.n)}</b></td>
-      <td><span class="lm-tipo" style="--tc:${lmTipoColor(d.t)}">${esc(d.t)}</span></td>
-      <td><span class="lm-pr" style="--pc:${a? a.color : '#94a3b8'}">${esc(d.p)}</span></td>
-      <td class="lm-c">${esc(d.v||'—')}</td>
-      <td class="lm-date ${old?'old':''}" title="${old? 'Sin actualizar hace más de '+lmAnios(p)+' año(s)' : ''}">${d.f? fmtDate(d.f) : '—'}<small>${d.f? lmYears(d.f) : ''}${old?' ⏳':''}</small></td>
-      <td class="lm-resp">${esc(d.r||'—')}</td>
-      <td><span class="lm-est" style="--c:${ec};--b:${eb}">${el1}</span></td>
-      <td class="lm-c">${d.t==='Formato'? (d.g? '<span class="lm-yes" title="Tiene registros en uso">✓</span>' : '<span class="lm-no" title="Sin registros en uso">—</span>') : ''}</td>
-      <td class="lm-c">${seg? '<span class="lm-seg" title="Está en el Avance documental del área">✓ En seguimiento</span>' :
-        (a? `<button class="lm-follow" title="Agregar al Avance documental de ${esc(a.label)}" onclick="lmFollow('${p.id}','${st.tipo}','${jsq(d.c)}')">＋ Seguir</button>` : '')}</td>
-      <td class="actions-col"><div class="row-actions"><button title="Editar" onclick="openLMDoc('${p.id}','${jsq(d.c)}')">✎</button></div></td>
-    </tr>`;
-  }).join('');
-
   el.innerHTML = head + `
     <div class="lm-bar">
       <div class="seg">
@@ -5944,18 +6012,15 @@ function renderLMView(p){
       <label class="pf-search">${ICONS.search}<input type="search" id="lmQ-${p.id}" placeholder="Buscar por código, nombre o responsable…" value="${esc(st.q)}"></label>
       <select onchange="lmSet('proc', this.value)"><option value="">Todos los procesos</option>${procs.map(x=>`<option ${st.proc===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
       <select onchange="lmSet('tipoDoc', this.value)"><option value="">Todos los tipos</option>${tipos.map(x=>`<option ${st.tipoDoc===x?'selected':''}>${esc(x)}</option>`).join('')}</select>
-      <select onchange="lmSet('est', this.value)">${[['','Todos los estados'],['V','Vigentes'],['NV','No vigentes'],['NA','No actualizados'],['viejo','Sin actualizar > '+lmAnios(p)+' año(s)'],['reg','Formatos sin registros'],['seg','En seguimiento']].map(([k,l])=>`<option value="${k}" ${st.est===k?'selected':''}>${l}</option>`).join('')}</select>
+      <select onchange="lmSet('est', this.value)">${[['','Todos los estados'],['V','Vigentes'],['NV','No vigentes'],['NA','No actualizados'],['viejo','Sin actualizar > '+lmAnios(p)+' año(s)'],['reg','Formatos sin registros'],['seg','En seguimiento'],['falta','Con datos incompletos']].map(([k,l])=>`<option value="${k}" ${st.est===k?'selected':''}>${l}</option>`).join('')}</select>
       ${(st.proc||st.tipoDoc||st.est||st.q)? `<button class="link-btn" onclick="Object.assign(window.__lm,{proc:'',tipoDoc:'',est:'',q:''}); renderAll();">Limpiar filtros</button>` : ''}
       <span class="spacer"></span>
+      <div class="seg sm" title="Forma de ver la lista">${[['tipo','Tipo › Proceso'],['proceso','Proceso › Tipo'],['lista','Lista']].map(([k,l])=>`<button class="${st.modo===k?'on':''}" onclick="lmSet('modo','${k}')">${l}</button>`).join('')}</div>
       <span class="lm-count">${f.length} de ${all.length}</span>
       <button class="tb-btn" onclick="openLMDoc('${p.id}', null)">＋ Documento</button>
       <button class="tb-btn" onclick="lmExportCSV('${p.id}')">📊 Exportar resumen</button>
     </div>
-    <div class="lm-table-wrap"><table class="lm-table">
-      <thead><tr><th>Código</th><th>Documento</th><th>Tipo</th><th>Proceso</th><th>Ver.</th><th>Actualización</th><th>Responsable</th><th>Estado</th><th title="Formato con registros en uso">Reg.</th><th>Avance documental</th><th class="actions-col"></th></tr></thead>
-      <tbody>${rows || '<tr class="empty-row"><td colspan="11">Ningún documento coincide con los filtros.</td></tr>'}</tbody>
-    </table></div>
-    ${f.length > st.lim? `<button class="open-table" onclick="lmSet('lim', ${st.lim+120})">Ver más (${f.length-st.lim} restantes)</button>` : ''}
+    ${st.modo==='lista'? lmFlatTable(p, f, st.tipo) : lmGroupedTable(p, f, st.tipo, st.modo)}
   `}`;
   const qi = document.getElementById(`lmQ-${p.id}`);
   if(qi){ let tmo; qi.addEventListener('input', ()=>{ clearTimeout(tmo); tmo = setTimeout(()=>{ window.__lm.q = qi.value; window.__lm.lim=60; renderAll(); setTimeout(()=>{ const n = document.getElementById(`lmQ-${p.id}`); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } }, 0); }, 250); }); }
@@ -6228,6 +6293,415 @@ function lmAreaChip(p, area){
   const s = lmStats(p, docs);
   return `<button class="lm-chip" onclick="window.__lm.proc='${jsq(procs[0])}'; window.__lm.tipo=lmList(findProject('${p.id}'),'internos').some(d=>d.p==='${jsq(procs[0])}')?'internos':'externos'; goTo('${p.id}','__lm')" title="Ver en la lista maestra">
     📚 Lista maestra: <b>${docs.length}</b> documentos · <span style="color:#15803d">${s.pctVig}% vigentes</span>${s.viejos? ` · <span style="color:#b45309">${s.viejos} por revisar</span>` : ''} ›</button>`;
+}
+
+
+/* =====================================================================
+   TRAZABILIDAD: lista maestra ↔ avance documental ↔ actividades (por código)
+   ===================================================================== */
+const LM_TIPO_ORDER = ['Manual','Política','Objetivo','Procedimiento','Mapa','Plan','Programa','Ficha de proceso','Perfil de puesto','Instructivo','Formato','Registro','Cartilla','Acta','Reglamento','Tabla','Organigrama','Código','Matriz','Norma','Ley','Decreto','Guía','Especificación','Catálogo','Otro'];
+function tipoRank(t){ const i = LM_TIPO_ORDER.indexOf(t); return i<0? 50 : i; }
+const DOC_CODE_RE = /\b[A-Z]{1,6}-[A-Z]{1,4}-?\d{1,4}\b/g;
+function codeKey(c){ return String(c||'').trim().toUpperCase(); }
+function lmIndex(p){ const m = new Map(); ['internos','externos'].forEach(t=> lmList(p,t).forEach(d=> m.set(codeKey(d.c), {d, tipo:t}))); return m; }
+function trackedIndex(p){ const m = new Map(); p.areas.forEach(a=> (a.docs||[]).forEach(d=>{ if(d.code) m.set(codeKey(d.code), {area:a, doc:d}); })); return m; }
+function actRefIndex(p){
+  const m = new Map();
+  p.areas.forEach(a=> a.activities.forEach((x,i)=>{
+    const txt = (x.desc||'')+' '+(x.obs||'');
+    (txt.toUpperCase().match(DOC_CODE_RE)||[]).forEach(c=>{ const k = codeKey(c); if(!m.has(k)) m.set(k, []); if(!m.get(k).some(y=>y.act.id===x.id)) m.get(k).push({area:a, act:x, idx:i+1}); });
+  }));
+  return m;
+}
+function goLMCode(projectId, code){
+  const p = findProject(projectId); const hit = lmIndex(p).get(codeKey(code));
+  Object.assign(window.__lm, {tipo: hit? hit.tipo : 'internos', proc:'', tipoDoc:'', est:'', q: code, lim:60, modo:'lista'});
+  goTo(projectId, '__lm');
+}
+function goAreaDoc(projectId, areaKey, code){
+  window.__sectionOpen[projectId+'-'+areaKey+'-docs'] = true;
+  const p = findProject(projectId); const a = findArea(p, areaKey); const d = (a.docs||[]).find(x=> codeKey(x.code)===codeKey(code));
+  if(d){ window.__dg = window.__dg||{}; window.__dg[projectId+areaKey+lmTipoNorm(d.tipo, d.code)] = true; }
+  goTo(projectId, areaKey);
+  setTimeout(()=>{ const r = document.querySelector(`[data-doc-code="${CSS.escape(codeKey(code))}"]`); if(r){ r.scrollIntoView({block:'center', behavior:'smooth'}); r.classList.add('flash'); } }, 150);
+}
+function refsChip(p, refs){
+  if(!refs || !refs.length) return '';
+  const tip = refs.slice(0,6).map(r=> `${r.area.label}: ${stripNum(r.act.desc)}`).join('\n');
+  const r0 = refs[0];
+  return `<button class="ref-chip" title="Actividades que mencionan este documento:\n${esc(tip)}" onclick="event.stopPropagation(); goTo('${p.id}','${r0.area.key}')">🔗 ${refs.length} activ.</button>`;
+}
+
+/* ---------- Registros: un clic (Sí / No) y sincronizado en ambos lados ---------- */
+function regSwitch(on, onclick, title){
+  return `<button type="button" class="reg-sw ${on?'on':''}" onclick="event.stopPropagation(); ${onclick}" title="${title||'Clic para cambiar'}"><i></i><span>${on? 'Sí' : 'No'}</span></button>`;
+}
+function syncLMReg(p, code, on){
+  ['internos','externos'].forEach(t=>{ const L = p.listaMaestra && p.listaMaestra[t]; if(!L) return; L.docs.forEach(d=>{ if(codeKey(d.c)===codeKey(code)) d.g = !!on; }); });
+}
+function syncAreaReg(p, code, on){
+  p.areas.forEach(a=> (a.docs||[]).forEach(d=>{ if(codeKey(d.code)===codeKey(code)) d.registros = on? 100 : 0; }));
+}
+function toggleDocReg(projectId, areaKey, docId){
+  runMutation(fresh=>{
+    const p = findProject(projectId, fresh); const a = p && findArea(p, areaKey); const d = a && a.docs.find(x=>x.id===docId); if(!d) return;
+    const on = !(docVal(d.registros)>=100);
+    d.registros = on? 100 : 0;
+    if(d.code) syncLMReg(p, d.code, on);
+  });
+}
+function lmToggleReg(projectId, tipo, code){
+  runMutation(fresh=>{
+    const p = findProject(projectId, fresh); const L = p && p.listaMaestra && p.listaMaestra[tipo]; if(!L) return;
+    const d = L.docs.find(x=> codeKey(x.c)===codeKey(code)); if(!d) return;
+    d.g = !d.g; syncAreaReg(p, code, d.g);
+  });
+}
+/* % de registros desde el selector también se sincroniza con la lista maestra */
+const __setDocPctOrig = setDocPct;
+setDocPct = function(projectId, areaKey, docId, field, val){
+  if(field!=='registros') return __setDocPctOrig(projectId, areaKey, docId, field, val);
+  runMutation(fresh=>{
+    const p = findProject(projectId, fresh); const a = p && findArea(p, areaKey); const d = a && a.docs.find(x=>x.id===docId); if(!d) return;
+    d.registros = val===null? null : val;
+    if(d.code && val!==null && (val===0 || val===100)) syncLMReg(p, d.code, val===100);
+  });
+};
+
+/* ---------- Avance documental del área: desglosable por tipo ---------- */
+window.__dg = window.__dg || {};
+function areaDocsGrouped(p, area){
+  const docs = area.docs||[];
+  if(!docs.length) return `<div class="nc-empty">Sin documentos registrados todavía.</div>`;
+  const lmi = lmIndex(p); const refs = actRefIndex(p); const hasLM = lmi.size>0;
+  const groups = {};
+  docs.forEach(d=>{ const t = lmTipoNorm(d.tipo, d.code); (groups[t] = groups[t]||[]).push(d); });
+  const tipos = Object.keys(groups).sort((a,b)=> tipoRank(a)-tipoRank(b));
+  const defOpen = docs.length<=12;
+  const pctOf = (list, k)=>{ const v = list.map(d=>docVal(d[k])).filter(x=>x!==null); return v.length? Math.round(v.reduce((s,x)=>s+x,0)/v.length) : null; };
+  const allOpen = tipos.every(t=> window.__dg[p.id+area.key+t] ?? defOpen);
+  return `
+    <div class="dg-tools"><span class="hint-line" style="margin:0">Haz clic en un tipo para desplegarlo. Los % se cambian con un clic; <b>Registros</b> se marca Sí/No directo.</span>
+      <button class="link-btn" onclick="${tipos.map(t=>`window.__dg['${p.id}${area.key}${jsq(t)}']=${!allOpen}`).join(';')}; renderAll();">${allOpen? 'Contraer todo' : 'Expandir todo'}</button></div>
+    <div class="dg-wrap">
+    ${tipos.map(t=>{
+      const list = groups[t]; const open = window.__dg[p.id+area.key+t] ?? defOpen;
+      const el = pctOf(list,'elaborado'), rv = pctOf(list,'revisado'), rg = pctOf(list,'registros');
+      const mini = (lbl, v, c)=> v===null? '' : `<span class="dg-m" title="${lbl}"><i style="--v:${v}%;--c:${c}"></i>${lbl.split(' ')[0]} ${v}%</span>`;
+      return `<div class="dg ${open?'open':''}" style="--tc:${lmTipoColor(t)}">
+        <button class="dg-h" onclick="window.__dg['${p.id}${area.key}${jsq(t)}']=${!open}; renderAll();">
+          <span class="dg-car">${open?'▾':'▸'}</span><span class="lm-tipo">${esc(t)}</span><b>${list.length}</b>
+          <span class="dg-ms">${mini('Elaborado', el, '#178a4c')}${mini('Revisado', rv, '#2563eb')}${mini('Registros', rg, '#c17d0e')}</span>
+        </button>
+        ${open? `<table class="docs-table dg-t"><thead><tr><th>Código</th><th>Documento</th><th>Elaborado/Firmado</th><th>Revisado c/ Jefe</th><th>Registros de uso</th><th class="actions-col"></th></tr></thead><tbody>
+          ${list.map(d=>{ const hit = d.code? lmi.get(codeKey(d.code)) : null; const r = d.code? refs.get(codeKey(d.code)) : null; const rv = docVal(d.registros);
+            const lmTag = hit? (()=>{ const [el1, ec, eb] = LM_EST[hit.d.e||'']; return `<button class="lm-tag" onclick="goLMCode('${p.id}','${jsq(d.code)}')" title="Ver en la lista maestra">📚 v${esc(hit.d.v||'—')} · <span style="color:${ec}">${el1}</span>${hit.d.f? ' · '+fmtDate(hit.d.f) : ''}${lmViejo(p, hit.d)? ' ⏳' : ''}</button>`; })()
+              : (hasLM && d.code? `<span class="lm-tag miss" title="El código no figura en la lista maestra del cliente">⚠ No figura en la lista maestra</span>` : '');
+            return `<tr data-doc-code="${esc(codeKey(d.code))}">
+              <td class="mono-cell">${esc(d.code||'—')}</td>
+              <td><div class="dg-name">${esc(d.name)}</div><div class="dg-links">${lmTag}${refsChip(p, r)}</div>
+                <div class="inline-note ${d.nota?'has':''}" onclick="quickDocNote(event,'${p.id}','${area.key}','${d.id}')">💬 ${d.nota? esc(d.nota) : '<span>Agregar nota</span>'}</div></td>
+              <td>${docCell(p, area, d, 'elaborado')}</td>
+              <td>${docCell(p, area, d, 'revisado')}</td>
+              <td><div class="reg-cell">${rv===null? `<button type="button" class="pct-chip na" onclick="openPctPicker(event,{allowNA:true,value:null,title:'Registros de uso'}, val=> setDocPct('${p.id}','${area.key}','${d.id}','registros', val))">N/A</button>`
+                  : (rv>0 && rv<100)? docCell(p, area, d, 'registros') : regSwitch(rv>=100, `toggleDocReg('${p.id}','${area.key}','${d.id}')`, 'Marcar si tiene registros de uso')}
+                ${rv!==null && (rv===0 || rv>=100)? `<button class="reg-more" title="Otras opciones (% o No aplica)" onclick="openPctPicker(event,{allowNA:true,value:${rv},title:'Registros de uso'}, val=> setDocPct('${p.id}','${area.key}','${d.id}','registros', val))">⋯</button>` : ''}</div></td>
+              <td class="actions-col"><div class="row-actions"><button title="Editar" onclick="openDocModal('${p.id}','${area.key}','${d.id}')">✎</button></div></td>
+            </tr>`; }).join('')}
+        </tbody></table>` : ''}
+      </div>`; }).join('')}
+    </div>`;
+}
+
+/* ---------- Lista maestra: vista agrupada Tipo › Proceso › Documento ---------- */
+window.__lmg = window.__lmg || {};
+function lmRow(p, d, ctx){
+  const a = lmAreaOf(p, d.p); const [el1, ec, eb] = LM_EST[d.e||''];
+  const old = lmViejo(p, d); const tr = ctx.tr.get(codeKey(d.c)); const refs = ctx.refs.get(codeKey(d.c));
+  const miss = (!d.f || !d.r || !d.v || !d.e);
+  return `<tr class="${ctx.sub?'lm-sub':''}">
+    <td class="mono-cell">${esc(d.c)}</td>
+    <td><b class="lm-name">${esc(d.n)}</b>${miss? `<span class="lm-miss" title="Faltan datos: ${[!d.v&&'versión',!d.f&&'fecha',!d.r&&'responsable',!d.e&&'estado'].filter(Boolean).join(', ')}">⚠ datos incompletos</span>`:''}${refsChip(p, refs)}</td>
+    ${ctx.showTipo? `<td><span class="lm-tipo" style="--tc:${lmTipoColor(d.t)}">${esc(d.t)}</span></td>` : ''}
+    ${ctx.showProc? `<td><span class="lm-pr" style="--pc:${a? a.color : '#94a3b8'}">${esc(d.p)}</span></td>` : ''}
+    <td class="lm-c">${esc(d.v||'—')}</td>
+    <td class="lm-date ${old?'old':''}" title="${old? 'Sin actualizar hace más de '+lmAnios(p)+' año(s)' : ''}">${d.f? fmtDate(d.f) : '<span class="lm-miss">sin fecha</span>'}<small>${d.f? lmYears(d.f) : ''}${old?' ⏳':''}</small></td>
+    <td class="lm-resp">${esc(d.r||'—')}</td>
+    <td><span class="lm-est" style="--c:${ec};--b:${eb}">${el1}</span></td>
+    <td class="lm-c">${['Formato','Registro'].includes(d.t)? regSwitch(!!d.g, `lmToggleReg('${p.id}','${ctx.tipo}','${jsq(d.c)}')`, 'Marcar si el formato tiene registros en uso') : '<span class="lm-no">—</span>'}</td>
+    <td class="lm-c">${tr? `<button class="lm-seg" onclick="goAreaDoc('${p.id}','${tr.area.key}','${jsq(d.c)}')" title="Ir al Avance documental">✓ ${esc(tr.area.label)}</button>` :
+      (a? `<button class="lm-follow" title="Agregar al Avance documental de ${esc(a.label)}" onclick="lmFollow('${p.id}','${ctx.tipo}','${jsq(d.c)}')">＋ Seguir</button>` : '<span class="lm-no" title="Proceso sin vincular a un área">—</span>')}</td>
+    <td class="actions-col"><div class="row-actions"><button title="Editar" onclick="openLMDoc('${p.id}','${jsq(d.c)}')">✎</button></div></td>
+  </tr>`;
+}
+function lmGroupedTable(p, f, tipo, modo){
+  const ctx = {tr: trackedIndex(p), refs: actRefIndex(p), tipo};
+  const st = window.__lm; const forceOpen = !!(st.q || st.est || st.tipoDoc || (st.proc && modo==='proceso'));
+  const procOrder = Array.from(new Set(lmList(p, tipo).map(d=>d.p)));
+  const k1 = modo==='tipo'? (d=>d.t) : (d=>d.p);
+  const k2 = modo==='tipo'? (d=>d.p) : (d=>d.t);
+  const ord1 = modo==='tipo'? ((a,b)=>tipoRank(a)-tipoRank(b)) : ((a,b)=>procOrder.indexOf(a)-procOrder.indexOf(b));
+  const ord2 = modo==='tipo'? ((a,b)=>procOrder.indexOf(a)-procOrder.indexOf(b)) : ((a,b)=>tipoRank(a)-tipoRank(b));
+  const g1 = {}; f.forEach(d=> (g1[k1(d)] = g1[k1(d)]||[]).push(d));
+  const keys1 = Object.keys(g1).sort(ord1);
+  const cols = 9 + (modo==='lista'?2:0);
+  const colTipo = modo==='proceso'? false : false, colProc = false;
+  const body = keys1.map(k=>{
+    const list = g1[k]; const id1 = `${p.id}|${tipo}|${modo}|${k}`;
+    const open1 = forceOpen || !!window.__lmg[id1];
+    const col = modo==='tipo'? lmTipoColor(k) : ((lmAreaOf(p,k)||{}).color || '#64748b');
+    const sv = list.filter(d=>d.e==='V').length, old = list.filter(d=> lmViejo(p,d)).length, nv = list.filter(d=>d.e && d.e!=='V').length;
+    const g2 = {}; list.forEach(d=> (g2[k2(d)] = g2[k2(d)]||[]).push(d));
+    const keys2 = Object.keys(g2).sort(ord2);
+    let html = `<tr class="lg1 ${open1?'open':''}" style="--gc:${col}" onclick="window.__lmg['${jsq(id1)}']=${!open1}; renderAll();">
+      <td colspan="${cols}"><span class="dg-car">${open1?'▾':'▸'}</span><b>${esc(modo==='tipo'? k.toUpperCase() : k)}</b><span class="lg-n">${list.length}</span>
+        <span class="lg-meta">${keys2.length} ${modo==='tipo'? 'proceso(s)' : 'tipo(s)'} · <span style="color:#15803d">${Math.round(sv/list.length*100)}% vigente</span>${nv? ` · <span style="color:#b91c1c">${nv} no vigente/no act.</span>`:''}${old? ` · <span style="color:#b45309">${old} por revisar ⏳</span>`:''}</span>
+        ${!open1? `<span class="lg-chips">${keys2.slice(0,8).map(x=> modo==='tipo'? `<span class="lm-pr" style="--pc:${(lmAreaOf(p,x)||{}).color||'#94a3b8'}">${esc(x)} ${g2[x].length}</span>` : `<span class="lm-tipo" style="--tc:${lmTipoColor(x)}">${esc(x)} ${g2[x].length}</span>`).join('')}${keys2.length>8?' …':''}</span>` : ''}</td></tr>`;
+    if(open1){
+      keys2.forEach(k2v=>{
+        const sub = g2[k2v]; const id2 = id1+'|'+k2v; const open2 = forceOpen || window.__lmg[id2]!==false;
+        html += `<tr class="lg2" onclick="window.__lmg['${jsq(id2)}']=${!open2}; renderAll();"><td colspan="${cols}"><span class="dg-car">${open2?'▾':'▸'}</span>
+          ${modo==='tipo'? `<span class="lm-pr" style="--pc:${(lmAreaOf(p,k2v)||{}).color||'#94a3b8'}">${esc(k2v)}</span>` : `<span class="lm-tipo" style="--tc:${lmTipoColor(k2v)}">${esc(k2v)}</span>`}<span class="lg-n sm">${sub.length}</span></td></tr>`;
+        if(open2) html += sub.map(d=> lmRow(p, d, {...ctx, sub:true, showTipo:false, showProc:false})).join('');
+      });
+    }
+    return html;
+  }).join('');
+  return `<div class="lm-table-wrap"><table class="lm-table grouped">
+    <thead><tr><th>Código</th><th>Documento</th><th>Ver.</th><th>Actualización</th><th>Responsable</th><th>Estado</th><th title="Formato con registros en uso (clic para cambiar)">Registros</th><th>Avance documental</th><th class="actions-col"></th></tr></thead>
+    <tbody>${body || '<tr class="empty-row"><td colspan="9">Ningún documento coincide con los filtros.</td></tr>'}</tbody></table></div>`;
+}
+function lmFlatTable(p, f, tipo){
+  const st = window.__lm; const ctx = {tr: trackedIndex(p), refs: actRefIndex(p), tipo, showTipo:true, showProc:true};
+  return `<div class="lm-table-wrap"><table class="lm-table">
+      <thead><tr><th>Código</th><th>Documento</th><th>Tipo</th><th>Proceso</th><th>Ver.</th><th>Actualización</th><th>Responsable</th><th>Estado</th><th title="Formato con registros en uso (clic para cambiar)">Registros</th><th>Avance documental</th><th class="actions-col"></th></tr></thead>
+      <tbody>${f.slice(0, st.lim).map(d=> lmRow(p, d, ctx)).join('') || '<tr class="empty-row"><td colspan="11">Ningún documento coincide con los filtros.</td></tr>'}</tbody>
+    </table></div>
+    ${f.length > st.lim? `<button class="open-table" onclick="lmSet('lim', ${st.lim+120})">Ver más (${f.length-st.lim} restantes)</button>` : ''}`;
+}
+
+
+/* =====================================================================
+   ALERTAS DE GESTIÓN (consultoría)
+   Se calculan en vivo a partir de los datos; cada alerta lleva a donde se resuelve.
+   Se pueden ocultar 7 días (solo en este navegador).
+   ===================================================================== */
+const AL_SEV = {alta:['Alta','#dc2626','#fef2f2','🔴'], media:['Media','#d97706','#fffbeb','🟠'], baja:['Baja','#2563eb','#eff6ff','🔵']};
+const AL_CAT = {proyecto:['Proyecto','🏁'], actividades:['Actividades','✅'], kpi:['Indicadores','📉'], reuniones:['Reuniones','👥'], cronograma:['Cronograma','📅'],
+  capacitaciones:['Capacitaciones','🎓'], documentos:['Avance documental','📄'], lista:['Lista maestra','📚'], datos:['Datos faltantes','🧩']};
+function alSnoozed(){ try{ return JSON.parse(localStorage.getItem('olati.snooze')||'{}'); }catch(e){ return {}; } }
+function alSnooze(id, days){
+  const s = alSnoozed(); if(days) s[id] = dAdd(todayISO(), days); else delete s[id];
+  try{ localStorage.setItem('olati.snooze', JSON.stringify(s)); }catch(e){}
+  renderAll();
+}
+function alIsSnoozed(a, s){ s = s || alSnoozed(); return s[a.id] && s[a.id] >= todayISO(); }
+
+function computeAlerts(p){
+  const out = []; const hoy = todayISO(); const pid = p.id;
+  const add = (sev, cat, id, title, detail, go, area)=> out.push({sev, cat, id: pid+'|'+id, title, detail, go, area: area||null, pid});
+  const goArea = (k, filt)=> `goTo('${pid}','${k}')${filt? `; setTimeout(()=>setFilter('${pid}-${k}','${filt}'),80)` : ''}`;
+  const areas = p.areas.filter(a=> a.key!=='OLATI_INTERNO');
+  const activo = (p.estado||'activo')==='activo' && !p.archivado;
+
+  /* ---- Proyecto ---- */
+  if(activo && p.fechaLimite && p.fechaLimite < hoy) add('alta','proyecto','fin', 'Fecha límite del proyecto vencida', `Venció el ${fmtDate(p.fechaLimite)} y el proyecto sigue activo. Actualiza la fecha o cambia el estado.`, `openProjectModal(findProject('${pid}'))`);
+  if(!p.fechaInicio || !p.fechaLimite) add('baja','datos','fechas', 'Proyecto sin fechas de inicio o fin', 'Sin fechas no se puede medir el tiempo transcurrido ni el plan del cronograma.', `openProjectModal(findProject('${pid}'))`);
+  if(!areas.length) add('media','datos','sinareas', 'El proyecto no tiene áreas', 'Crea las áreas o procesos del cliente para empezar el seguimiento.', `openAreaModal(findProject('${pid}'))`);
+  const sum = projectSummary(p); const av = avgAvance(areas.flatMap(a=>a.activities));
+  if(activo && sum.tiempo!==null && sum.tiempo>=30 && av!==null && sum.tiempo-av>=25)
+    add('media','kpi','ritmo', 'El avance va por detrás del tiempo', `Ha pasado el ${sum.tiempo}% del plazo y el avance de actividades es ${av}%.`, `goTo('${pid}','general')`);
+  if(!p.contacto) add('baja','datos','contacto', 'Falta el contacto en el cliente', 'Registra a la persona de contacto del cliente.', `openProjectModal(findProject('${pid}'))`);
+
+  /* ---- Uso de reuniones en el proyecto ---- */
+  const usaReuniones = areas.some(a=> Object.keys({...(a.reuniones||{}), ...(a.asistencia||{})}).length);
+  const wk = getCurrentWeekRange().start; const prevWk = dAdd(wk, -7);
+  const diaSemana = (new Date().getDay()+6)%7; // 0 = lunes
+  const grp = {rprev:[], rcur:[], mem:[], resp:[]};
+
+  areas.forEach(a=>{
+    const k = a.key, L = a.label;
+    const acts = a.activities.map(x=>({...x, st:computeStatus(x)}));
+    /* Actividades */
+    const venc = acts.filter(x=>x.st.key==='vencido').sort((x,y)=> y.st.dias-x.st.dias);
+    if(venc.length){
+      const crit = venc[0].st.dias>15 || venc.length>=3;
+      add(crit?'alta':'media','actividades','venc-'+k, `${venc.length} actividad(es) vencida(s) en ${L}`,
+        `La más atrasada: "${stripNum(venc[0].desc)}" (${venc[0].st.dias} día(s)).`+ (venc.filter(x=> !actAvance(x)).length? ` ${venc.filter(x=> !actAvance(x)).length} sin ningún avance registrado.` : ''), goArea(k,'vencido'), k);
+    }
+    const pv = acts.filter(x=>x.st.key==='por_vencer');
+    if(pv.length) add('media','actividades','pv-'+k, `${pv.length} actividad(es) por vencer en ${L}`, pv.slice(0,2).map(x=>`"${stripNum(x.desc)}" vence el ${fmtDate(x.fechaLimite)}`).join(' · '), goArea(k,'por_vencer'), k);
+    const sinF = acts.filter(x=> !x.fechaLimite).length, sinR = acts.filter(x=> !x.isOlati && !x.resp1Id && !x.resp2Id && !(x.resp||'').trim()).length;
+    if(sinF || sinR) add('baja','datos','actdat-'+k, `Actividades con datos incompletos en ${L}`, [sinF&&`${sinF} sin fecha límite`, sinR&&`${sinR} sin responsable`].filter(Boolean).join(' · '), goArea(k), k);
+    /* KPI */
+    const g = cumplidoPctGeneral(a.activities);
+    if(g && g.total>=3 && g.pct<60) add(g.pct<40?'alta':'media','kpi','kpi-'+k, `Cumplimiento bajo en ${L}: ${g.pct}%`, `Solo ${g.done} de ${g.total} actividades con fecha vencida se cumplieron.`, goArea(k), k);
+    /* Reuniones */
+    const members = areaMembers(p, a);
+    if(usaReuniones){
+      const rCur = meetingRec(a, wk), rPrev = meetingRec(a, prevWk);
+      if(!rPrev) grp.rprev.push(a); else if(!rCur && diaSemana>=3) grp.rcur.push(a);
+      const ult = weeksBack(3).map(w=> meetingRec(a, w)).filter(Boolean);
+      const noR = weeksBack(2).every(w=>{ const r = meetingRec(a,w); return r && !r.realizada; });
+      if(noR) add('alta','reuniones','nor-'+k+wk, `${L} lleva 2 semanas sin reunión`, 'Las dos últimas semanas figuran como "no se realizó". Conviene coordinar con el responsable del área.', `goTo('${pid}','${k}')`, k);
+      const recent = weeksBack(4).map(w=> meetingRec(a,w)).filter(r=> r && r.realizada && !r.legacy && (r.convocados||[]).length);
+      if(recent.length>=2){
+        let c=0, s=0; recent.forEach(r=>{ c += r.convocados.length; s += (r.asistentes||[]).filter(id=> r.convocados.includes(id)).length; });
+        const pct = Math.round(s/c*100);
+        if(pct<60){
+          const st = areaAttendance(p, a); const bajos = st.porPersona.filter(x=> x.c>=2 && x.pct<50).map(x=> x.person.name.split(' ')[0]);
+          add(pct<40?'alta':'media','reuniones','asis-'+k, `Baja asistencia a reuniones en ${L}: ${pct}%`, `Últimas ${recent.length} reuniones.`+(bajos.length? ` Faltan con frecuencia: ${bajos.join(', ')}.` : ''), `goTo('${pid}','${k}')`, k);
+        }
+      }
+      if(!members.length) grp.mem.push(a);
+    }
+    if(!a.responsableId && !(a.responsable||'').trim()) grp.resp.push(a);
+    /* Avance documental */
+    const docs = a.docs||[];
+    const sinRev = docs.filter(d=> docVal(d.elaborado)>=100 && docVal(d.revisado)===0).length;
+    if(sinRev>=3) add('baja','documentos','rev-'+k, `${sinRev} documentos elaborados sin revisar con el jefe en ${L}`, 'Están elaborados/firmados pero el % de revisión con el jefe sigue en 0%.', `goTo('${pid}','${k}'); window.__sectionOpen['${pid}-${k}-docs']=true; renderAll();`, k);
+  });
+
+  const names = l=> l.slice(0,6).map(a=>a.label).join(', ')+(l.length>6? ` y ${l.length-6} más` : '');
+  const one = (l, single, many)=> l.length===1? single.replace('{a}', l[0].label) : many.replace('{n}', l.length);
+  if(grp.rprev.length) add('media','reuniones','rprev-'+prevWk, one(grp.rprev, 'Reunión de la semana pasada sin registrar en {a}', 'Reunión de la semana pasada sin registrar en {n} áreas'),
+    `Semana del ${weekLabel(prevWk)}: ${names(grp.rprev)}.`, `openMeetingModal('${pid}','${grp.rprev[0].key}','${prevWk}')`, grp.rprev.length===1? grp.rprev[0].key : null);
+  if(grp.rcur.length) add('baja','reuniones','rcur-'+wk, one(grp.rcur, 'Reunión de esta semana aún sin registrar en {a}', 'Reunión de esta semana sin registrar en {n} áreas'),
+    `Semana del ${weekLabel(wk)}: ${names(grp.rcur)}.`, `openMeetingModal('${pid}','${grp.rcur[0].key}','${wk}')`, grp.rcur.length===1? grp.rcur[0].key : null);
+  if(grp.mem.length) add('baja','datos','mem', one(grp.mem, '{a} no tiene integrantes vinculados', '{n} áreas sin integrantes vinculados'),
+    `${names(grp.mem)}. Sin integrantes no se puede tomar asistencia por persona.`, `openAreaEditModal('${pid}','${grp.mem[0].key}')`, grp.mem.length===1? grp.mem[0].key : null);
+  if(grp.resp.length) add('baja','datos','resp', one(grp.resp, '{a} no tiene responsable', '{n} áreas sin responsable asignado'),
+    `${names(grp.resp)}. Asigna al jefe o dueño de cada proceso.`, `openAreaEditModal('${pid}','${grp.resp[0].key}')`, grp.resp.length===1? grp.resp[0].key : null);
+  const capSinF = (p.capacitaciones||[]).filter(c=> !c.fecha && c.estado!=='cancelada');
+  if(capSinF.length) add('baja','datos','capsinf', capSinF.length===1? `Capacitación sin fecha: ${capSinF[0].tema}` : `${capSinF.length} capacitaciones sin fecha programada`,
+    capSinF.slice(0,4).map(c=>c.tema).join(' · '), `goTo('${pid}','__capac')`);
+
+  /* ---- Cronograma ---- */
+  const tasks = gTasks(p);
+  if(tasks.length){
+    const leaves = gLeafInfo(p);
+    const late = leaves.filter(x=> !x.t.milestone && (Number(x.t.pct)||0)<100 && gPlanned(x.t)!==null && gPlanned(x.t)-(Number(x.t.pct)||0)>=15);
+    if(late.length) add(late.length>=5?'alta':'media','cronograma','glate', `${late.length} tarea(s) del cronograma atrasada(s)`, late.slice(0,2).map(x=> `"${x.t.name}" ${x.t.pct||0}% (plan ${gPlanned(x.t)}%)`).join(' · '), `goTo('${pid}','__gantt')`);
+    const hv = tasks.filter(t=> t.milestone && t.end && t.end<hoy && (Number(t.pct)||0)<100);
+    if(hv.length) add('alta','cronograma','hitos', `${hv.length} hito(s) vencido(s) sin completar`, hv.slice(0,2).map(t=>`"${t.name}" (${fmtDate(t.end)})`).join(' · '), `goTo('${pid}','__gantt')`);
+    const sinA = leaves.filter(x=> !x.eff.size).length;
+    if(sinA && areas.length) add('baja','datos','gsina', `${sinA} tarea(s) del cronograma sin área asignada`, 'Asignarles área alimenta el "% Avance del Gantt" de cada área.', `goTo('${pid}','__gantt')`);
+  } else if(activo && areas.length) add('baja','cronograma','nogantt', 'El proyecto no tiene cronograma', 'Crea el cronograma con la plantilla ISO en un clic.', `goTo('${pid}','__gantt')`);
+
+  /* ---- Capacitaciones ---- */
+  (p.capacitaciones||[]).forEach(c=>{
+    const st = capStatus(c); const as = capAsis(c); const go = `goTo('${pid}','__capac'); setTimeout(()=>openCapModal('${pid}','${c.id}'),80)`;
+    if(st.key==='vencida') add('alta','capacitaciones','capv-'+c.id, `Capacitación no ejecutada: ${c.tema}`, `Estaba programada para el ${fmtDate(c.fecha)}. Márcala como realizada, reprográmala o cancélala.`, go);
+    if(st.key==='proxima' && !as.conv) add('media','capacitaciones','capc-'+c.id, `Capacitación próxima sin convocados: ${c.tema}`, `${st.text} (${fmtDate(c.fecha)}).`, `goTo('${pid}','__capac'); setTimeout(()=>openCapModal('${pid}','${c.id}','asistencia'),80)`);
+    if(st.key==='realizada'){
+      if(!(c.asistentes||[]).length && !Number(c.externos)) add('media','capacitaciones','capa-'+c.id, `Capacitación sin asistencia registrada: ${c.tema}`, 'Registra quiénes asistieron.', `goTo('${pid}','__capac'); setTimeout(()=>openCapModal('${pid}','${c.id}','asistencia'),80)`);
+      const rc = capRegCount(c); if(rc < CAP_REG.length) add('baja','capacitaciones','capr-'+c.id, `Registros incompletos: ${c.tema}`, `${rc} de ${CAP_REG.length} registros (lista, evaluación, material, fotos, certificados).`, `goTo('${pid}','__capac'); setTimeout(()=>openCapModal('${pid}','${c.id}','registros'),80)`);
+      if(c.eficacia==='' || c.eficacia===undefined) add('baja','capacitaciones','cape-'+c.id, `Falta evaluar la eficacia: ${c.tema}`, 'Registra la nota o % de eficacia de la capacitación.', `goTo('${pid}','__capac'); setTimeout(()=>openCapModal('${pid}','${c.id}','asistencia'),80)`);
+    }
+  });
+
+  /* ---- Lista maestra ---- */
+  const L = p.listaMaestra||{};
+  const lmAll = ['internos','externos'].flatMap(t=> lmList(p,t).map(d=>({...d, _t:t})));
+  if(lmAll.length){
+    const goLM = (est)=> `Object.assign(window.__lm,{tipo:'internos',proc:'',tipoDoc:'',q:'',est:'${est}',modo:'tipo'}); goTo('${pid}','__lm')`;
+    const nv = lmAll.filter(d=>d.e==='NV'||d.e==='NA');
+    if(nv.length) add('media','lista','lmnv', `${nv.length} documento(s) no vigente(s) o no actualizado(s)`, nv.slice(0,3).map(d=>d.c).join(', ')+(nv.length>3?'…':''), goLM(nv[0].e));
+    const old = lmAll.filter(d=> lmViejo(p,d));
+    if(old.length) add('baja','lista','lmold', `${old.length} documento(s) sin actualizar hace más de ${lmAnios(p)} año(s)`, 'Conviene revisar si siguen vigentes o requieren nueva versión.', goLM('viejo'));
+    const inc = lmAll.filter(d=> !d.f||!d.r||!d.v||!d.e);
+    if(inc.length) add('baja','datos','lminc', `${inc.length} documento(s) de la lista maestra con datos incompletos`, 'Falta versión, fecha, responsable o estado.', goLM('falta'));
+    const procs = Array.from(new Set(lmAll.map(d=>d.p))).filter(pr=> !lmAreaOf(p, pr));
+    if(procs.length) add('baja','lista','lmproc', `${procs.length} proceso(s) de la lista maestra sin vincular a un área`, procs.slice(0,4).join(', '), `goTo('${pid}','__lm'); setTimeout(()=>openLMSettings('${pid}'),80)`);
+    const fsr = lmAll.filter(d=> d.t==='Formato' && d.e==='V' && !d.g);
+    if(fsr.length) add('baja','lista','lmreg', `${fsr.length} formato(s) vigente(s) sin registros en uso`, 'Formatos aprobados que todavía no evidencian su uso.', goLM('reg'));
+    // trazabilidad
+    const idx = lmIndex(p);
+    const fuera = []; const nvSeg = [];
+    areas.forEach(a=> (a.docs||[]).forEach(d=>{ if(!d.code) return; const h = idx.get(codeKey(d.code)); if(!h) fuera.push(d.code); else if(h.d.e==='NV') nvSeg.push(d.code); }));
+    if(fuera.length) add('baja','lista','lmfuera', `${fuera.length} documento(s) del avance documental no figuran en la lista maestra`, fuera.slice(0,4).join(', ')+(fuera.length>4?'…':'')+' — revisar código o actualizar la lista maestra del cliente.', `goTo('${pid}','__lm')`);
+    if(nvSeg.length) add('media','lista','lmnvseg', `${nvSeg.length} documento(s) en seguimiento figuran como NO VIGENTES`, nvSeg.join(', '), `goLMCode('${pid}','${jsq(nvSeg[0])}')`);
+  } else if(!L.noTiene && activo && areas.length) add('baja','lista','nolm', 'Indica si el cliente tiene lista maestra', 'Impórtala o márcalo como "no tiene" para cerrar este pendiente.', `goTo('${pid}','__lm')`);
+
+  /* ---- Personas ---- */
+  const sinArea = (p.people||[]).filter(x=> x.team!=='olati' && !(x.areas||[]).length);
+  if(sinArea.length && areas.length) add('baja','datos','pplarea', `${sinArea.length} persona(s) del cliente sin área vinculada`, sinArea.slice(0,4).map(x=>x.name).join(', '), `openPeopleModal('${pid}')`);
+
+  const rank = {alta:0, media:1, baja:2};
+  return out.sort((x,y)=> rank[x.sev]-rank[y.sev]);
+}
+function visibleAlerts(p){ const s = alSnoozed(); return computeAlerts(p).filter(a=> !alIsSnoozed(a, s)); }
+function alertCounts(list){ return {alta:list.filter(a=>a.sev==='alta').length, media:list.filter(a=>a.sev==='media').length, baja:list.filter(a=>a.sev==='baja').length}; }
+
+function alertCard(a, opts){
+  opts = opts||{};
+  const [sl, sc, sb] = AL_SEV[a.sev]; const [cl, ci] = AL_CAT[a.cat]||['',''];
+  const p = findProject(a.pid); const area = a.area && findArea(p, a.area);
+  return `<div class="al-card" style="--sc:${sc};--sb:${sb}">
+    <div class="al-ico">${ci}</div>
+    <div class="al-body">
+      <div class="al-top">${opts.showProject? `<span class="al-proj">${esc(p.empresa)}</span>` : ''}<span class="al-sev">${sl}</span><span class="al-cat">${cl}</span>${area? `<span class="chip" style="--cc:${area.color}">${esc(area.label)}</span>` : ''}</div>
+      <b>${esc(a.title)}</b><p>${esc(a.detail)}</p>
+    </div>
+    <div class="al-act">
+      <button class="al-go" onclick="${a.go.replace(/"/g,'&quot;')}">Resolver →</button>
+      ${opts.snoozed? `<button class="al-sn" onclick="alSnooze('${jsq(a.id)}', 0)">Mostrar de nuevo</button>` : `<button class="al-sn" onclick="alSnooze('${jsq(a.id)}', 7)" title="Ocultar esta alerta 7 días (solo en este navegador)">Ocultar 7 días</button>`}
+    </div>
+  </div>`;
+}
+
+/* ---------- Vista de alertas del proyecto ---------- */
+window.__alF = window.__alF || {cat:'', sev:'', ocultas:false};
+function renderAlertsView(p){
+  const el = document.getElementById(`view-${p.id}-__alerts`); if(!el) return;
+  const all = computeAlerts(p); const sn = alSnoozed();
+  const vis = all.filter(a=> !alIsSnoozed(a, sn)), hid = all.filter(a=> alIsSnoozed(a, sn));
+  const F = window.__alF;
+  const list = (F.ocultas? hid : vis).filter(a=> (!F.cat || a.cat===F.cat) && (!F.sev || a.sev===F.sev));
+  const c = alertCounts(vis);
+  const cats = Object.keys(AL_CAT).filter(k=> vis.some(a=>a.cat===k));
+  el.innerHTML = `
+    <div class="view-head"><div><h3 class="vh">Alertas de gestión</h3><p>Pendientes que requieren atención: atrasos, indicadores bajos, reuniones, datos faltantes y trazabilidad documental. Cada alerta te lleva a donde se resuelve.</p></div></div>
+    <div class="al-sum">
+      ${['alta','media','baja'].map(s=>`<button class="al-s ${F.sev===s?'on':''}" style="--sc:${AL_SEV[s][1]};--sb:${AL_SEV[s][2]}" onclick="window.__alF.sev=window.__alF.sev==='${s}'?'':'${s}'; renderAll();"><b>${c[s]}</b><span>Prioridad ${AL_SEV[s][0].toLowerCase()}</span></button>`).join('')}
+      <div class="al-s total"><b>${vis.length}</b><span>Alertas activas</span></div>
+    </div>
+    <div class="pf-toolbar"><div class="filter-bar">
+      <button class="filter-pill ${!F.cat?'active':''}" onclick="window.__alF.cat=''; renderAll();">Todas <span class="fp-n">${vis.length}</span></button>
+      ${cats.map(k=>`<button class="filter-pill ${F.cat===k?'active':''}" onclick="window.__alF.cat='${k}'; renderAll();">${AL_CAT[k][1]} ${AL_CAT[k][0]} <span class="fp-n">${vis.filter(a=>a.cat===k).length}</span></button>`).join('')}
+    </div>
+    ${hid.length? `<button class="link-btn" onclick="window.__alF.ocultas=!window.__alF.ocultas; renderAll();">${F.ocultas? '← Volver a las alertas activas' : `Ver ocultas (${hid.length})`}</button>` : ''}</div>
+    <div class="al-list">${list.length? list.map(a=> alertCard(a, {snoozed:F.ocultas})).join('') : `<div class="al-ok"><span>🎉</span><b>${F.ocultas? 'No hay alertas ocultas' : 'Sin alertas en esta categoría'}</b><p>Todo al día.</p></div>`}</div>`;
+}
+/* ---------- Franja de alertas (panel del proyecto y áreas) ---------- */
+function alertsStrip(p, areaKey){
+  let list = visibleAlerts(p); if(areaKey) list = list.filter(a=> a.area===areaKey);
+  const imp = list.filter(a=> a.sev!=='baja');
+  if(!list.length) return areaKey? '' : `<div class="al-strip ok">✅ <b>Sin alertas pendientes</b> en este proyecto.</div>`;
+  const c = alertCounts(list);
+  return `<div class="al-strip">
+    <div class="al-strip-h"><b>⚠ ${areaKey? 'Alertas de esta área' : 'Alertas del proyecto'}</b>
+      ${['alta','media','baja'].filter(s=>c[s]).map(s=>`<span class="al-pill" style="--sc:${AL_SEV[s][1]};--sb:${AL_SEV[s][2]}">${c[s]} ${AL_SEV[s][0].toLowerCase()}</span>`).join('')}
+      <button class="link-btn" onclick="window.__alF={cat:'',sev:'',ocultas:false}; goTo('${p.id}','__alerts')">Ver todas →</button></div>
+    <div class="al-mini">${(imp.length? imp : list).slice(0, 3).map(a=>`<button class="al-mi" style="--sc:${AL_SEV[a.sev][1]}" onclick="${a.go.replace(/"/g,'&quot;')}"><i></i>${esc(a.title)}<span>→</span></button>`).join('')}</div>
+  </div>`;
+}
+/* ---------- Panel de proyectos: alertas de todos los proyectos activos ---------- */
+function portfolioAlerts(){
+  const projs = DATA.projects.filter(p=> !p.archivado && (p.estado||'activo')==='activo');
+  const all = projs.flatMap(p=> visibleAlerts(p));
+  return all;
+}
+function portfolioAlertsSection(){
+  const all = portfolioAlerts(); if(!all.length) return '';
+  const top = all.filter(a=>a.sev==='alta').concat(all.filter(a=>a.sev==='media')).slice(0, 6);
+  const c = alertCounts(all);
+  return `<div class="docs-section pf-alerts">
+    <div class="section-head"><h3 class="section-title">Alertas que requieren atención</h3>
+      <div>${['alta','media','baja'].filter(s=>c[s]).map(s=>`<span class="al-pill" style="--sc:${AL_SEV[s][1]};--sb:${AL_SEV[s][2]}">${c[s]} ${AL_SEV[s][0].toLowerCase()}</span>`).join(' ')}</div></div>
+    <div class="al-list two">${top.map(a=> alertCard(a, {showProject:true})).join('')}</div>
+    ${all.length>top.length? `<p class="hint-line">Abre cada proyecto → <b>Alertas</b> para ver el resto.</p>` : ''}
+  </div>`;
 }
 
 </script>
