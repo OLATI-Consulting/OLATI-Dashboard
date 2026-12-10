@@ -1299,6 +1299,69 @@
   @media (max-width:1000px){ .al-list.two{grid-template-columns:1fr;} .al-sum{grid-template-columns:1fr 1fr;} .dg-ms{display:none;} }
   @media print{ .al-strip, .dg-tools, .reg-more{display:none !important;} }
 
+/* ===== KPI lista maestra ===== */
+.lk-wrap{background:linear-gradient(135deg,#ffffff,#f6f9ff);border:1px solid #e3e9f5;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 4px 16px rgba(15,35,80,.05);}
+.lk-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.lk-head h4{margin:0;font-size:15px;color:#0f2340;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.lk-head h4 small{font-weight:500;color:#64748b;font-size:12px;}
+.lk-leg{font-size:11px;color:#64748b;display:flex;align-items:center;gap:5px;}
+.lk-leg i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-left:6px;}
+.lk-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.lk-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e7ecf4;border-radius:14px;padding:14px;border-top:4px solid var(--lc,#178a4c);transition:transform .15s, box-shadow .15s;}
+.lk-card.vig{--lc:#16a34a}.lk-card.rev{--lc:#2563eb}.lk-card.reg{--lc:#d97706}
+.lk-card.clickable{cursor:pointer}.lk-card.clickable:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,35,80,.09);}
+.lk-ring{--v:0;--c:#178a4c;width:78px;height:78px;flex:0 0 78px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--c) calc(var(--v)*1%), #edf1f7 0);position:relative;}
+.lk-ring::before{content:'';position:absolute;inset:9px;background:#fff;border-radius:50%;}
+.lk-ring span{position:relative;font-weight:800;font-size:17px;color:#0f2340;}
+.lk-t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#475569;}
+.lk-l{font-size:13px;color:#1e293b;margin-top:4px;line-height:1.35;}
+.lk-s{font-size:11.5px;color:#64748b;margin-top:3px;}
+.lk-det{margin-top:12px;}
+.lk-det summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#1487c4;}
+.lk-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;}
+.lk-table th{text-align:left;font-size:11px;text-transform:uppercase;color:#64748b;padding:6px 8px;border-bottom:1px solid #e5e9f0;}
+.lk-table td{padding:6px 8px;border-bottom:1px solid #f0f3f8;vertical-align:middle;}
+.lk-table td b{font-size:12px;margin-left:6px;}
+.lk-table td small{color:#94a3b8;margin-left:6px;font-size:11px;}
+.lk-table tbody tr{cursor:pointer;}.lk-table tbody tr:hover,.lk-table tbody tr.on{background:#f1f6ff;}
+.lk-bar{display:inline-block;width:90px;height:7px;background:#edf1f7;border-radius:6px;overflow:hidden;vertical-align:middle;}
+.lk-bar i{display:block;height:100%;border-radius:6px;}
+.lk-num{font-weight:700;color:#334155;}.lk-na{color:#94a3b8;font-size:11.5px;}
+@media (max-width:900px){.lk-cards{grid-template-columns:1fr;}}
+@media print{.lk-card{break-inside:avoid;}}
+
+/* ===== Programación de reuniones ===== */
+.mt-status.np{background:#eef2f7;color:#64748b;}
+.hm-cell.np{background:repeating-linear-gradient(45deg,#f1f5f9 0 4px,#e2e8f0 4px 8px);color:#94a3b8;border:none;}
+.am-cell.np{background:repeating-linear-gradient(45deg,#f8fafc 0 4px,#e9eef5 4px 8px);color:#94a3b8;border:none;}
+.am-legend i.np{background:repeating-linear-gradient(45deg,#f8fafc 0 3px,#dfe5ee 3px 6px);}
+.am-wh button{background:none;border:none;font:inherit;color:inherit;cursor:pointer;padding:2px 4px;border-radius:6px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;position:relative;}
+.am-wh button:hover{background:#eef4ff;color:#1d4ed8;}
+.am-wh small{font-size:9px;color:#1487c4;font-weight:700;}
+.am-wh i{position:absolute;top:-4px;right:-6px;font-style:normal;font-size:10px;}
+.pg-week{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0;font-size:14px;}
+.pg-past{color:#b45309;font-weight:700;} .pg-def{color:#94a3b8;font-weight:400;}
+.pg-tools{display:flex;align-items:center;gap:6px;font-size:12.5px;margin-bottom:8px;}
+.pg-tools #pgCount{margin-left:auto;color:#475569;}
+.pg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:300px;overflow:auto;padding:2px;}
+.pg-a{display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid #e2e8f0;background:#fff;border-radius:12px;padding:9px 10px;cursor:pointer;font:inherit;font-size:13px;transition:all .15s;flex-wrap:wrap;}
+.pg-a:hover{border-color:var(--ac);}
+.pg-a.on{border-color:var(--ac);background:color-mix(in srgb, var(--ac) 9%, #fff);}
+.pg-ck{width:20px;height:20px;border-radius:6px;border:1.5px solid #cbd5e1;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;flex:0 0 20px;}
+.pg-a.on .pg-ck{background:var(--ac);border-color:var(--ac);}
+.pg-n{font-weight:600;color:#1e293b;flex:1;}
+.pg-a small{color:#94a3b8;font-size:11px;}
+.pg-r{font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:8px;} .pg-r.ok{background:#dcfce7;color:#15803d;} .pg-r.no{background:#fee2e2;color:#b91c1c;}
+.pg-warn{display:none;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:8px 10px;font-size:12.5px;margin-top:10px;}
+.pg-hist{margin-top:10px;max-height:160px;overflow:auto;}
+.pg-ht{font-size:11px;text-transform:uppercase;font-weight:700;color:#64748b;margin-bottom:4px;}
+.pg-hr{display:flex;gap:10px;font-size:12px;padding:5px 0;border-bottom:1px dashed #e5e9f0;color:#334155;}
+.pg-hr.late{background:#fff7ed;}
+.pg-hd{color:#94a3b8;white-space:nowrap;}
+.pg-hr i{color:#475569;margin-left:4px;} .pg-hr em{color:#b45309;font-style:normal;font-weight:600;}
+@media (max-width:700px){.pg-list{grid-template-columns:1fr;}}
+
 </style>
 </head>
 <body>
@@ -4605,8 +4668,12 @@ function weekLabel(wk){ return `${fmtDate(wk)} – ${fmtDate(dAdd(wk,5))}`; }
 function weeksBack(n, fromWk){ const cur = fromWk || getCurrentWeekRange().start; const out=[]; for(let i=n-1;i>=0;i--) out.push(dAdd(cur, -7*i)); return out; }
 function recPct(r){ if(!r || !r.realizada || r.legacy) return null; const c = (r.convocados||[]).length; if(!c) return null; return Math.round((r.asistentes||[]).filter(id=> r.convocados.includes(id)).length / c * 100); }
 function areaAttendance(p, area){
-  const recs = Object.keys({...(area.asistencia||{}), ...(area.reuniones||{})}).sort().map(wk=>({wk, r:meetingRec(area, wk)}));
-  const registradas = recs.length, realizadas = recs.filter(x=>x.r.realizada).length;
+  const allRecs = Object.keys({...(area.asistencia||{}), ...(area.reuniones||{})}).sort().map(wk=>({wk, r:meetingRec(area, wk)}));
+  // Semanas no programadas para el área: no cuentan en el KPI (salvo que igual se haya hecho la reunión: cuenta como extra)
+  const recs = allRecs.filter(x=> x.r.realizada || isProg(p, area.key, x.wk));
+  const noProg = allRecs.length - recs.length;
+  const extras = recs.filter(x=> !isProg(p, area.key, x.wk)).length;
+  const registradas = recs.length - extras, realizadas = recs.filter(x=>x.r.realizada).length - extras;
   let conv = 0, asis = 0;
   const per = {};
   recs.forEach(({r})=>{
@@ -4615,7 +4682,7 @@ function areaAttendance(p, area){
   });
   const porPersona = Object.keys(per).map(id=>({person: personById(p,id) || {id, name:'(persona eliminada)'}, c:per[id].c, a:per[id].a, pct: Math.round(per[id].a/per[id].c*100)}))
     .sort((a,b)=> b.pct-a.pct || a.person.name.localeCompare(b.person.name));
-  return { registradas, realizadas, pctReuniones: registradas? Math.round(realizadas/registradas*100) : null,
+  return { registradas, realizadas, noProg, extras, pctReuniones: registradas? Math.round(realizadas/registradas*100) : null,
            pctAsistencia: conv? Math.round(asis/conv*100) : null, porPersona };
 }
 function personAttendance(p, personId){
@@ -4638,16 +4705,20 @@ function meetingCard(p, area){
   const st = areaAttendance(p, area);
   const members = areaMembers(p, area);
   const heat = weeksBack(12).map(w=>{
-    const rr = meetingRec(area, w); const v = recPct(rr);
+    const rr = meetingRec(area, w); const v = recPct(rr); const np = !isProg(p, area.key, w) && !(rr && rr.realizada);
+    if(np) return `<button class="hm-cell np ${w===wk?'sel':''}" title="Semana ${weekLabel(w)}: no programada para esta área (no afecta el KPI)" onclick="openMeetingModal('${p.id}','${area.key}','${w}')">–</button>`;
     const cls = !rr? 'none' : !rr.realizada? 'no' : v===null? 'yes' : '';
     const bg = (rr && rr.realizada && v!==null)? `style="--hc:${pctColor(v)}"` : '';
     const tip = `Semana ${weekLabel(w)}: ${!rr? 'sin registro' : !rr.realizada? 'no hubo reunión' : v===null? 'reunión realizada' : v+'% de asistencia'}`;
     return `<button class="hm-cell ${cls} ${w===wk?'sel':''}" ${bg} title="${tip}" onclick="openMeetingModal('${p.id}','${area.key}','${w}')">${rr && rr.realizada && v!==null? v : rr? (rr.realizada?'✓':'✕') : ''}</button>`;
   }).join('');
   let statusHtml;
-  if(!r) statusHtml = `<span class="mt-status pend">Sin registrar</span>`;
+  const prog = isProg(p, area.key, wk);
+  if(!prog && !(r && r.realizada)) statusHtml = `<span class="mt-status np">No programada · no afecta el KPI</span> <button class="mt-link" onclick="progToggleArea('${p.id}','${area.key}','${wk}')">Programar esta área</button>`;
+  else if(!r) statusHtml = `<span class="mt-status pend">Sin registrar</span>`;
   else if(!r.realizada) statusHtml = `<span class="mt-status no">No se realizó</span>`;
   else statusHtml = `<span class="mt-status ok">Realizada${r.legacy? '' : ` · ${(r.asistentes||[]).length}/${(r.convocados||[]).length} asistentes`}</span>`;
+  if(prog && progWeek(p, wk)) statusHtml += ` <button class="mt-link" title="Quitar a esta área de la programación de la semana" onclick="progToggleArea('${p.id}','${area.key}','${wk}')">No programar</button>`;
   const who = r && r.realizada && !r.legacy ? `<div class="mt-who">
       ${(r.convocados||[]).map(id=>{ const pe = personById(p,id); if(!pe) return ''; const ok=(r.asistentes||[]).includes(id); return `<span class="mt-person ${ok?'ok':'no'}">${avatar(pe,'sm')}<span>${esc(pe.name.split(' ')[0])}</span></span>`; }).join('')}
     </div>` : '';
@@ -4675,7 +4746,8 @@ function meetingCard(p, area){
     <div class="mt-sub">Últimas 12 semanas <small>(clic en una semana para registrarla o corregirla)</small></div>
     <div class="hm-row">${heat}</div>
     <div class="mt-stats">
-      <span><b>${st.realizadas}</b>/${st.registradas} reuniones realizadas</span>
+      <span><b>${st.realizadas}</b>/${st.registradas} reuniones programadas realizadas${st.noProg? ` <small>· ${st.noProg} sem. no programada(s)</small>`:''}${st.extras? ` <small>· ${st.extras} extra</small>`:''}</span>
+      <button class="mt-link" onclick="openProgModal('${p.id}','${wk}')">📅 Programación</button>
       ${st.porPersona.length? `<button class="mt-link" onclick="(window.__meetPer=window.__meetPer||{})['${p.id}${area.key}']=!(window.__meetPer||{})['${p.id}${area.key}']; renderAll();">${(window.__meetPer||{})[p.id+area.key]? 'Ocultar' : 'Ver'} asistencia por persona</button>` : ''}
     </div>
     ${(window.__meetPer||{})[p.id+area.key] && st.porPersona.length? `<div class="mt-people">${st.porPersona.map(x=>`
@@ -4769,6 +4841,7 @@ function attendanceMatrix(p){
     const st = areaAttendance(p, a);
     const cells = wks.map(w=>{
       const r = meetingRec(a, w); const v = recPct(r);
+      if(!isProg(p, a.key, w) && !(r && r.realizada)) return `<td><button class="am-cell np" title="${weekLabel(w)}: no programada (no afecta el KPI)" onclick="openProgModal('${p.id}','${w}')">–</button></td>`;
       if(!r) return `<td><button class="am-cell none" title="${weekLabel(w)}: sin registro" onclick="openMeetingModal('${p.id}','${a.key}','${w}')"></button></td>`;
       if(!r.realizada) return `<td><button class="am-cell no" title="${weekLabel(w)}: no hubo reunión" onclick="openMeetingModal('${p.id}','${a.key}','${w}')">✕</button></td>`;
       return `<td><button class="am-cell" style="--hc:${v===null?'#178a4c':pctColor(v)}" title="${weekLabel(w)}: ${v===null?'realizada':v+'% asistencia'}" onclick="openMeetingModal('${p.id}','${a.key}','${w}')">${v===null?'✓':v}</button></td>`;
@@ -4779,9 +4852,10 @@ function attendanceMatrix(p){
   }).join('');
   return `<div class="docs-section att-matrix">
     <div class="section-head"><h3 class="section-title">Asistencia a reuniones semanales por área</h3>
-      <div class="am-legend"><span><i style="background:#178a4c"></i>≥80%</span><span><i style="background:#c17d0e"></i>50–79%</span><span><i style="background:#c22b2b"></i>&lt;50%</span><span><i class="x"></i>No hubo reunión</span><span><i class="n"></i>Sin registro</span></div></div>
+      <button class="add-btn" onclick="openProgModal('${p.id}', getCurrentWeekRange().start)">📅 Programar reuniones de la semana</button>
+      <div class="am-legend"><span><i style="background:#178a4c"></i>≥80%</span><span><i style="background:#c17d0e"></i>50–79%</span><span><i style="background:#c22b2b"></i>&lt;50%</span><span><i class="x"></i>No hubo reunión</span><span><i class="n"></i>Sin registro</span><span><i class="np"></i>No programada</span></div></div>
     <div class="am-wrap"><table class="am-table">
-      <thead><tr><th>Área</th>${wks.map(w=>`<th title="${weekLabel(w)}">${fmtDate(w).slice(0,5)}</th>`).join('')}<th title="Asistencia de los integrantes (registrada por persona)">% asist.</th><th title="Reuniones realizadas / semanas registradas">Reuniones</th></tr></thead>
+      <thead><tr><th>Área</th>${wks.map(w=>progHead(p, w)).join('')}<th title="Asistencia de los integrantes (registrada por persona)">% asist.</th><th title="Reuniones realizadas / reuniones programadas">Reuniones</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     <div class="charts-row single"><div class="chart-card"><h4>Reuniones realizadas y asistencia por área</h4><canvas id="chart-${p.id}-att"></canvas></div></div>
   </div>`;
@@ -5994,13 +6068,12 @@ function renderLMView(p){
       <span class="lm-src">${src.archivo? `Fuente: <b>${esc(src.archivo)}</b> · importada el ${fmtDate((src.fecha||'').slice(0,10))}` : ''}</span>
     </div>
     ${!all.length? `<div class="lm-none small"><p>No hay documentos ${st.tipo} registrados.</p><button class="add-btn" onclick="openLMImport('${p.id}','${st.tipo}')">📥 Importar lista de documentos ${st.tipo}</button></div>` : `
+    ${lmKpiHero(p, all, st)}
     <div class="kpi-row">
       <div class="kpi neutral clickable" onclick="window.__lm.est=''; lmSet('proc','')"><div class="kpi-label">Documentos</div><div class="kpi-val">${s.total}</div></div>
-      <div class="kpi ok clickable" onclick="lmSet('est','V')"><div class="kpi-label">% Vigentes</div><div class="kpi-val">${s.pctVig===null?'—':s.pctVig+'%'}</div></div>
       <div class="kpi bad clickable" onclick="lmSet('est','NV')"><div class="kpi-label">No vigentes</div><div class="kpi-val">${s.noVig}</div></div>
       <div class="kpi warn clickable" onclick="lmSet('est','NA')"><div class="kpi-label">No actualizados</div><div class="kpi-val">${s.noAct}</div></div>
       <div class="kpi c2 clickable" onclick="lmSet('est','viejo')" title="Fecha de actualización con más de ${lmAnios(p)} año(s)"><div class="kpi-label">Sin actualizar &gt; ${lmAnios(p)} año${lmAnios(p)>1?'s':''}</div><div class="kpi-val">${s.viejos}</div></div>
-      ${s.forms? `<div class="kpi c5 clickable" onclick="lmSet('est','reg')" title="Formatos que figuran con registros en uso"><div class="kpi-label">Formatos con registros</div><div class="kpi-val">${s.pctReg}%</div></div>` : ''}
       <div class="kpi c4 clickable" onclick="lmSet('est','seg')" title="Documentos que también están en el Avance documental de las áreas"><div class="kpi-label">En seguimiento</div><div class="kpi-val">${s.seguidos}</div></div>
     </div>
     <div class="charts-row">
@@ -6455,7 +6528,7 @@ function lmGroupedTable(p, f, tipo, modo){
     const keys2 = Object.keys(g2).sort(ord2);
     let html = `<tr class="lg1 ${open1?'open':''}" style="--gc:${col}" onclick="window.__lmg['${jsq(id1)}']=${!open1}; renderAll();">
       <td colspan="${cols}"><span class="dg-car">${open1?'▾':'▸'}</span><b>${esc(modo==='tipo'? k.toUpperCase() : k)}</b><span class="lg-n">${list.length}</span>
-        <span class="lg-meta">${keys2.length} ${modo==='tipo'? 'proceso(s)' : 'tipo(s)'} · <span style="color:#15803d">${Math.round(sv/list.length*100)}% vigente</span>${nv? ` · <span style="color:#b91c1c">${nv} no vigente/no act.</span>`:''}${old? ` · <span style="color:#b45309">${old} por revisar ⏳</span>`:''}</span>
+        <span class="lg-meta">${keys2.length} ${modo==='tipo'? 'proceso(s)' : 'tipo(s)'} · <span style="color:#15803d">${Math.round(sv/list.length*100)}% vigente</span>${nv? ` · <span style="color:#b91c1c">${nv} no vigente/no act.</span>`:''}${old? ` · <span style="color:#b45309">${old} por revisar ⏳</span>`:''}${(()=>{ const kk = lmKpi(p, list, ctx.tr); return (kk.pRev!==null? ` · <span style="color:#2563eb">${kk.pRev}% revisado</span>`:'') + (kk.pReg!==null? ` · <span style="color:#b45309">${kk.pReg}% con registros</span>`:''); })()}</span>
         ${!open1? `<span class="lg-chips">${keys2.slice(0,8).map(x=> modo==='tipo'? `<span class="lm-pr" style="--pc:${(lmAreaOf(p,x)||{}).color||'#94a3b8'}">${esc(x)} ${g2[x].length}</span>` : `<span class="lm-tipo" style="--tc:${lmTipoColor(x)}">${esc(x)} ${g2[x].length}</span>`).join('')}${keys2.length>8?' …':''}</span>` : ''}</td></tr>`;
     if(open1){
       keys2.forEach(k2v=>{
@@ -6478,6 +6551,182 @@ function lmFlatTable(p, f, tipo){
       <tbody>${f.slice(0, st.lim).map(d=> lmRow(p, d, ctx)).join('') || '<tr class="empty-row"><td colspan="11">Ningún documento coincide con los filtros.</td></tr>'}</tbody>
     </table></div>
     ${f.length > st.lim? `<button class="open-table" onclick="lmSet('lim', ${st.lim+120})">Ver más (${f.length-st.lim} restantes)</button>` : ''}`;
+}
+
+/* ===== KPI de la lista maestra: Vigencia · Revisión · Registros de uso ===== */
+function lmKpi(p, docs, tr){
+  tr = tr || trackedIndex(p);
+  const n = docs.length;
+  const vig = docs.filter(d=>d.e==='V').length;
+  // Revisado: viene del Avance documental (campo "Revisado c/ Jefe") de los documentos en seguimiento
+  const revVals = docs.map(d=>{ const h = tr.get(codeKey(d.c)); return h? docVal(h.doc.revisado) : null; }).filter(v=>v!==null);
+  const revOk = revVals.filter(v=>v>=100).length;
+  // Registros de uso: solo aplica a formatos
+  const forms = docs.filter(d=>d.t==='Formato');
+  const reg = forms.filter(d=>d.g).length;
+  return {
+    n, vig, pVig: n? Math.round(vig/n*100) : null,
+    revN: revVals.length, revOk, pRev: revVals.length? Math.round(revVals.reduce((a,b)=>a+b,0)/revVals.length) : null,
+    formsN: forms.length, reg, pReg: forms.length? Math.round(reg/forms.length*100) : null
+  };
+}
+function lmRing(v, col){
+  const c = col || pctColor(v);
+  return `<div class="lk-ring" style="--v:${v===null?0:v};--c:${c}"><span>${v===null?'N/A':v+'%'}</span></div>`;
+}
+function lmKpiHero(p, all, st){
+  const tr = trackedIndex(p);
+  const scope = st.proc? all.filter(d=>d.p===st.proc) : all;
+  const k = lmKpi(p, scope, tr);
+  const card = (cls, titulo, v, linea, sub, onclick, na)=> `
+    <div class="lk-card ${cls} ${onclick?'clickable':''}" ${onclick?`onclick="${onclick}"`:''}>
+      ${lmRing(v)}
+      <div class="lk-txt"><div class="lk-t">${titulo}</div>
+        <div class="lk-l">${na || linea}</div>
+        ${sub? `<div class="lk-s">${sub}</div>`:''}</div>
+    </div>`;
+  const procs = Array.from(new Set(all.map(d=>d.p)));
+  const rows = procs.map(pr=>{
+    const ds = all.filter(d=>d.p===pr); const kk = lmKpi(p, ds, tr); const a = lmAreaOf(p, pr);
+    const cell = (v, extra)=> v===null? `<td class="lk-na">N/A</td>` : `<td><div class="lk-bar"><i style="width:${v}%;background:${pctColor(v)}"></i></div><b style="color:${pctColor(v)}">${v}%</b>${extra?`<small>${extra}</small>`:''}</td>`;
+    return `<tr class="${st.proc===pr?'on':''}" onclick="lmSet('proc', ${st.proc===pr? "''" : `'${jsq(pr)}'`})">
+      <td><span class="lm-pr" style="--pc:${a? a.color : '#94a3b8'}">${esc(pr)}</span></td><td class="lk-num">${ds.length}</td>
+      ${cell(kk.pVig, `${kk.vig}/${kk.n}`)}${cell(kk.pRev, kk.revN? `${kk.revOk}/${kk.revN} al 100%` : '')}${cell(kk.pReg, kk.formsN? `${kk.reg}/${kk.formsN} formatos` : '')}
+    </tr>`;
+  }).join('');
+  const tipos = window.__lm.tipo;
+  return `
+  <div class="lk-wrap">
+    <div class="lk-head"><h4>📈 Indicadores de la lista maestra ${st.proc? `· <span class="lm-pr" style="--pc:${(lmAreaOf(p,st.proc)||{}).color||'#94a3b8'}">${esc(st.proc)}</span> <button class="link-btn" onclick="lmSet('proc','')">ver todos</button>` : `<small>· todos los procesos (${tipos})</small>`}</h4>
+      <span class="lk-leg"><i style="background:#178a4c"></i>≥ 80% <i style="background:#c17d0e"></i>50–79% <i style="background:#c22b2b"></i>&lt; 50%</span></div>
+    <div class="lk-cards">
+      ${card('vig', '% Vigentes', k.pVig, `<b>${k.vig}</b> de ${k.n} documentos vigentes`, `${k.n-k.vig? `${k.n-k.vig} no vigentes / no actualizados`:'Todo vigente ✓'}`, `lmSet('est','V')`)}
+      ${card('rev', '% Revisados c/ jefe', k.pRev, `<b>${k.revOk}</b> de ${k.revN} al 100% · promedio ${k.pRev}%`, `Según el Avance documental de las áreas`, `lmSet('est','seg')`,
+        k.revN? null : `Ningún documento de la lista está en seguimiento todavía. Usa <b>＋ Seguir</b> en la tabla.`)}
+      ${card('reg', '% Formatos con registro de uso', k.pReg, `<b>${k.reg}</b> de ${k.formsN} formatos con registros`, `${k.formsN-k.reg? `${k.formsN-k.reg} formatos sin registros`:'Todos con registros ✓'}`, `lmSet('est','reg')`,
+        k.formsN? null : `No aplica: no hay formatos en esta selección.`)}
+    </div>
+    ${procs.length>1? `<details class="lk-det" ${window.__lkOpen?'open':''} ontoggle="window.__lkOpen=this.open">
+      <summary>Ver KPI por proceso (${procs.length})</summary>
+      <div class="lm-table-wrap"><table class="lk-table"><thead><tr><th>Proceso</th><th>Docs</th><th>% Vigentes</th><th>% Revisados</th><th>% Registros de uso</th></tr></thead><tbody>${rows}</tbody></table></div>
+    </details>` : ''}
+  </div>`;
+}
+
+/* =====================================================================
+   PROGRAMACIÓN SEMANAL DE REUNIONES
+   p.programaReuniones = { 'YYYY-MM-DD'(lunes): { areas:[keys], hist:[{t, quien, add:[], rem:[], motivo, tarde}] } }
+   - Semana SIN programación guardada → se asume que todas las áreas tenían reunión (comportamiento anterior).
+   - Área no programada → la semana no cuenta en su KPI (si igual se reunió, cuenta como "extra").
+   - Se puede editar siempre; cada cambio queda en el historial con fecha, nombre y motivo.
+   ===================================================================== */
+function progWeek(p, wk){ return (p.programaReuniones||{})[wk] || null; }
+function isProg(p, areaKey, wk){ const pr = progWeek(p, wk); return !pr || (pr.areas||[]).includes(areaKey); }
+function progMe(){ try{ return localStorage.getItem('olati.me')||''; }catch(e){ return ''; } }
+function progSetMe(v){ try{ localStorage.setItem('olati.me', v||''); }catch(e){} }
+function progHead(p, w){
+  const pr = progWeek(p, w); const h = (pr&&pr.hist)||[];
+  const late = h.some(x=> x.tarde && (x.rem||[]).length);
+  const n = pr? (pr.areas||[]).length : null;
+  const tip = `${weekLabel(w)}${pr? ` · ${n} área(s) programada(s)` : ' · sin programación (cuentan todas)'}${h.length>1? ` · ${h.length-1} cambio(s)` : ''}${late? ' · ⚠ modificada después de la semana' : ''} — clic para programar`;
+  return `<th class="am-wh ${pr?'pr':''}" title="${tip}"><button onclick="openProgModal('${p.id}','${w}')">${fmtDate(w).slice(0,5)}${pr? `<small>${n}📅</small>` : ''}${late? '<i>⚠</i>' : ''}</button></th>`;
+}
+
+/* ---------- Modal ---------- */
+let progCtx = {projectId:null, wk:null, sel:null};
+function progEnsureModal(){
+  if(document.getElementById('overlayProg')) return;
+  const d = document.createElement('div'); d.className='overlay'; d.id='overlayProg';
+  d.innerHTML = `<div class="modal" style="max-width:620px;">
+    <h3>📅 Programación de reuniones</h3>
+    <div class="sub">Marca con qué áreas te reúnes esta semana. Las que no marques <b>no afectan su KPI</b> de reuniones. Puedes cambiarlo cuando quieras: cada cambio queda registrado.</div>
+    <div class="pg-week"><button class="mt-nav" onclick="progShift(-1)">‹</button><span id="pgWeek"></span><button class="mt-nav" onclick="progShift(1)">›</button></div>
+    <div class="pg-tools"><button type="button" class="link-btn" onclick="progAll(true)">Todas</button> · <button type="button" class="link-btn" onclick="progAll(false)">Ninguna</button> · <button type="button" class="link-btn" onclick="progCopyPrev()">Igual que la semana anterior</button><span id="pgCount"></span></div>
+    <div id="pgList" class="pg-list"></div>
+    <div class="field-row" style="margin-top:12px;">
+      <div class="field"><label>Tu nombre <small>(para el historial)</small></label><input id="pgQuien" placeholder="Ej. Fabián"></div>
+      <div class="field" style="flex:2"><label id="pgMotivoLbl">Motivo del cambio <small>(opcional)</small></label><input id="pgMotivo" placeholder="Ej. El área de Producción está en parada de planta"></div>
+    </div>
+    <div id="pgWarn" class="pg-warn"></div>
+    <div id="pgHist" class="pg-hist"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('overlayProg')">Cancelar</button>
+      <button class="btn-save" onclick="saveProg()">Guardar programación</button>
+    </div></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('mousedown', e=>{ if(e.target===d) closeModal('overlayProg'); });
+}
+function openProgModal(projectId, wk){
+  progEnsureModal();
+  progCtx = {projectId, wk, sel:null};
+  progLoad();
+  document.getElementById('pgQuien').value = progMe();
+  document.getElementById('pgMotivo').value = '';
+  openModal('overlayProg');
+}
+function progAreas(p){ return p.areas.filter(a=> a.key!=='OLATI_INTERNO'); }
+function progLoad(){
+  const p = findProject(progCtx.projectId); const pr = progWeek(p, progCtx.wk);
+  progCtx.sel = new Set(pr? pr.areas : progAreas(p).map(a=>a.key));
+  progCtx.orig = new Set(progCtx.sel); progCtx.saved = !!pr;
+  progRender();
+}
+function progShift(n){
+  const lim = dAdd(getCurrentWeekRange().start, 7*8);
+  const w = dAdd(progCtx.wk, 7*n); if(w > lim) return;
+  progCtx.wk = w; progLoad();
+}
+function progAll(v){ const p = findProject(progCtx.projectId); progCtx.sel = new Set(v? progAreas(p).map(a=>a.key) : []); progRender(); }
+function progCopyPrev(){ const p = findProject(progCtx.projectId); const pr = progWeek(p, dAdd(progCtx.wk,-7)); progCtx.sel = new Set(pr? pr.areas : progAreas(p).map(a=>a.key)); progRender(); }
+function progTog(k){ progCtx.sel.has(k)? progCtx.sel.delete(k) : progCtx.sel.add(k); progRender(); }
+function progRender(){
+  const p = findProject(progCtx.projectId); const wk = progCtx.wk; const cur = getCurrentWeekRange().start;
+  const pasada = wk < cur;
+  document.getElementById('pgWeek').innerHTML = `${wk===cur? '<b>Esta semana</b> · ' : wk===dAdd(cur,7)? '<b>Próxima semana</b> · ' : pasada? '<span class="pg-past">Semana pasada</span> · ' : ''}${weekLabel(wk)}${progCtx.saved? '' : ' <small class="pg-def">(sin programación: cuentan todas)</small>'}`;
+  document.getElementById('pgList').innerHTML = progAreas(p).map(a=>{
+    const on = progCtx.sel.has(a.key); const r = meetingRec(a, wk);
+    const tag = r? (r.realizada? '<span class="pg-r ok">✓ reunión registrada</span>' : '<span class="pg-r no">✕ no se realizó</span>') : '';
+    return `<button type="button" class="pg-a ${on?'on':''}" style="--ac:${a.color}" onclick="progTog('${a.key}')">
+      <span class="pg-ck">${on?'✓':''}</span><span class="pg-n">${esc(a.label)}</span>${tag}<small>${areaMembers(p,a).length} pers.</small></button>`;
+  }).join('');
+  const n = progCtx.sel.size, t = progAreas(p).length;
+  document.getElementById('pgCount').innerHTML = `<b>${n}</b> de ${t} áreas`;
+  const rem = [...progCtx.orig].filter(k=> !progCtx.sel.has(k));
+  const quitaConFalta = rem.filter(k=>{ const r = meetingRec(findArea(p,k), wk); return r && !r.realizada; });
+  const warn = [];
+  if(pasada && rem.length) warn.push(`⚠ Estás quitando áreas de una semana que ya pasó. Se permite, pero el cambio queda marcado en el historial y aparece en Alertas. <b>Escribe el motivo.</b>`);
+  if(quitaConFalta.length) warn.push(`Ojo: ${quitaConFalta.map(k=>findArea(p,k).label).join(', ')} tenía${quitaConFalta.length>1?'n':''} registrado "no se realizó"; al quitarla${quitaConFalta.length>1?'s':''} ya no le${quitaConFalta.length>1?'s':''} resta en el KPI.`);
+  const w = document.getElementById('pgWarn'); w.innerHTML = warn.join('<br>'); w.style.display = warn.length? 'block':'none';
+  document.getElementById('pgMotivoLbl').innerHTML = `Motivo del cambio <small>${pasada && rem.length? '<b style="color:#b91c1c">(obligatorio)</b>' : '(opcional)'}</small>`;
+  const h = ((progWeek(p, wk)||{}).hist||[]).slice().reverse();
+  const lbl = ks=> ks.map(k=> (findArea(p,k)||{label:k}).label).join(', ');
+  document.getElementById('pgHist').innerHTML = h.length? `<div class="pg-ht">Historial de esta semana</div>` + h.map(x=>`
+    <div class="pg-hr ${x.tarde?'late':''}"><span class="pg-hd">${fmtDate(x.t.slice(0,10))} ${x.t.slice(11,16)}</span>
+      <span>${x.quien? `<b>${esc(x.quien)}</b> · ` : ''}${x.ini? `Programó ${x.n} área(s)` : [x.add.length&&`➕ ${esc(lbl(x.add))}`, x.rem.length&&`➖ ${esc(lbl(x.rem))}`].filter(Boolean).join(' · ')||'Sin cambios de áreas'}
+      ${x.motivo? `<i>“${esc(x.motivo)}”</i>`:''}${x.tarde? ' <em>⚠ después de la semana</em>' : ''}</span></div>`).join('') : '';
+}
+function saveProg(){
+  const {projectId, wk} = progCtx; const p = findProject(projectId);
+  const sel = [...progCtx.sel]; const add = sel.filter(k=> !progCtx.orig.has(k)); const rem = [...progCtx.orig].filter(k=> !progCtx.sel.has(k));
+  const motivo = document.getElementById('pgMotivo').value.trim(); const quien = document.getElementById('pgQuien').value.trim();
+  const tarde = wk < getCurrentWeekRange().start;
+  if(tarde && rem.length && !motivo){ document.getElementById('pgMotivo').focus(); showToast('Escribe el motivo: estás quitando áreas de una semana que ya pasó.', 'warn'); return; }
+  if(progCtx.saved && !add.length && !rem.length){ closeModal('overlayProg'); return; }
+  progSetMe(quien);
+  const entry = progCtx.saved? {t:new Date().toISOString(), quien, add, rem, motivo, tarde} : {t:new Date().toISOString(), quien, add:[], rem: rem, motivo, tarde: tarde && rem.length>0, ini:true, n: sel.length};
+  runMutation(fresh=>{
+    const fp = findProject(projectId, fresh); if(!fp) return;
+    fp.programaReuniones = fp.programaReuniones || {};
+    const old = fp.programaReuniones[wk];
+    fp.programaReuniones[wk] = {areas: sel, hist: [...((old&&old.hist)||[]), entry].slice(-30)};
+  });
+  closeModal('overlayProg');
+}
+/* Cambio rápido desde la tarjeta de reunión del área */
+function progToggleArea(projectId, areaKey, wk){
+  const p = findProject(projectId);
+  progEnsureModal(); openProgModal(projectId, wk);
+  progTog(areaKey);
 }
 
 
@@ -6540,9 +6789,9 @@ function computeAlerts(p){
     const members = areaMembers(p, a);
     if(usaReuniones){
       const rCur = meetingRec(a, wk), rPrev = meetingRec(a, prevWk);
-      if(!rPrev) grp.rprev.push(a); else if(!rCur && diaSemana>=3) grp.rcur.push(a);
+      if(!rPrev && isProg(p, k, prevWk)) grp.rprev.push(a); else if(!rCur && diaSemana>=3 && isProg(p, k, wk)) grp.rcur.push(a);
       const ult = weeksBack(3).map(w=> meetingRec(a, w)).filter(Boolean);
-      const noR = weeksBack(2).every(w=>{ const r = meetingRec(a,w); return r && !r.realizada; });
+      const noR = weeksBack(2).every(w=>{ const r = meetingRec(a,w); return isProg(p, k, w) && r && !r.realizada; });
       if(noR) add('alta','reuniones','nor-'+k+wk, `${L} lleva 2 semanas sin reunión`, 'Las dos últimas semanas figuran como "no se realizó". Conviene coordinar con el responsable del área.', `goTo('${pid}','${k}')`, k);
       const recent = weeksBack(4).map(w=> meetingRec(a,w)).filter(r=> r && r.realizada && !r.legacy && (r.convocados||[]).length);
       if(recent.length>=2){
@@ -6622,6 +6871,11 @@ function computeAlerts(p){
     if(fuera.length) add('baja','lista','lmfuera', `${fuera.length} documento(s) del avance documental no figuran en la lista maestra`, fuera.slice(0,4).join(', ')+(fuera.length>4?'…':'')+' — revisar código o actualizar la lista maestra del cliente.', `goTo('${pid}','__lm')`);
     if(nvSeg.length) add('media','lista','lmnvseg', `${nvSeg.length} documento(s) en seguimiento figuran como NO VIGENTES`, nvSeg.join(', '), `goLMCode('${pid}','${jsq(nvSeg[0])}')`);
   } else if(!L.noTiene && activo && areas.length) add('baja','lista','nolm', 'Indica si el cliente tiene lista maestra', 'Impórtala o márcalo como "no tiene" para cerrar este pendiente.', `goTo('${pid}','__lm')`);
+
+  /* ---- Programación de reuniones modificada después de la semana (trazabilidad) ---- */
+  const tardes = weeksBack(6).filter(w=> ((progWeek(p,w)||{}).hist||[]).some(h=> h.tarde && (h.rem||[]).length));
+  if(tardes.length) add('baja','reuniones','progtarde-'+tardes.join(','), `Programación de reuniones cambiada después de la semana (${tardes.length})`,
+    'Se quitaron áreas de la programación cuando la semana ya había pasado, y eso cambia el KPI. Revisa el motivo en el historial: ' + tardes.map(w=>fmtDate(w).slice(0,5)).join(', ') + '.', `openProgModal('${pid}','${tardes[tardes.length-1]}')`);
 
   /* ---- Personas ---- */
   const sinArea = (p.people||[]).filter(x=> x.team!=='olati' && !(x.areas||[]).length);
